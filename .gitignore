@@ -1,0 +1,14 @@
+.build/
+.swiftpm/
+.DS_Store
+*.xcodeproj/
+reports/
+dist/
+
+__pycache__/
+*.sale.json
+
+.registry/
+*.pem
+*.sqlite*
+*.receipt.json

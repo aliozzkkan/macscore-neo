@@ -1,0 +1,11 @@
+# MacScore Neo arayüzü
+
+[Neo/Doku.swift](Neo/Doku.swift) Buz ve Grafit renklerini, yüzeyleri ve gölgeleri tanımlar. Yerleşik SwiftUI bileşenlerine bağlı kalın. Seçim ve uyarılarda renk yanında metin veya simge kullanın.
+
+## Akış
+
+- Başlangıçta Hızlı seçilidir. Tam ve Derin için önce yük uyarısı gösterilir. İlerleme sırasında ısıl durum, şarj ve durdurma düğmesi görünür.
+- Sonuçlarda puan, pil kapasitesi ve satın alma değerlendirmesi üstte kalır. Donanım varsayılan olarak listelenir. Widget ve küçük resim seçeneklerinde aynı karta basıldığında aynı ayrıntı açılır.
+- [Puan dökümünde](Desktop/ScoreBreakdown.swift) başlıkta puan türü ve sonuç görünür. Her satırda solda bulgu ve kısa nedeni, sağda kayıp yer alır. Kapsam hesabı ve bekleyen puan listesi burada yer almaz. Ölçüm eksikse hangi verinin okunamadığını belirtin.
+- Fiziksel testler yan menüden açıldığında özet görünür. Yalnızca açık başlatma veya devam etme eylemiyle teste geçilir. Geri dönüşte yanıtlar korunur.
+- 910 × 650 ve 1280 × 804 pencerelerde her iki görünümü, uzun başlıkları, puansız durumu, aramayı ve Esc ile dönüşü kontrol edin. Tanıtım görüntülerinde örnek veri kullanın.
