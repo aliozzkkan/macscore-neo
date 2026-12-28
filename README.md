@@ -1,13 +1,13 @@
 # MacScore Neo
 
-[Mac için indir](https://github.com/aliozzkkan/macscore-neo/releases/latest/download/MacScore-Neo.zip) · [Web sitesi](https://aliozzkkan.github.io/macscore-neo/?lang=tr) · [Türkçe tanıtım](https://aliozzkkan.github.io/macscore-neo/launch.mp4?v=6) · [English trailer](https://aliozzkkan.github.io/macscore-neo/launch-en.mp4?v=6) · [Sürümler](https://github.com/aliozzkkan/macscore-neo/releases)
+[Mac için indir](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip) · [Web sitesi](https://aliozzkkan.github.io/macscore-neo/?lang=tr) · [Türkçe tanıtım](https://aliozzkkan.github.io/macscore-neo/launch.mp4?v=6) · [English trailer](https://aliozzkkan.github.io/macscore-neo/launch-en.mp4?v=6) · [Sürümler](https://github.com/aliozzkkan/macscore-neo/releases)
 
 MacScore Neo, MacBook’un donanım durumunu ve kapasitesini cihaz üzerinde kontrol eden ücretsiz, açık kaynaklı bir macOS uygulamasıdır. Hesap açmanız gerekmez. Tarama sonuçları kendiliğinden paylaşılmaz.
 
 - **Kendi Mac’im** ile pil sağlığını, döngü sayısını, çipi, belleği, disk kapasitesini ve varsa donanım uyarılarını görün.
 - **Satın alacağım** ile aynı ölçümlere ek olarak Etkinleştirme Kilidi, kurumsal yönetim ve otomatik kayıt durumuna öncelik verin. Cihazı yalnızca sahibinin izniyle tarayın. Ödeme öncesinde satıcıyla birlikte internet bağlantılı kurulumu kontrol edin.
 
-**Kurulum** — macOS 13 veya üzeri, Apple Silicon veya Intel işlemcili Mac gerekir. ZIP dosyasını açıp uygulamayı Uygulamalar klasörüne taşıyın. [2.1.0 paketi](https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.1.0) Developer ID ile yerel olarak imzalandı. Apple noter onayı yoktur. macOS indirilen uygulamanın açılmasını engelleyebilir. [Kaynaktan derleme](#derleme) seçeneği de bulunur.
+**Kurulum** — macOS 13 veya üzeri, Apple Silicon veya Intel işlemcili Mac gerekir. [2.1.1 paketi](https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.1.1) Developer ID ile imzalandı ve Apple’ın noter denetiminden geçti. ZIP’i açıp MacScore Neo’yu Uygulamalar klasörüne taşıyın. 2.1.0 sürümünde doğrulama uyarısı aldıysanız yeni paketi indirin. [Kaynaktan derleme](#derleme) seçeneği de bulunur.
 
 **Dil** — Sağ üstteki dünya simgesiyle sistem dilini veya bir dili seçin. Türkçe, English, Deutsch, Français, Español, Italiano, Português (Brasil), 日本語, 한국어, 简体中文 ve Русский desteklenir. Komut satırı ve bağımsız HTML doğrulayıcı Türkçedir. Diğer arayüz dillerinde imzalı satıcı raporu uygulamanın içinde açılır.
 
@@ -26,13 +26,13 @@ Görüntüler örnek ölçümlerle hazırlandı. [Puanlama yöntemi](docs/method
 
 ## English
 
-[Download for Mac](https://github.com/aliozzkkan/macscore-neo/releases/latest/download/MacScore-Neo.zip) · [Website](https://aliozzkkan.github.io/macscore-neo/?lang=en) · [Watch the trailer](https://aliozzkkan.github.io/macscore-neo/launch-en.mp4?v=6) · [Release notes](https://github.com/aliozzkkan/macscore-neo/releases/latest)
+[Download for Mac](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip) · [Website](https://aliozzkkan.github.io/macscore-neo/?lang=en) · [Watch the trailer](https://aliozzkkan.github.io/macscore-neo/launch-en.mp4?v=6) · [Release notes](https://github.com/aliozzkkan/macscore-neo/releases/latest)
 
 Check battery health, chip, memory, storage and handover risks offline. Choose **My Mac** for hardware health or **Buying a Mac** for transfer warnings. The score measures hardware condition. A high score cannot establish ownership or rule out a lock. Always check setup online with the seller before paying.
 
 Start with a quick scan. Its preliminary score may drop as more checks are completed. Full and deep scans run under load for 3 or 15 minutes. Save your work first and do not run them if there is swelling, damage or unusual heat. You can also complete 13 guided physical checks.
 
-Requires macOS 13+ on Apple Silicon or Intel. The release is signed with Developer ID but has not been notarized by Apple. macOS may block the download from opening. To build locally with Xcode command-line tools, run **make neo** in the project root. The globe menu switches between 11 languages. The CLI and standalone HTML verifier use Turkish.
+Requires macOS 13+ on Apple Silicon or Intel. Version 2.1.1 is signed with Developer ID and notarized by Apple. Unzip the download and move MacScore Neo to Applications. If macOS blocked 2.1.0, download the updated package. To build locally with Xcode command-line tools, run **make neo** in the project root. The globe menu switches between 11 languages. The CLI and standalone HTML verifier use Turkish.
 
 ## Derleme
 
