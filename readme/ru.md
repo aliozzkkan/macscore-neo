@@ -1,6 +1,6 @@
 <p align="center"><a href="../README.md">Türkçe</a> · <a href="./en.md">English</a> · <a href="./de.md">Deutsch</a> · <a href="./fr.md">Français</a> · <a href="./es.md">Español</a> · <a href="./it.md">Italiano</a> · <a href="./pt-BR.md">Português (Brasil)</a> · <a href="./ja.md">日本語</a> · <a href="./ko.md">한국어</a> · <a href="./zh-Hans.md">简体中文</a> · <strong>Русский</strong></p>
 
-<p align="center"><img src="../docs/icon.png" width="96" alt=""></p>
+<p align="center"><img src="https://aliozzkkan.github.io/macscore-neo/icon.png" width="96" alt=""></p>
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>Проверьте состояние своего MacBook и узнайте, на что обратить внимание при покупке подержанного Mac.</strong></p>
@@ -13,7 +13,7 @@
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=ru">Сайт</a>
 </p>
 
-![Мой Mac · Как ваш MacBook?](../docs/ru-owner.jpg)
+![Мой Mac · Как ваш MacBook?](https://aliozzkkan.github.io/macscore-neo/ru-owner.jpg)
 
 *На снимках экрана приведены примеры данных.*
 
@@ -47,7 +47,7 @@ MacScore Neo прошёл нотариальную проверку Apple. От�
 
 | Собираюсь купить | Проверки |
 | --- | --- |
-| ![Собираюсь купить](../docs/ru-risk.jpg) | ![Проверки](../docs/ru-tests.jpg) |
+| ![Собираюсь купить](https://aliozzkkan.github.io/macscore-neo/ru-risk.jpg) | ![Проверки](https://aliozzkkan.github.io/macscore-neo/ru-tests.jpg) |
 
 Проверьте экран, клавиатуру, порты и звук за 13 шагов. Вы сами запускаете тесты.
 

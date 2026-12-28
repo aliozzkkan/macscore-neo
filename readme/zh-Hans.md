@@ -1,6 +1,6 @@
 <p align="center"><a href="../README.md">Türkçe</a> · <a href="./en.md">English</a> · <a href="./de.md">Deutsch</a> · <a href="./fr.md">Français</a> · <a href="./es.md">Español</a> · <a href="./it.md">Italiano</a> · <a href="./pt-BR.md">Português (Brasil)</a> · <a href="./ja.md">日本語</a> · <a href="./ko.md">한국어</a> · <strong>简体中文</strong> · <a href="./ru.md">Русский</a></p>
 
-<p align="center"><img src="../docs/icon.png" width="96" alt=""></p>
+<p align="center"><img src="https://aliozzkkan.github.io/macscore-neo/icon.png" width="96" alt=""></p>
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>了解你的 MacBook 的硬件状况，看看购买二手 Mac 前需要检查哪些项目。</strong></p>
@@ -13,7 +13,7 @@
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=zh-Hans">官网</a>
 </p>
 
-![我的 Mac · 你的 MacBook 状态如何？](../docs/zh-Hans-owner.jpg)
+![我的 Mac · 你的 MacBook 状态如何？](https://aliozzkkan.github.io/macscore-neo/zh-Hans-owner.jpg)
 
 *截图使用示例数据。*
 
@@ -47,7 +47,7 @@ MacScore Neo 已通过 Apple 公证。打开 DMG，将 MacScore Neo 拖到右侧
 
 | 我要购买 | 硬件测试 |
 | --- | --- |
-| ![我要购买](../docs/zh-Hans-risk.jpg) | ![硬件测试](../docs/zh-Hans-tests.jpg) |
+| ![我要购买](https://aliozzkkan.github.io/macscore-neo/zh-Hans-risk.jpg) | ![硬件测试](https://aliozzkkan.github.io/macscore-neo/zh-Hans-tests.jpg) |
 
 通过 13 个步骤测试屏幕、键盘、接口和声音。由你决定何时开始。
 

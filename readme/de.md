@@ -1,6 +1,6 @@
 <p align="center"><a href="../README.md">Türkçe</a> · <a href="./en.md">English</a> · <strong>Deutsch</strong> · <a href="./fr.md">Français</a> · <a href="./es.md">Español</a> · <a href="./it.md">Italiano</a> · <a href="./pt-BR.md">Português (Brasil)</a> · <a href="./ja.md">日本語</a> · <a href="./ko.md">한국어</a> · <a href="./zh-Hans.md">简体中文</a> · <a href="./ru.md">Русский</a></p>
 
-<p align="center"><img src="../docs/icon.png" width="96" alt=""></p>
+<p align="center"><img src="https://aliozzkkan.github.io/macscore-neo/icon.png" width="96" alt=""></p>
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>Prüfe den Zustand deines MacBooks und erkenne mögliche Probleme vor dem Gebrauchtkauf.</strong></p>
@@ -13,7 +13,7 @@
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=de">Website</a>
 </p>
 
-![Mein Mac · Wie fit ist dein MacBook?](../docs/de-owner.jpg)
+![Mein Mac · Wie fit ist dein MacBook?](https://aliozzkkan.github.io/macscore-neo/de-owner.jpg)
 
 *Die Abbildungen zeigen Beispieldaten.*
 
@@ -47,7 +47,7 @@ Bitte vor dem Scan um Erlaubnis. Prüfe vor dem Bezahlen gemeinsam mit dem Verk�
 
 | Mac kaufen | Gerätetests |
 | --- | --- |
-| ![Mac kaufen](../docs/de-risk.jpg) | ![Gerätetests](../docs/de-tests.jpg) |
+| ![Mac kaufen](https://aliozzkkan.github.io/macscore-neo/de-risk.jpg) | ![Gerätetests](https://aliozzkkan.github.io/macscore-neo/de-tests.jpg) |
 
 Teste Display, Tastatur, Anschlüsse und Ton in 13 Schritten. Du startest die Tests selbst.
 

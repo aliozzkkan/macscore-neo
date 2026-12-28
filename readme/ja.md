@@ -1,6 +1,6 @@
 <p align="center"><a href="../README.md">Türkçe</a> · <a href="./en.md">English</a> · <a href="./de.md">Deutsch</a> · <a href="./fr.md">Français</a> · <a href="./es.md">Español</a> · <a href="./it.md">Italiano</a> · <a href="./pt-BR.md">Português (Brasil)</a> · <strong>日本語</strong> · <a href="./ko.md">한국어</a> · <a href="./zh-Hans.md">简体中文</a> · <a href="./ru.md">Русский</a></p>
 
-<p align="center"><img src="../docs/icon.png" width="96" alt=""></p>
+<p align="center"><img src="https://aliozzkkan.github.io/macscore-neo/icon.png" width="96" alt=""></p>
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>MacBook の状態を調べ、中古で購入する前に確認すべき点を把握できます。</strong></p>
@@ -13,7 +13,7 @@
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=ja">公式サイト</a>
 </p>
 
-![自分のMac · MacBookの調子は？](../docs/ja-owner.jpg)
+![自分のMac · MacBookの調子は？](https://aliozzkkan.github.io/macscore-neo/ja-owner.jpg)
 
 *画面はサンプルデータを使用しています。*
 
@@ -47,7 +47,7 @@ Apple の公証を受けています。DMG を開き、MacScore Neo を右側の
 
 | 購入予定 | 動作テスト |
 | --- | --- |
-| ![購入予定](../docs/ja-risk.jpg) | ![動作テスト](../docs/ja-tests.jpg) |
+| ![購入予定](https://aliozzkkan.github.io/macscore-neo/ja-risk.jpg) | ![動作テスト](https://aliozzkkan.github.io/macscore-neo/ja-tests.jpg) |
 
 画面、キーボード、端子、音声などを13ステップで確認。テストは任意のタイミングで開始できます。
 

@@ -1,6 +1,6 @@
 <p align="center"><a href="../README.md">Türkçe</a> · <a href="./en.md">English</a> · <a href="./de.md">Deutsch</a> · <a href="./fr.md">Français</a> · <a href="./es.md">Español</a> · <a href="./it.md">Italiano</a> · <a href="./pt-BR.md">Português (Brasil)</a> · <a href="./ja.md">日本語</a> · <strong>한국어</strong> · <a href="./zh-Hans.md">简体中文</a> · <a href="./ru.md">Русский</a></p>
 
-<p align="center"><img src="../docs/icon.png" width="96" alt=""></p>
+<p align="center"><img src="https://aliozzkkan.github.io/macscore-neo/icon.png" width="96" alt=""></p>
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>내 MacBook의 상태를 살펴보고 중고로 구입하기 전에 무엇을 확인해야 하는지 알아보세요.</strong></p>
@@ -13,7 +13,7 @@
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=ko">웹사이트</a>
 </p>
 
-![내 Mac · 내 MacBook의 상태는?](../docs/ko-owner.jpg)
+![내 Mac · 내 MacBook의 상태는?](https://aliozzkkan.github.io/macscore-neo/ko-owner.jpg)
 
 *화면에는 예시 데이터가 표시됩니다.*
 
@@ -47,7 +47,7 @@ Apple 공증을 받았습니다. DMG를 열고 MacScore Neo를 오른쪽 응용 
 
 | 구매 예정 | 기능 테스트 |
 | --- | --- |
-| ![구매 예정](../docs/ko-risk.jpg) | ![기능 테스트](../docs/ko-tests.jpg) |
+| ![구매 예정](https://aliozzkkan.github.io/macscore-neo/ko-risk.jpg) | ![기능 테스트](https://aliozzkkan.github.io/macscore-neo/ko-tests.jpg) |
 
 화면, 키보드, 포트와 소리를 13단계로 확인하세요. 원할 때 테스트를 시작합니다.
 

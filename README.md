@@ -1,6 +1,6 @@
 <p align="center"><strong>Türkçe</strong> · <a href="readme/en.md">English</a> · <a href="readme/de.md">Deutsch</a> · <a href="readme/fr.md">Français</a> · <a href="readme/es.md">Español</a> · <a href="readme/it.md">Italiano</a> · <a href="readme/pt-BR.md">Português (Brasil)</a> · <a href="readme/ja.md">日本語</a> · <a href="readme/ko.md">한국어</a> · <a href="readme/zh-Hans.md">简体中文</a> · <a href="readme/ru.md">Русский</a></p>
 
-<p align="center"><img src="docs/icon.png" width="96" alt=""></p>
+<p align="center"><img src="https://aliozzkkan.github.io/macscore-neo/icon.png" width="96" alt=""></p>
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>MacBook’unun pilini, depolamasını ve performansını kontrol et. İkinci el alırken devir risklerini gör.</strong></p>
@@ -13,7 +13,7 @@
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=tr">Web sitesi</a>
 </p>
 
-![Kendi Mac’im · MacBook’un ne durumda?](docs/tr-owner.jpg)
+![Kendi Mac’im · MacBook’un ne durumda?](https://aliozzkkan.github.io/macscore-neo/tr-owner.jpg)
 
 *Ekran görüntülerinde örnek veriler kullanılmıştır.*
 
@@ -55,7 +55,7 @@ Pil kapasitesi, döngü ve servis kesintilerinin yalnızca en büyüğü uygulan
 
 | Devir kontrolü | Fiziksel testler |
 | --- | --- |
-| [![Etkinleştirme Kilidi açık örnek Mac](docs/tr-risk.jpg)](docs/tr-risk.jpg) | [![13 adımlı fiziksel test ekranı](docs/tr-tests.jpg)](docs/tr-tests.jpg) |
+| [![Etkinleştirme Kilidi açık örnek Mac](https://aliozzkkan.github.io/macscore-neo/tr-risk.jpg)](https://aliozzkkan.github.io/macscore-neo/tr-risk.jpg) | [![13 adımlı fiziksel test ekranı](https://aliozzkkan.github.io/macscore-neo/tr-tests.jpg)](https://aliozzkkan.github.io/macscore-neo/tr-tests.jpg) |
 
 - [ ] Satıcıdan izin al. Model, çip, bellek ve disk kapasitesini ilandaki bilgilerle karşılaştır.
 - [ ] Etkinleştirme Kilidi, kurumsal yönetim ve otomatik kayıt uyarılarına bak. Bir devir engeli varsa çözülmeden ödeme yapma.

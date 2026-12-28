@@ -1,6 +1,6 @@
 <p align="center"><a href="../README.md">Türkçe</a> · <strong>English</strong> · <a href="./de.md">Deutsch</a> · <a href="./fr.md">Français</a> · <a href="./es.md">Español</a> · <a href="./it.md">Italiano</a> · <a href="./pt-BR.md">Português (Brasil)</a> · <a href="./ja.md">日本語</a> · <a href="./ko.md">한국어</a> · <a href="./zh-Hans.md">简体中文</a> · <a href="./ru.md">Русский</a></p>
 
-<p align="center"><img src="../docs/icon.png" width="96" alt=""></p>
+<p align="center"><img src="https://aliozzkkan.github.io/macscore-neo/icon.png" width="96" alt=""></p>
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>Check your MacBook’s health and know what to look for before buying a used Mac.</strong></p>
@@ -13,7 +13,7 @@
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=en">Website</a>
 </p>
 
-![My Mac · How’s your MacBook doing?](../docs/en-owner.jpg)
+![My Mac · How’s your MacBook doing?](https://aliozzkkan.github.io/macscore-neo/en-owner.jpg)
 
 *Screenshots show sample data.*
 
@@ -55,7 +55,7 @@ Only the largest battery deduction applies across capacity, cycles and service s
 
 | Transfer check | Physical tests |
 | --- | --- |
-| [![Sample Mac with Activation Lock enabled](../docs/en-risk.jpg)](../docs/en-risk.jpg) | [![The 13 guided physical checks](../docs/en-tests.jpg)](../docs/en-tests.jpg) |
+| [![Sample Mac with Activation Lock enabled](https://aliozzkkan.github.io/macscore-neo/en-risk.jpg)](https://aliozzkkan.github.io/macscore-neo/en-risk.jpg) | [![The 13 guided physical checks](https://aliozzkkan.github.io/macscore-neo/en-tests.jpg)](https://aliozzkkan.github.io/macscore-neo/en-tests.jpg) |
 
 - [ ] Ask for permission to scan. Compare the model, chip, memory and storage with the listing.
 - [ ] Check Activation Lock, device management and automated enrollment. Wait for the seller to resolve any transfer blocks before paying.

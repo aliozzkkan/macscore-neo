@@ -1,6 +1,6 @@
 <p align="center"><a href="../README.md">Türkçe</a> · <a href="./en.md">English</a> · <a href="./de.md">Deutsch</a> · <a href="./fr.md">Français</a> · <a href="./es.md">Español</a> · <strong>Italiano</strong> · <a href="./pt-BR.md">Português (Brasil)</a> · <a href="./ja.md">日本語</a> · <a href="./ko.md">한국어</a> · <a href="./zh-Hans.md">简体中文</a> · <a href="./ru.md">Русский</a></p>
 
-<p align="center"><img src="../docs/icon.png" width="96" alt=""></p>
+<p align="center"><img src="https://aliozzkkan.github.io/macscore-neo/icon.png" width="96" alt=""></p>
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>Controlla lo stato del tuo MacBook e scopri cosa verificare prima di acquistarne uno usato.</strong></p>
@@ -13,7 +13,7 @@
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=it">Sito web</a>
 </p>
 
-![Il mio Mac · Come sta il tuo MacBook?](../docs/it-owner.jpg)
+![Il mio Mac · Come sta il tuo MacBook?](https://aliozzkkan.github.io/macscore-neo/it-owner.jpg)
 
 *Le schermate mostrano dati di esempio.*
 
@@ -47,7 +47,7 @@ Chiedi il permesso prima della scansione. Prima di pagare, collega il Mac a Inte
 
 | Lo acquisterò | Test fisici |
 | --- | --- |
-| ![Lo acquisterò](../docs/it-risk.jpg) | ![Test fisici](../docs/it-tests.jpg) |
+| ![Lo acquisterò](https://aliozzkkan.github.io/macscore-neo/it-risk.jpg) | ![Test fisici](https://aliozzkkan.github.io/macscore-neo/it-tests.jpg) |
 
 Prova schermo, tastiera, porte e audio in 13 passaggi. Decidi tu quando iniziare.
 
