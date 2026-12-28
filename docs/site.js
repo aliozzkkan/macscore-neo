@@ -118,6 +118,7 @@ const preview = document.querySelector('#preview');
 const film = document.querySelector('#film');
 const video = film.querySelector('video');
 let current = 0;
+let filmLanguage;
 
 function render() {
   const locale = language.value;
@@ -148,6 +149,12 @@ language.onchange = () => {
 };
 screens.forEach((item, i) => item.onclick = () => { current = i; render(); });
 document.querySelector('#watch').onclick = () => {
+  if (filmLanguage !== language.value) {
+    filmLanguage = language.value;
+    for (const track of video.textTracks) {
+      track.mode = track.language === filmLanguage && filmLanguage !== 'tr' ? 'showing' : 'disabled';
+    }
+  }
   film.showModal();
   video.play().catch(() => {}); // Native controls remain available if autoplay is restricted.
 };

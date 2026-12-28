@@ -21,3 +21,5 @@ Başlangıçta “Kendi Mac’im” ve “Satın alacağım” arasında seçim 
 ## Tanıtım sitesi
 
 GitHub Pages, docs klasöründeki statik sayfayı sunar. Buz paletinin açık yüzeylerini ve mavi ana eylemi kullanın. Önizleme değiştiğinde örnek tarama açıklaması da değişir. Dar ekranlarda metin ile görüntüyü alt alta yerleştirin. Gösterimler için kurgusal ölçümler kullanın. Videoyu kendiliğinden oynatmayın. İmzalama ve kurulum durumunu sayfada görünür tutun.
+
+36 saniyelik filmde bilgisayarın içi temsili bir 3B modelle gösterilir. Neo ekranı örnek verilerle koddan çizilir. Sekiz ekran deseni filmde yan yana gösterilir. Küçük ekranlarda 720p, diğer ekranlarda 1080p sürümünü sunun. Türkçe dışındaki dillerde altyazıyı seçilen dilde başlatın.
