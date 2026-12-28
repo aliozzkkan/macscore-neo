@@ -13,4 +13,10 @@
 
 - Sürüm ve derleme numaralarını `Portable/Info.plist` içinde artırın. `MACSCORE_DISTRIBUTION_SIGN=1 make test-neo` güvenli zaman damgası ve Developer ID imzası ekler. `dist/notary-input/MacScore-Neo.zip` yalnızca noter başvurusu içindir. Yerel imzalı paketleri veya başvuru paketini yayınlamayın.
 - Apple noter onayı için Xcode’da Developer ID dağıtımını kullanıp onaylı uygulamayı dışa aktarın. Alternatif olarak başvuru ZIP’ini `xcrun notarytool submit` ile gönderin. Accepted sonucundan sonra aynı ZIP’ten çıkan uygulamaya `xcrun stapler staple` ile onay belgesini ekleyin. Uygulamayı yeniden imzalamayın.
-- `bash scripts/package-notarized.sh "/yol/MacScore Neo.app"` komutu son ZIP’i açıp sürümü, iki mimariyi, imzayı, noter belgesini ve Gatekeeper sonucunu doğrular. GitHub sürümüne yalnızca `dist/release/<sürüm>/` içindeki ZIP ve SHA256SUMS.txt dosyalarını yükleyin. İndirmeyi tekrar doğrulayıp site sürümünü ve kurulum metinlerini eşleştirin.
+- `bash scripts/package-notarized.sh "/yol/MacScore Neo.app"` komutu son ZIP’i açıp sürümü, iki mimariyi, imzayı, noter belgesini ve Gatekeeper sonucunu doğrular. Doğrulanmış ZIP’i aynı sürümün DMG paketi için kaynak olarak kullanın.
+
+### DMG paketi
+
+- macOS ve Xcode üzerinde `python3 -m venv .build/dmg-env` ve `.build/dmg-env/bin/python -m pip install dmgbuild==1.6.5` ile ayrı bir ortam hazırlayın. `PATH="$PWD/.build/dmg-env/bin:$PATH" bash scripts/build-dmg.sh` imzalı disk görüntüsünü üretir. Finder’da yerleşimi ve Uygulamalar kısayolunu kontrol edin.
+- `dist/notary-input/MacScore-Neo.dmg` dosyasını `xcrun notarytool submit` ile ayrıca Apple’a gönderin. Kimlik doğrulaması için yerel bir profil kullanın. Apple’ın Accepted sonucundan sonra aynı dosyayı yeniden oluşturmadan `bash scripts/package-dmg.sh` çalıştırın. Komut onay belgesini ekler, disk ve uygulamayı denetler, ZIP içeriğiyle karşılaştırır ve iki indirme için SHA256SUMS.txt üretir.
+- Yalnızca `dist/release/<sürüm>/` dizinindeki MacScore-Neo.dmg, MacScore-Neo.zip ve SHA256SUMS.txt dosyalarını GitHub sürümüne yükleyin. Onaylı DMG’nin indirmesini kontrol ettikten sonra sitedeki sürüm, DMG bağlantısı ve kurulum metinlerini eşleştirin.
