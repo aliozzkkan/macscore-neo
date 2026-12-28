@@ -28,6 +28,7 @@ struct MacScoreDesktop: App {
     @State private var extended = false
     @State private var disk = false
     @State private var selling = false
+    @State private var buying = true
     @State private var facts: Facts?
     @State private var started = Date()
     @State private var answers = [String: Bool]()
@@ -206,7 +207,8 @@ struct MacScoreDesktop: App {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(component?.title ?? page.title).roundText(30, .heavy)
-                Text(facts?.model ?? L("Bu Mac’in donanımı ve devir riskleri"))
+                Text(facts?.hardwareSummary ?? L("Bu Mac’in donanımı ve devir riskleri"))
+                    .lineLimit(2).minimumScaleFactor(0.87)
                     .roundText(15, .medium).foregroundStyle(Art.ink.opacity(0.78))
             }
             Spacer()
@@ -272,7 +274,7 @@ struct MacScoreDesktop: App {
     }
 
     private func scorePanel(_ r: Report) -> some View {
-        let issues = r.priorities
+        let issues = buying ? r.priorities : r.hardwarePriorities
         let total = PhysicalStep.allCases.count
         let action =
             answers.isEmpty
@@ -281,16 +283,28 @@ struct MacScoreDesktop: App {
             ScoreSummary(report: r) { navigate(.measurements) }
             Divider()
             VStack(alignment: .leading, spacing: 6) {
-                Text(L("Satın alma değerlendirmesi")).roundText(12).foregroundStyle(Art.ink.opacity(0.78))
-                Text(r.decision.title).roundText(18, .bold)
-                    .foregroundStyle(
-                        r.decision == .stop
-                            ? Art.tint(.critical) : r.decision == .handover ? Art.mint : Art.tint(.warning))
+                if buying {
+                    Text(L("Satın alma değerlendirmesi")).roundText(12).foregroundStyle(Art.ink.opacity(0.78))
+                    Text(r.decision.title).roundText(18, .bold).foregroundStyle(
+                        r.decision == .handover ? Art.mint : Art.tint(r.decisionState))
+                } else {
+                    Text(L("Donanım durumu")).roundText(12).foregroundStyle(Art.soft)
+                    Text(issues.first?.name ?? L("Ölçülen donanımda uyarı yok.")).roundText(17, .bold)
+                        .foregroundStyle(issues.first.map { Art.tint($0.state) } ?? Art.mint)
+                }
                 if issues.isEmpty {
-                    Button(L("Devir kontrollerini incele")) { navigate(.transfer) }.buttonStyle(.plain)
+                    if buying {
+                        if r.facts.load == nil {
+                            Text(L("Hızlı tarama, yük altında performansı ölçmez.")).roundText(13, .medium)
+                        }
+                        Button(L("Devir kontrollerini incele")) { navigate(.transfer) }.buttonStyle(.plain)
+                    } else {
+                        Text(r.facts.load == nil ? L("Hızlı tarama, yük altında performansı ölçmez.")
+                            : L("Devir güvenliğini satıştan önce kontrol edin.")).roundText(13, .medium)
+                    }
                 } else {
                     if let first = issues.first {
-                        Text(first.action ?? first.detail).roundText(13, .medium)
+                        Text(buying ? (first.action ?? first.detail) : first.detail).roundText(13, .medium)
                             .fixedSize(horizontal: false, vertical: true).foregroundStyle(Art.ink.opacity(0.9))
                     }
                     HStack(spacing: 10) {
@@ -320,6 +334,7 @@ struct MacScoreDesktop: App {
                 } label: {
                     Label(action, systemImage: answers.count == total ? "checklist" : "play.fill")
                         .roundText(14, .bold).foregroundStyle(Art.onAccent)
+                        .lineLimit(1).minimumScaleFactor(0.77).padding(.horizontal, 6)
                         .frame(width: 218, height: 40)
                         .actionBackground()
                 }.buttonStyle(.plain)
@@ -539,7 +554,7 @@ struct MacScoreDesktop: App {
                 GeometryReader { geo in
                     ScrollView {
                         ScanSetup(
-                            mode: $mode, extended: $extended, disk: $disk, selling: $selling,
+                            mode: $mode, extended: $extended, disk: $disk, selling: $selling, buying: $buying,
                             hasReport: facts != nil, start: requestScan, back: { navigate(.overview) },
                             verify: { reviewReceipt() }, tools: { navigate(.tests, tests: .start) },
                             history: { history = true }

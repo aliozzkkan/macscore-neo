@@ -66,6 +66,7 @@ struct ScanSetup: View {
     @Binding var extended: Bool
     @Binding var disk: Bool
     @Binding var selling: Bool
+    @Binding var buying: Bool
     let hasReport: Bool
     let start: () -> Void
     let back: () -> Void
@@ -143,7 +144,15 @@ struct ScanSetup: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 26) {
             VStack(alignment: .leading, spacing: 7) {
-                Text(hasReport ? L("Yeni tarama") : L("Bu Mac’i tara")).roundText(36, .bold)
+                HStack {
+                    Text(hasReport ? L("Yeni tarama") : L("Bu Mac’i tara")).roundText(35, .bold)
+                        .lineLimit(1).minimumScaleFactor(0.74)
+                    Spacer(minLength: 12)
+                    Picker(L("Tarama amacı"), selection: $buying) {
+                        Text(L("Kendi Mac’im")).tag(false)
+                        Text(L("Satın alacağım")).tag(true)
+                    }.pickerStyle(.segmented).labelsHidden().fixedSize()
+                }
                 Text(L("Donanım puanını ve olası sorunları görmek için tarama türünü seçin."))
                     .roundText(16, .medium).foregroundStyle(Art.soft)
             }

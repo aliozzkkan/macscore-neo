@@ -13,3 +13,7 @@
 ## Dil
 
 Dünya simgesi, geçerli dili ve sistem diline dönme seçeneğini gösterir. Dil değişikliği tarama sonuçlarını ve yanıtları korur. Ölçüm veya fiziksel test sırasında dili değiştirmeyi kilitleyin. Uzun metinlerin ikinci satıra geçmesine izin verin. Donanım adları, ölçüm değerleri ve dosya kimlikleri çevrilmez.
+
+## Tarama amacı
+
+Başlangıçta “Kendi Mac’im” ve “Satın alacağım” arasında seçim yapılır. Satın alma varsayılandır. İlkinde sağlık bulguları başa gelir. İkincisinde ödeme öncesi riskleri ve kilidi vurgulayın. Her iki durumda da aynı cihazdan aynı puan hesaplanır. Sonuç başlığında okunan model, çip, RAM ve disk kapasitesi yer alır. Hızlı taramada yük performansı ölçülmüş gibi sunulmaz.
