@@ -1,6 +1,6 @@
 # MacScore Neo
 
-[Mac için indir](https://github.com/aliozzkkan/macscore-neo/releases/latest/download/MacScore-Neo.zip) · [Web sitesi](https://aliozzkkan.github.io/macscore-neo/?lang=tr) · [36 saniyelik 3B tanıtım](https://aliozzkkan.github.io/macscore-neo/launch.mp4?v=3) · [Sürümler](https://github.com/aliozzkkan/macscore-neo/releases)
+[Mac için indir](https://github.com/aliozzkkan/macscore-neo/releases/latest/download/MacScore-Neo.zip) · [Web sitesi](https://aliozzkkan.github.io/macscore-neo/?lang=tr) · [36 saniyelik 3B tanıtım](https://aliozzkkan.github.io/macscore-neo/launch.mp4?v=4) · [Sürümler](https://github.com/aliozzkkan/macscore-neo/releases)
 
 MacScore Neo, MacBook’un donanım durumunu ve kapasitesini cihaz üzerinde kontrol eden ücretsiz, açık kaynaklı bir macOS uygulamasıdır. Hesap açmanız gerekmez. Tarama sonuçları kendiliğinden paylaşılmaz.
 
