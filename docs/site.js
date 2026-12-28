@@ -153,8 +153,8 @@ document.querySelector('#watch').onclick = () => {
   const mobile = window.matchMedia('(max-width: 760px)').matches;
   const turkish = locale === 'tr';
   const source = turkish
-    ? (mobile ? 'launch-mobile.mp4?v=4' : 'launch.mp4?v=4')
-    : (mobile ? 'launch-en-mobile.mp4' : 'launch-en.mp4');
+    ? (mobile ? 'launch-mobile.mp4?v=6' : 'launch.mp4?v=6')
+    : (mobile ? 'launch-en-mobile.mp4?v=6' : 'launch-en.mp4?v=6');
   const changed = video.getAttribute('src') !== source;
   // Switch tracks before loading the film so the previous opening cue disappears.
   if (changed || captionLanguage !== locale) {
@@ -165,7 +165,7 @@ document.querySelector('#watch').onclick = () => {
   }
   if (changed) {
     video.lang = turkish ? 'tr' : 'en';
-    video.poster = turkish ? 'poster.jpg' : 'poster-en.jpg';
+    video.poster = turkish ? 'poster.jpg?v=6' : 'poster-en.jpg?v=6';
     video.src = source;
   }
   film.showModal();

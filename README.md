@@ -1,6 +1,6 @@
 # MacScore Neo
 
-[Mac için indir](https://github.com/aliozzkkan/macscore-neo/releases/latest/download/MacScore-Neo.zip) · [Web sitesi](https://aliozzkkan.github.io/macscore-neo/?lang=tr) · [Türkçe tanıtım](https://aliozzkkan.github.io/macscore-neo/launch.mp4?v=4) · [English trailer](https://aliozzkkan.github.io/macscore-neo/launch-en.mp4) · [Sürümler](https://github.com/aliozzkkan/macscore-neo/releases)
+[Mac için indir](https://github.com/aliozzkkan/macscore-neo/releases/latest/download/MacScore-Neo.zip) · [Web sitesi](https://aliozzkkan.github.io/macscore-neo/?lang=tr) · [Türkçe tanıtım](https://aliozzkkan.github.io/macscore-neo/launch.mp4?v=6) · [English trailer](https://aliozzkkan.github.io/macscore-neo/launch-en.mp4?v=6) · [Sürümler](https://github.com/aliozzkkan/macscore-neo/releases)
 
 MacScore Neo, MacBook’un donanım durumunu ve kapasitesini cihaz üzerinde kontrol eden ücretsiz, açık kaynaklı bir macOS uygulamasıdır. Hesap açmanız gerekmez. Tarama sonuçları kendiliğinden paylaşılmaz.
 
@@ -26,7 +26,7 @@ Görüntüler örnek ölçümlerle hazırlandı. [Puanlama yöntemi](docs/method
 
 ## English
 
-[Download for Mac](https://github.com/aliozzkkan/macscore-neo/releases/latest/download/MacScore-Neo.zip) · [Website](https://aliozzkkan.github.io/macscore-neo/?lang=en) · [Watch the trailer](https://aliozzkkan.github.io/macscore-neo/launch-en.mp4) · [Release notes](https://github.com/aliozzkkan/macscore-neo/releases/latest)
+[Download for Mac](https://github.com/aliozzkkan/macscore-neo/releases/latest/download/MacScore-Neo.zip) · [Website](https://aliozzkkan.github.io/macscore-neo/?lang=en) · [Watch the trailer](https://aliozzkkan.github.io/macscore-neo/launch-en.mp4?v=6) · [Release notes](https://github.com/aliozzkkan/macscore-neo/releases/latest)
 
 Check battery health, chip, memory, storage and handover risks offline. Choose **My Mac** for hardware health or **Buying a Mac** for transfer warnings. The score measures hardware condition. A high score cannot establish ownership or rule out a lock. Always check setup online with the seller before paying.
 

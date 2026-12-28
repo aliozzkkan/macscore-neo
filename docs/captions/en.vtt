@@ -1,37 +1,73 @@
 WEBVTT
 
-00:00:00.140 --> 00:00:02.940
-Would you buy this MacBook?
+00:00:00.000 --> 00:00:02.040 line:1.5% position:44% size:78%
+[Electronic music]
+We start a quick scan.
 
-00:00:03.230 --> 00:00:04.790 line:8%
-Scan it first.
+00:00:02.050 --> 00:00:04.640 line:1.5% position:44% size:78%
+The median time for 5 scans was 0.74 s.
+Times vary by device.
 
-00:00:05.020 --> 00:00:06.980 line:8%
-What’s inside?
+00:00:04.690 --> 00:00:08.450 line:1.5% position:44% size:78%
+Model, memory, SSD, battery, lock,
+management and crash records checked.
 
-00:00:07.100 --> 00:00:09.580
-Sample Mac · M2 Pro · 16 GB RAM · 501 GB SSD
+00:00:08.950 --> 00:00:13.180 line:1.5% position:44% size:78%
+The battery retains 93% of its capacity.
+That costs five points.
 
-00:00:09.730 --> 00:00:12.010
-Battery health 93% · 5 points off
+00:00:13.540 --> 00:00:17.420 line:1.5% position:44% size:78%
+One system crash in the past 30 days
+takes off another point.
 
-00:00:14.300 --> 00:00:16.910
-Looks good. But is it locked?
+00:00:17.900 --> 00:00:21.180 line:1.5% position:44% size:78%
+The preliminary score is 94.
 
-00:00:18.210 --> 00:00:20.840
-Activation Lock is on. Don’t pay until it’s off.
+00:00:21.590 --> 00:00:23.750 line:1.5% position:44% size:78%
+We choose a three-minute full scan.
 
-00:00:22.340 --> 00:00:24.650 line:6% position:43% size:82%
-The seller must turn off Find My and sign out.
+00:00:23.900 --> 00:00:27.330 line:1.5% position:44% size:78%
+We confirm the load test
+for CPU, graphics and memory.
 
-00:00:24.780 --> 00:00:26.890
-Switch from list to widgets.
+00:00:27.440 --> 00:00:30.040 line:1.5% position:44% size:78%
+The test is shown at 30 times real speed.
 
-00:00:27.080 --> 00:00:28.840
-13 hands-on checks
+00:00:30.120 --> 00:00:33.500 line:1.5% position:44% size:78%
+The CPU, graphics and memory
+are tested under load.
 
-00:00:28.960 --> 00:00:30.790
-8 display patterns
+00:00:33.930 --> 00:00:37.610 line:1.5% position:44% size:78%
+CPU performance dropped 30%.
+Stability loses two points.
 
-00:00:32.540 --> 00:00:35.960 line:8%
-Scan before you buy.
+00:00:37.980 --> 00:00:40.560 line:1.5% position:44% size:78%
+The preliminary score is 92.
+Time for the physical tests.
+
+00:00:40.850 --> 00:00:45.470 line:1.5% position:44% size:78%
+We check eight display patterns
+for dead pixels, marks and lines.
+
+00:00:45.900 --> 00:00:47.830 line:1.5% position:44% size:78%
+The screen looks clear. No issues.
+
+00:00:48.100 --> 00:00:53.970 line:1.5% position:44% size:78%
+[Key taps]
+Each distinct key lights up as we press it.
+
+00:00:54.340 --> 00:00:58.630 line:1.5% position:44% size:78%
+We click and drag across
+24 areas of the MacBook trackpad.
+
+00:00:59.150 --> 00:01:03.080 line:1.5% position:44% size:78%
+We report a USB issue.
+Ports and charging lose four points.
+
+00:01:03.350 --> 00:01:07.330 line:1.5% position:44% size:78%
+The preliminary score is 88.
+Remaining tests may lower it.
+
+00:01:08.590 --> 00:01:11.950 line:1.5% position:44% size:78%
+MacScore Neo is free and open source.
+[Music ends]

@@ -1,37 +1,74 @@
 WEBVTT
 
-00:00:00.140 --> 00:00:02.940
-Achèteriez-vous ce MacBook ?
+00:00:00.000 --> 00:00:02.040 line:1.5% position:44% size:78%
+[Musique électronique]
+On lance l’analyse rapide.
 
-00:00:03.230 --> 00:00:04.790 line:8%
-Lancez une analyse.
+00:00:02.050 --> 00:00:04.640 line:1.5% position:44% size:78%
+Sur ce Mac, la médiane de 5 essais
+est de 0,74 s. La durée peut varier.
 
-00:00:05.020 --> 00:00:06.980 line:8%
-Que contient-il ?
+00:00:04.690 --> 00:00:08.450 line:1.5% position:44% size:78%
+Modèle, mémoire, SSD, batterie, verrouillage,
+gestion et plantages ont été vérifiés.
 
-00:00:07.100 --> 00:00:09.580
-Exemple · M2 Pro · 16 Go de RAM · SSD de 501 Go
+00:00:08.950 --> 00:00:13.180 line:1.5% position:44% size:78%
+La batterie conserve 93 % de sa capacité.
+Elle perd cinq points.
 
-00:00:09.730 --> 00:00:12.010
-Batterie à 93 % · −5 points
+00:00:13.540 --> 00:00:17.420 line:1.5% position:44% size:78%
+Un plantage système en 30 jours
+coûte un point de plus.
 
-00:00:14.300 --> 00:00:16.910
-95 points. Et le verrouillage ?
+00:00:17.900 --> 00:00:21.180 line:1.5% position:44% size:78%
+L’analyse rapide donne une note
+provisoire de 94 sur 100.
 
-00:00:18.210 --> 00:00:20.840
-Verrouillage d’activation actif. Ne payez pas.
+00:00:21.590 --> 00:00:23.750 line:1.5% position:44% size:78%
+On choisit l’analyse complète de 3 min.
 
-00:00:22.340 --> 00:00:24.650 line:6% position:43% size:82%
-Le vendeur doit désactiver Localiser.
+00:00:23.900 --> 00:00:27.330 line:1.5% position:44% size:78%
+On confirme le test en charge
+du processeur, du GPU et de la mémoire.
 
-00:00:24.780 --> 00:00:26.890
-Passez de la liste aux widgets.
+00:00:27.440 --> 00:00:30.040 line:1.5% position:44% size:78%
+Le test est présenté en accéléré, à 30×.
 
-00:00:27.080 --> 00:00:28.840
-13 contrôles manuels
+00:00:30.120 --> 00:00:33.500 line:1.5% position:44% size:78%
+Le processeur, le GPU et la mémoire
+sont testés en charge.
 
-00:00:28.960 --> 00:00:30.790
-8 mires pour l’écran
+00:00:33.930 --> 00:00:37.610 line:1.5% position:44% size:78%
+Le processeur ralentit de 30 %.
+La stabilité perd deux points.
 
-00:00:32.540 --> 00:00:35.960 line:8%
-Analysez avant d’acheter.
+00:00:37.980 --> 00:00:40.560 line:1.5% position:44% size:78%
+Note provisoire de 92.
+Passons aux tests physiques.
+
+00:00:40.850 --> 00:00:45.470 line:1.5% position:44% size:78%
+On cherche des pixels morts, des taches
+ou des lignes sur huit mires.
+
+00:00:45.900 --> 00:00:47.830 line:1.5% position:44% size:78%
+L’image est nette. Aucun problème.
+
+00:00:48.100 --> 00:00:53.970 line:1.5% position:44% size:78%
+[Bruit des touches]
+Chaque touche pressée s’allume.
+
+00:00:54.340 --> 00:00:58.630 line:1.5% position:44% size:78%
+On clique et on fait glisser le doigt
+sur les 24 zones du trackpad du MacBook.
+
+00:00:59.150 --> 00:01:03.080 line:1.5% position:44% size:78%
+On signale un problème USB. Les ports
+et la recharge perdent quatre points.
+
+00:01:03.350 --> 00:01:07.330 line:1.5% position:44% size:78%
+Note provisoire de 88. Les tests restants
+peuvent encore faire baisser la note.
+
+00:01:08.590 --> 00:01:11.950 line:1.5% position:44% size:78%
+MacScore Neo est gratuit et open source.
+[Fin de la musique]
