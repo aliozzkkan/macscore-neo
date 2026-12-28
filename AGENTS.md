@@ -8,3 +8,9 @@
 - Gerçek cihaz raporlarını, imza anahtarlarını, kullanıcı geçmişini ve oluşturulan paketleri Git’e eklemeyin.
 - Arayüz metinlerini L("Türkçe metin") ile çağırın. Her dilde Locales/*.json içindeki aynı kimliği ve numaralı değişkenleri kullanın. scripts/catalogs.swift derleme sırasında tüm dilleri doğrular ve sistem izin metinlerini paketler. Komut satırı ve bağımsız HTML doğrulayıcı Türkçedir.
 - GitHub Pages kaynağı main dalındaki docs dizinidir. Sürüm bağlantısı ile indirme adını GitHub Releases ile eşleştirin. site.js metinlerini ve cihaz örneklerini yerel HTTP sunucusunda telefon ve masaüstü boyutlarında sınayın. Gerçek raporları tanıtımda kullanmayın.
+
+## GitHub dağıtımı
+
+- Sürüm ve derleme numaralarını `Portable/Info.plist` içinde artırın. `MACSCORE_DISTRIBUTION_SIGN=1 make test-neo` güvenli zaman damgası ve Developer ID imzası ekler. `dist/notary-input/MacScore-Neo.zip` yalnızca noter başvurusu içindir. Yerel imzalı paketleri veya başvuru paketini yayınlamayın.
+- Apple noter onayı için Xcode’da Developer ID dağıtımını kullanıp onaylı uygulamayı dışa aktarın. Alternatif olarak başvuru ZIP’ini `xcrun notarytool submit` ile gönderin. Accepted sonucundan sonra aynı ZIP’ten çıkan uygulamaya `xcrun stapler staple` ile onay belgesini ekleyin. Uygulamayı yeniden imzalamayın.
+- `bash scripts/package-notarized.sh "/yol/MacScore Neo.app"` komutu son ZIP’i açıp sürümü, iki mimariyi, imzayı, noter belgesini ve Gatekeeper sonucunu doğrular. GitHub sürümüne yalnızca `dist/release/<sürüm>/` içindeki ZIP ve SHA256SUMS.txt dosyalarını yükleyin. İndirmeyi tekrar doğrulayıp site sürümünü ve kurulum metinlerini eşleştirin.

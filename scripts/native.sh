@@ -9,10 +9,16 @@ trap 'rm -rf "$work"' EXIT
 name="MacScore Neo"
 executable=MacScoreNeo
 archive=MacScore-Neo.zip
+output=dist
+distribution=${MACSCORE_DISTRIBUTION_SIGN:-0}
+if [[ "$distribution" == 1 ]]; then
+    [[ "${MACSCORE_LOCAL_SIGN:-0}" != 1 ]] || { echo 'İki imza modu aynı anda seçilemez.' >&2; exit 64; }
+    output=dist/notary-input
+fi
 sources=(Desktop/*.swift Neo/*.swift)
 bundle="$work/$name.app"
 app="$bundle/Contents"
-mkdir -p dist "$app/MacOS" "$app/Resources"
+mkdir -p "$output" "$app/MacOS" "$app/Resources"
 for src in Sources/macscore/*.swift; do
     if [[ $src != */main.swift ]]; then sources+=("$src"); fi
 done
@@ -29,18 +35,24 @@ xcrun swiftc Sources/macscore/{Assessment,ScoreV2,Catalog,Model,Diagnostics,Loca
 "$work/render" > "$app/Resources/MacScore-Dogrula.html"
 plutil -lint -- "$app/Info.plist"
 sign=(--sign -)
-if [[ "${MACSCORE_LOCAL_SIGN:-0}" == 1 ]]; then
+if [[ "${MACSCORE_LOCAL_SIGN:-0}" == 1 || "$distribution" == 1 ]]; then
     identity=$(security find-identity -v -p codesigning | awk '/"Developer ID Application: / {key=$2; n++} END {if (n==1) print key}')
     if [[ -z "$identity" ]]; then
-        echo 'Yerel imza için anahtarlıkta tek bir geçerli Developer ID Application sertifikası gerekiyor.' >&2
+        echo 'İmza için anahtarlıkta tek bir geçerli Developer ID Application sertifikası gerekiyor.' >&2
         exit 64
     fi
-    sign=(--sign "$identity" --options runtime --timestamp=none)
+    timestamp=--timestamp=none
+    if [[ "$distribution" == 1 ]]; then timestamp=--timestamp; fi
+    sign=(--sign "$identity" --options runtime "$timestamp")
 fi
 codesign "${sign[@]}" --force --entitlements Desktop/MacScore.entitlements "$bundle"
 codesign --verify --strict --all-architectures "$bundle"
 for arch in arm64 x86_64; do
     xcrun lipo "$app/MacOS/$executable" -verify_arch "$arch"
+    if [[ "$distribution" == 1 ]]; then
+        details=$(codesign -dvv --arch "$arch" "$bundle" 2>&1)
+        grep -q '^Timestamp=' <<<"$details" || { echo "$arch için güvenli zaman damgası eksik." >&2; exit 1; }
+    fi
 done
 ditto -c -k --norsrc --keepParent "$bundle" "$work/$archive"
 if [[ ${1:-} == test-neo ]]; then
@@ -60,5 +72,9 @@ if [[ ${1:-} == test-neo ]]; then
         "${tests[@]}" -o "$work/tests"
     "$work/tests"
 fi
-mv "$work/$archive" "dist/$archive"
-echo "Yerel test paketi hazır · dist/$archive"
+mv "$work/$archive" "$output/$archive"
+if [[ "$distribution" == 1 ]]; then
+    echo "Apple noter denetimine hazır · $output/$archive"
+else
+    echo "Yerel test paketi hazır · $output/$archive"
+fi
