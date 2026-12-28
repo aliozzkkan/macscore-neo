@@ -6,12 +6,12 @@ enum WorkspacePage: String, CaseIterable, Identifiable {
     var id: Self { self }
     var title: String {
         switch self {
-        case .overview: return "Tarama sonuçları"
-        case .measurements: return "Ölçümler"
-        case .tests: return "Fiziksel testler"
-        case .transfer: return "Devir güvenliği"
-        case .export: return "Raporlar"
-        case .preferences: return "Tarama ayarları"
+        case .overview: return L("Tarama sonuçları")
+        case .measurements: return L("Ölçümler")
+        case .tests: return L("Fiziksel testler")
+        case .transfer: return L("Devir güvenliği")
+        case .export: return L("Raporlar")
+        case .preferences: return L("Tarama ayarları")
         }
     }
     var symbol: String {
@@ -74,7 +74,7 @@ struct BoardItem: Identifiable {
             if subset.contains(where: { $0.state == .pass }) { return .pass }
             return .info
         }
-        let waiting = "Okunamadı"
+        let waiting = L("Okunamadı")
         let disk = f.diskBytes.map { "\(Int((Double($0) / 1e9).rounded())) GB" }
         let lockKnown = report.security.allSatisfy { $0.state != .unknown }
         let security = report.security.map(\.id)
@@ -83,36 +83,36 @@ struct BoardItem: Identifiable {
         let load = f.load
         return [
             card(
-                0, "Bu Mac", identity ?? "MacBook", f.modelID ?? waiting,
-                f.os.map { "macOS " + $0 } ?? "Sistem bilgileri",
+                0, L("Bu Mac"), identity ?? "MacBook", f.modelID ?? waiting,
+                f.os.map { "macOS " + $0 } ?? L("Sistem bilgileri"),
                 "laptopcomputer", ["identity", "panics", "keyboardModel"], known: f.modelID != nil),
             card(
-                1, "Enerji", "Pil sağlığı", f.capacity.map { "%\($0) kapasite" } ?? waiting,
-                f.cycles.map { "\($0) döngü" } ?? "Döngü bilinmiyor", "battery.75",
+                1, L("Enerji"), L("Pil sağlığı"), f.capacity.map { L("%{0} kapasite", $0) } ?? waiting,
+                f.cycles.map { L("{0} döngü", $0) } ?? L("Döngü bilinmiyor"), "battery.75",
                 [
                     "capacity", "condition", "cycles", "cycleMismatch", "pack", "packYear", "charger", "drain",
                     "low",
                 ],
                 known: f.capacity != nil),
             card(
-                2, "Depolama", f.solidState == true ? "Dahili SSD" : "Dahili disk", disk ?? waiting,
+                2, L("Depolama"), f.solidState == true ? L("Dahili SSD") : L("Dahili disk"), disk ?? waiting,
                 f.smart == .verified
-                    ? "SMART doğrulandı" : f.smart == .failing ? "Arıza uyarısı" : "SMART belirsiz",
+                    ? L("SMART doğrulandı") : f.smart == .failing ? L("Arıza uyarısı") : L("SMART belirsiz"),
                 "internaldrive", ["smart", "nvme", "disk"], known: f.diskBytes != nil),
             card(
-                3, "Performans", "İşlemci", f.chip ?? waiting,
-                load?.cpuRate.map { "\($0) M işlem/sn" } ?? "Yük testi yapılmadı",
+                3, L("Performans"), L("İşlemci"), f.chip ?? waiting,
+                load?.cpuRate.map { L("{0} M işlem/sn", $0) } ?? L("Yük testi yapılmadı"),
                 "cpu", ["cpu", "parallel", "gpu", "thermal", "stability", "protection"], known: f.chip != nil),
             card(
-                4, "Donanım", "Bellek", f.memory ?? waiting,
-                load?.memoryMiB.map { "\($0) MiB test alanı" } ?? "Bellek testi yapılmadı",
+                4, L("Donanım"), L("Bellek"), f.memory ?? waiting,
+                load?.memoryMiB.map { L("{0} MiB test alanı", $0) } ?? L("Bellek testi yapılmadı"),
                 "memorychip", ["identity", "ram"], known: f.memory != nil),
             card(
-                5, "Güvenlik", "Devir kontrolü",
+                5, L("Güvenlik"), L("Devir kontrolü"),
                 lockState == .critical
-                    ? "Devir engeli"
-                    : lockState == .warning ? "İnceleyin" : lockKnown ? "Kontroller tamam" : "Kontrol eksik",
-                "Kilit, MDM ve ADE", "lock.shield", security, known: lockKnown, section: .transfer),
+                    ? L("Devir engeli")
+                    : lockState == .warning ? L("İnceleyin") : lockKnown ? L("Kontroller tamam") : L("Kontrol eksik"),
+                L("Kilit, MDM ve ADE"), "lock.shield", security, known: lockKnown, section: .transfer),
         ]
     }
 }

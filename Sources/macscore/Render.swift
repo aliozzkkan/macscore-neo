@@ -1,7 +1,7 @@
 import Foundation
 
 extension Report {
-    var device: String { facts.model ?? "Model okunamadı" }
+    var device: String { facts.model ?? L("Okunamadı") }
     var specs: String {
         let disk = facts.diskBytes.map { bytes in
             let type = facts.solidState.map { $0 ? "SSD" : "HDD" } ?? "disk"
@@ -9,13 +9,13 @@ extension Report {
         }
         return [
             facts.modelID, facts.chip, facts.memory.map { "\($0) RAM" },
-            disk ?? "Disk boyutu bilinmiyor", facts.os.map { "macOS \($0)" },
+            disk ?? L("Okunamadı"), facts.os.map { "macOS \($0)" },
         ]
         .compactMap { $0 }.joined(separator: "  ·  ")
     }
 
     var sections: [(String, [Check])] {
-        [("Devir ve güvenlik", security), ("Donanım ve kararlılık", health), ("Kullanıcı kontrolleri", manual)]
+        [(L("Devir güvenliği"), security), (L("Donanım durumu"), health), (L("Fiziksel testler"), manual)]
     }
 
     var decisionState: CheckState {
@@ -26,10 +26,14 @@ extension Report {
         }
     }
 
-    var headline: String { score == nil ? "Puan yok" : "\(displayScore)/100" }
+    var headline: String { score == nil ? L("Puan yok") : "\(displayScore)/100" }
     var timestamp: String { ISO8601DateFormatter().string(from: createdAt) }
     var hint: String {
-        (facts.load == nil
+        if AppLanguage.code != "tr" {
+            return (facts.load == nil ? L("Hızlı tarama, yük altında performansı ölçmez.") + " " : "")
+                + L("Bu sonuçlar yalnızca test edilen Mac için geçerli.")
+        }
+        return (facts.load == nil
             ? "Hızlı tarama işlemciyi, grafiği ve belleği sınamaz. "
             : "Yük testi belleğin yalnızca bir bölümünü sınar. ")
             + (manual.contains { $0.state == .skipped }
@@ -94,7 +98,7 @@ extension Report {
 
         return """
             <!doctype html>
-            <html lang="tr"><head><meta charset="utf-8">
+            <html lang="\(AppLanguage.code)"><head><meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1">
             <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
             <title>MacScore · \(demo ? "Örnek · " : "")\(escape(device))</title>
@@ -136,13 +140,13 @@ extension Report {
             <header><b>MacScore</b><time>\(timestamp)</time></header>
             \(demo ? "<div class='banner warning'><b>ÖRNEK RAPOR</b> · Gerçek cihaz taranmadı.</div>" : "")
             <div class="hero"><h1>\(escape(device))</h1><p>\(escape(specs))</p>
-            <div class="summary"><div><b>\(headline)</b><span>Sağlık tahmini</span></div>
-            <div><b>%\(coverage)</b><span>Ağırlıklı kapsam</span></div>
-            <div>\(explanation)</div></div><p class="note">\(hint)</p></div>
+            <div class="summary"><div><b>\(headline)</b><span>\(scoreTitle)</span></div>
+            <div><b>\(escape(modeName))</b><span>\(L("Yöntem"))</span></div>
+            <div>\(escape(explanation))</div></div><p class="note">\(hint)</p></div>
             <div class="banner \(decisionState.rawValue)"><strong>\(decision.title)</strong></div>
             \(blocks)
-            <aside><strong>Güvenli devir</strong>\(handover)</aside>
-            <footer>MacScore v\(version) · Yerel rapor · Bu rapor mülkiyet belgesi veya servis onayı değildir.</footer>
+            <aside><strong>\(L("Devir güvenliği"))</strong>\(handover)</aside>
+            <footer>MacScore v\(version)\(L("    /    Yerel rapor   ·   Mülkiyet veya servis belgesi değildir."))</footer>
             </main></body></html>
             """
     }

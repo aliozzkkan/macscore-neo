@@ -20,26 +20,26 @@ extension PhysicalStep {
     var instruction: String {
         switch self {
         case .display:
-            return "Düz renklerde ölü piksel, leke veya çizgi görüyor musunuz? Görüntü temizse Sorunsuz’u seçin."
-        case .keyboard: return "Her tuşa bir kez basın. Eksik veya takılan tuşları kontrol edin."
+            return L("Düz renklerde ölü piksel, leke veya çizgi görüyor musunuz? Görüntü temizse Sorunsuz’u seçin.")
+        case .keyboard: return L("Her tuşa bir kez basın. Eksik veya takılan tuşları kontrol edin.")
         case .trackpad:
-            return "İmleci tüm kutularda gezdirin. Tıklamayı, sürüklemeyi ve iki parmakla kaydırmayı deneyin."
-        case .touch: return "Cihaz sahibi kayıtlı parmağıyla deneyebilir. Bu özellik yoksa adımı atlayın."
+            return L("İmleci tüm kutularda gezdirin. Tıklamayı, sürüklemeyi ve iki parmakla kaydırmayı deneyin.")
+        case .touch: return L("Cihaz sahibi kayıtlı parmağıyla deneyebilir. Bu özellik yoksa adımı atlayın.")
         case .chassis:
-            return "Düz zeminde kasayı ve kapak hareketini kontrol edin. Şişme varsa yük testi yapmayın."
+            return L("Düz zeminde kasayı ve kapak hareketini kontrol edin. Şişme varsa yük testi yapmayın.")
         case .usb:
-            return "Veri aktarabilen bir kablo kullanın. Varsa HDMI, kart okuyucu ve kulaklık çıkışını da deneyin."
+            return L("Veri aktarabilen bir kablo kullanın. Varsa HDMI, kart okuyucu ve kulaklık çıkışını da deneyin.")
         case .charge:
             return
-                "Şarj kablosunu takın. Desteklenen girişleri tek tek deneyin. Gösterilen güç adaptörün bildirdiği değerdir."
+                L("Şarj kablosunu takın. Desteklenen girişleri tek tek deneyin. Gösterilen güç adaptörün bildirdiği değerdir.")
         case .wifi:
-            return "Bir ağa bağlanın. Sinyalin kararlı kaldığını doğrulayın. Bu kontrol internet hızını ölçmez."
-        case .bluetooth: return "Bir aksesuar bağlayın ve Yenile’ye basın. Aksesuarın tepki verdiğini doğrulayın."
+            return L("Bir ağa bağlanın. Sinyalin kararlı kaldığını doğrulayın. Bu kontrol internet hızını ölçmez.")
+        case .bluetooth: return L("Bir aksesuar bağlayın ve Yenile’ye basın. Aksesuarın tepki verdiğini doğrulayın.")
         case .camera:
-            return "Görüntü net mi? Kamerayı açın, hareketi ve görüntüde leke olup olmadığını kontrol edin."
-        case .mic: return "Mikrofonu açıp konuşun. Ses düzeyi göstergesinin tepki verdiğini kontrol edin."
-        case .left: return "Ses yalnızca sol taraftan, cızırtısız geliyor mu?"
-        case .right: return "Ses yalnızca sağ taraftan, cızırtısız geliyor mu?"
+            return L("Görüntü net mi? Kamerayı açın, hareketi ve görüntüde leke olup olmadığını kontrol edin.")
+        case .mic: return L("Mikrofonu açıp konuşun. Ses düzeyi göstergesinin tepki verdiğini kontrol edin.")
+        case .left: return L("Ses yalnızca sol taraftan, cızırtısız geliyor mu?")
+        case .right: return L("Ses yalnızca sağ taraftan, cızırtısız geliyor mu?")
         }
     }
 }
@@ -107,14 +107,14 @@ private struct DisplayTest: View {
             }
             Button(action: advance) {
                 Color.clear.contentShape(Rectangle()).frame(maxWidth: .infinity, maxHeight: .infinity)
-            }.buttonStyle(.plain).keyboardShortcut(.defaultAction).accessibilityLabel("Sonraki desen")
+            }.buttonStyle(.plain).keyboardShortcut(.defaultAction).accessibilityLabel(L("Sonraki desen"))
             VStack {
                 if index.isMultiple(of: 2) { Spacer() }
                 HStack(spacing: 16) {
-                    Text("Ekran testi · \(index+1)/8").bold()
-                    Text("İlerlemek için tıklayın. Çıkış için Esc.")
-                    Button("Yönergeyi gizle") { hideHelp = true }
-                    Button("Testten çık", action: finish)
+                    Text(L("Ekran testi · {0}/8", index+1)).bold()
+                    Text(L("İlerlemek için tıklayın. Çıkış için Esc."))
+                    Button(L("Yönergeyi gizle")) { hideHelp = true }
+                    Button(L("Testten çık"), action: finish)
                 }.padding(16).background(.black.opacity(0.84), in: RoundedRectangle(cornerRadius: 18))
                     .opacity(hideHelp ? 0 : 1).allowsHitTesting(!hideHelp)
                 if !index.isMultiple(of: 2) { Spacer() }
@@ -173,19 +173,19 @@ struct PhysicalTests: View {
         switch item {
         case .display:
             Button(
-                Art.sidebarTests == .summary ? "Tam ekran testini başlat" : "Tam ekran testini tekrarla",
+                Art.sidebarTests == .summary ? L("Tam ekran testini başlat") : L("Tam ekran testini tekrarla"),
                 action: colors)
         case .keyboard: KeyboardTest()
         case .trackpad: TrackpadTest()
         case .touch:
-            Button("Touch ID’yi dene", action: touchID)
+            Button(L("Touch ID’yi dene"), action: touchID)
             if !touch.isEmpty { Text(touch).font(.callout) }
         case .chassis:
             HStack(spacing: 18) {
                 ForEach(
                     [
-                        ("laptopcomputer", "Kapağı açıp kapatın"),
-                        ("rectangle.compress.vertical", "Alt kapağı inceleyin"), ("level", "Dengeyi kontrol edin"),
+                        ("laptopcomputer", L("Kapağı açıp kapatın")),
+                        ("rectangle.compress.vertical", L("Alt kapağı inceleyin")), ("level", L("Dengeyi kontrol edin")),
                     ], id: \.0
                 ) { icon, label in
                     VStack {
@@ -231,21 +231,21 @@ struct PhysicalTests: View {
                 Button {
                     next(item, result: true)
                 } label: {
-                    Label("Sorunsuz", systemImage: "checkmark.circle").roundText(14, .bold)
+                    Label(L("Sorunsuz"), systemImage: "checkmark.circle").roundText(14, .bold)
                         .foregroundStyle(Art.onAccent).padding(.horizontal, 16).frame(height: 34)
                         .actionBackground()
                 }.buttonStyle(.plain)
                 Button {
                     next(item, result: false)
                 } label: {
-                    Label("Sorun var", systemImage: "exclamationmark.triangle")
+                    Label(L("Sorun var"), systemImage: "exclamationmark.triangle")
                 }
-                Button(answers[item.id] == nil ? "Atla" : "Sonraki") { next(item) }
+                Button(answers[item.id] == nil ? L("Atla") : L("Sonraki")) { next(item) }
             }.controlSize(.large)
             if let value = answers[item.id] {
                 HStack {
-                    Text(value ? "Sorunsuz olarak işaretlendi" : "Sorun bildirildi").font(.callout)
-                    Button("Yanıtı temizle") { record(item, nil) }
+                    Text(value ? L("Sorunsuz olarak işaretlendi") : L("Sorun bildirildi")).font(.callout)
+                    Button(L("Yanıtı temizle")) { record(item, nil) }
                 }
             }
         }
@@ -254,33 +254,33 @@ struct PhysicalTests: View {
     var body: some View {
         HStack(alignment: .top, spacing: 20) {
             VStack(alignment: .leading, spacing: 7) {
-                Text("\(answers.count) / \(PhysicalStep.allCases.count) tamamlandı").roundText(15, .bold)
+                Text(L("{0} / {1} tamamlandı", answers.count, PhysicalStep.allCases.count)).roundText(15, .bold)
                 ProgressView(value: Double(answers.count), total: Double(PhysicalStep.allCases.count)).padding(
                     .bottom, 8)
                 ForEach(Inspection.allCases, id: \.self) { groupButton($0) }
-                Button("Test özeti") { current = nil }.padding(.top, 6)
+                Button(L("Test özeti")) { current = nil }.padding(.top, 6)
             }.frame(width: 236)
             Divider()
             VStack(alignment: .leading, spacing: 15) {
                 if let current {
                     itemView(current)
                 } else {
-                    Text("Kontrollerin özeti").roundText(23, .bold)
+                    Text(L("Kontrollerin özeti")).roundText(23, .bold)
                     Text(
-                        "\(answers.values.filter{$0}.count) sorunsuz · \(answers.values.filter{!$0}.count) sorunlu · \(PhysicalStep.allCases.count-answers.count) yanıtsız"
+                        L("{0} sorunsuz · {1} sorunlu · {2} yanıtsız", answers.values.filter{$0}.count, answers.values.filter{!$0}.count, PhysicalStep.allCases.count-answers.count)
                     )
                     if Art.sidebarTests == .summary && answers.count < PhysicalStep.allCases.count {
                         Button {
                             current = PhysicalTestEntry.start.open(answers: answers, colors: colors)
                         } label: {
                             Label(
-                                answers.isEmpty ? "Fiziksel testleri başlat" : "Testlere devam et",
+                                answers.isEmpty ? L("Fiziksel testleri başlat") : L("Testlere devam et"),
                                 systemImage: "play.fill"
                             ).roundText(14, .bold).foregroundStyle(Art.onAccent)
                                 .padding(.horizontal, 18).frame(height: 40).actionBackground()
                         }.buttonStyle(.plain)
                         if answers[PhysicalStep.display.id] == nil {
-                            Text("İlk testte 8 desen tam ekran gösterilir. Esc ile çıkabilirsiniz.")
+                            Text(L("İlk testte 8 desen tam ekran gösterilir. Esc ile çıkabilirsiniz."))
                                 .font(.callout).fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -292,14 +292,14 @@ struct PhysicalTests: View {
                                 ResultStatus(state: answers[step.id] == false ? .warning : .skipped)
                                 Text(step.name)
                                 Spacer()
-                                Text(answers[step.id] == false ? "Sorun var" : "Denenmedi")
+                                Text(answers[step.id] == false ? L("Sorun var") : L("Denenmedi"))
                                 Image(systemName: "chevron.right")
                             }.contentShape(Rectangle())
                         }.buttonStyle(.plain)
                     }
-                    Button(hasReport ? "Güncel puanı gör" : "Taramaya dön", action: done).controlSize(.large)
+                    Button(hasReport ? L("Güncel puanı gör") : L("Taramaya dön"), action: done).controlSize(.large)
                 }
-                if !hasReport { Text("Deneme modu · Rapor için taramadan sonra testleri yapın.").font(.callout) }
+                if !hasReport { Text(L("Deneme modu · Rapor için taramadan sonra testleri yapın.")).font(.callout) }
             }.frame(maxWidth: .infinity, alignment: .leading)
         }
     }

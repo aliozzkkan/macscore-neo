@@ -17,20 +17,20 @@ struct ScoreSummary: View {
                     }.frame(width: 75, height: 75).background(DokuFace(style: .detail, radius: 38))
                 }
                 VStack(alignment: .leading, spacing: 5) {
-                    Text(report.score == nil ? "Puan yok" : report.scoreTitle).roundText(16, .bold)
+                    Text(report.score == nil ? L("Puan yok") : report.scoreTitle).roundText(16, .bold)
                     if let capacity = report.facts.capacity {
-                        Text("Pil %\(capacity)").roundText(13, .semibold)
+                        Text(L("Pil %{0}", capacity)).roundText(13, .semibold)
                     }
                     Text(report.modeName).roundText(13, .medium).foregroundStyle(Art.soft)
-                    Text("Puan dökümü ›").roundText(13, .bold).foregroundStyle(Art.mint)
-                }.frame(width: 108, alignment: .leading)
+                    Text(L("Puan dökümü ›")).roundText(13, .bold).lineLimit(1).minimumScaleFactor(0.77).foregroundStyle(Art.mint)
+                }.lineLimit(2).minimumScaleFactor(0.84).frame(width: 126, alignment: .leading)
             }.fixedSize(horizontal: false, vertical: true).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .help(
             report.score != nil && report.coverage < 100
-                ? "Ön puan, testler tamamlandığında düşebilir. Puan dökümünü aç."
-                : "Puan dökümünü göster")
+                ? L("Ön puan, testler tamamlandığında düşebilir. Puan dökümünü aç.")
+                : L("Puan dökümünü göster"))
     }
 }
 
@@ -42,8 +42,8 @@ struct ResultBoard: View {
 
     private var toolbar: some View {
         HStack(spacing: 14) {
-            Text("Donanım").roundText(20, .bold)
-            Button("Tüm ölçümler ›", action: measurements).buttonStyle(.plain)
+            Text(L("Donanım")).roundText(20, .bold)
+            Button(L("Tüm ölçümler ›"), action: measurements).buttonStyle(.plain)
                 .roundText(13).foregroundStyle(Art.mint)
             Spacer()
             HStack(spacing: 4) {
@@ -52,7 +52,7 @@ struct ResultBoard: View {
                     Button {
                         layout = choice
                     } label: {
-                        Label(choice.rawValue, systemImage: choice.symbol).roundText(13)
+                        Label(L(choice.rawValue), systemImage: choice.symbol).roundText(13)
                             .foregroundStyle(selected ? Art.mint : Art.soft)
                             .padding(.horizontal, 13).frame(height: 32)
                             .background {
@@ -96,7 +96,7 @@ struct ResultBoard: View {
                 Label(item.footer, systemImage: item.icon).roundText(12, .medium)
                     .foregroundStyle(Art.soft)
             } else {
-                Text(item.state == .skipped ? "Test edilmedi" : item.state.label)
+                Text(item.state == .skipped ? L("Test edilmedi") : item.state.label)
                     .roundText(12).foregroundStyle(Art.tint(item.state))
             }
         }.multilineTextAlignment(.center).padding(large ? 16 : 12)

@@ -63,20 +63,20 @@ enum ReportPDF {
             NSGraphicsContext.current = NSGraphicsContext(cgContext: pdf, flipped: true)
             box(0, 0, page.width, 66, ink)
             draw(line("MacScore", 20, .bold, .white), 36, 20, 135)
-            draw(line(r.demo ? "ÖRNEK RAPOR" : "DONANIM RAPORU", 10, .bold, mint), 175, 27, 170)
+            draw(line(r.demo ? L("ÖRNEK RAPOR") : L("DONANIM RAPORU"), 10, .bold, mint), 175, 27, 170)
             draw(
                 line(
                     r.createdAt.formatted(
-                        .dateTime.locale(Locale(identifier: "tr_TR")).day().month().year().hour().minute()), 10,
+                        .dateTime.locale(Locale(identifier: AppLanguage.code)).day().month().year().hour().minute()), 10,
                     .medium, .white), 390, 27,
                 175)
             box(36, 794, 523, 1, light)
             draw(
                 line(
                     "MacScore  ·  " + r.version
-                        + "    /    Yerel rapor   ·   Mülkiyet veya servis belgesi değildir.", 9, .regular, muted),
+                        + L("    /    Yerel rapor   ·   Mülkiyet veya servis belgesi değildir."), 9, .regular, muted),
                 36, 804, 465)
-            draw(line("s. " + String(number), 10, .semibold), 522, 804, 42)
+            draw(line(L("s. ") + String(number), 10, .semibold), 522, 804, 42)
             y = 86
         }
         func paragraph(_ value: NSAttributedString, gap: CGFloat = 6) {
@@ -91,12 +91,12 @@ enum ReportPDF {
         box(36, y, 523, 84, light, 12)
         draw(line(r.scoreTitle, 10, .semibold, muted), 50, y + 12, 152)
         draw(line(r.score == nil ? "—" : "\(r.displayScore) / 100", 24, .bold), 50, y + 28, 146)
-        draw(line("\(r.modeName)  ·  Kapsam %\(r.coverage)", 9, .medium, muted), 50, y + 62, 164)
+        draw(line(L("{0}  ·  Kapsam %{1}", r.modeName, r.coverage), 9, .medium, muted), 50, y + 62, 164)
         draw(line(r.decision.title, 14, .bold, color(r.decisionState)), 221, y + 12, 328)
         draw(
             line(
                 r.priorities.first?.action
-                    ?? "Ödeme öncesinde internetle kurulum ve devir kontrolünü birlikte tamamlayın.", 10, .medium),
+                    ?? L("Ödeme öncesinde internetle kurulum ve devir kontrolünü birlikte tamamlayın."), 10, .medium),
             221, y + 36, 316)
         y += 97
         paragraph(line(r.explanation, 10, .medium, muted))
@@ -125,7 +125,7 @@ enum ReportPDF {
                 box(36, y, 523, 0.7, light)
                 y += 7
                 draw(title, 36, y, 320)
-                let state = check.state == .skipped ? "Denenmedi" : check.state.label
+                let state = check.state == .skipped ? L("Denenmedi") : check.state.label
                 draw(line(state, 10, .semibold, color(check.state)), 368, y, 104)
                 if check.weight > 0 {
                     draw(
@@ -144,7 +144,7 @@ enum ReportPDF {
         }
         if y + 90 > 780 { startPage() }
         y += 10
-        paragraph(line("Ödeme öncesi", 14, .bold))
+        paragraph(line(L("Ödeme öncesi"), 14, .bold))
         paragraph(line(r.handover, 10, .regular, muted))
         endPage()
         pdf.closePDF()

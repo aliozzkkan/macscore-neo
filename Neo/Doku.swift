@@ -169,6 +169,8 @@ struct DesktopBackground: View {
 }
 
 struct DesktopBar: View {
+    @AppStorage(AppLanguage.key) private var language = ""
+    var canChangeLanguage = true
     @AppStorage("graphite") private var graphite = false
 
     var body: some View {
@@ -178,16 +180,27 @@ struct DesktopBar: View {
             Text("Neo").roundText(17, .heavy).foregroundStyle(Art.mint).padding(.leading, -5)
             Spacer()
             Circle().fill(Art.tint(.pass)).frame(width: 7, height: 7)
-            Text("Çevrimdışı").roundText(12).foregroundStyle(Art.soft)
+            Text(L("Çevrimdışı")).roundText(12).foregroundStyle(Art.soft)
             Divider().frame(height: 18).padding(.horizontal, 8)
+            Menu {
+                Picker(L("Dil"), selection: $language) {
+                    Text(L("Sistem dili")).tag("")
+                    ForEach(AppLanguage.languages, id: \.0) { code, name in
+                        Text(verbatim: name).tag(code)
+                    }
+                }.pickerStyle(.inline)
+            } label: {
+                Label(AppLanguage.code.prefix(2).uppercased(), systemImage: "globe").roundText(12)
+            }.menuStyle(.borderlessButton).fixedSize().disabled(!canChangeLanguage)
+                .accessibilityLabel(L("Dil")).help(L("Dil")).padding(.trailing, 8)
             Button {
                 graphite.toggle()
             } label: {
                 Image(systemName: graphite ? "sun.max" : "moon").font(.system(size: 15, weight: .semibold))
                     .frame(width: 32, height: 32)
             }.buttonStyle(DokuButton(radius: 16, depth: 5))
-                .help(graphite ? "Açık görünüm · Buz" : "Koyu görünüm · Grafit")
-                .accessibilityLabel(graphite ? "Buz paletine geç" : "Grafit paletine geç")
+                .help(graphite ? L("Açık görünüm · Buz") : L("Koyu görünüm · Grafit"))
+                .accessibilityLabel(graphite ? L("Buz paletine geç") : L("Grafit paletine geç"))
         }.padding(.leading, 70).padding(.top, 5)
     }
 }

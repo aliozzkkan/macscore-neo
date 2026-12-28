@@ -45,41 +45,41 @@ struct Diagnostics: Codable {
             let mismatch = f.capacitySource == .macOS && abs((f.capacity ?? raw) - raw) >= 10
             rows.append(
                 Check(
-                    "pack", "Pil hücreleri", mismatch ? .warning : .info,
-                    "\(full) / \(design) mAh · %\(raw)."
-                        + (mismatch ? " macOS ile fark ≥10 puan. Servis kaydını inceleyin." : "")))
+                    "pack", L("Pil hücreleri"), mismatch ? .warning : .info,
+                    L("{0} / {1} mAh · %{2}.", full, design, raw)
+                        + (mismatch ? L(" macOS ile fark ≥10 puan. Servis kaydını inceleyin.") : "")))
         }
         if let year = packYear {
             rows.append(
                 Check(
-                    "packYear", "Pil üretim yılı", .info,
-                    "\(year) · Model yılıyla karşılaştırın. Tek başına değişim kanıtı değildir."))
+                    "packYear", L("Pil üretim yılı"), .info,
+                    L("{0} · Model yılıyla karşılaştırın. Tek başına değişim kanıtı değildir.", year)))
         }
-        if let w = watts { rows.append(Check("charger", "Adaptör", .info, "\(w) W · Bildirilen güç.")) }
+        if let w = watts { rows.append(Check("charger", L("Adaptör"), .info, L("{0} W · Bildirilen güç.", w))) }
         if (cycleDelta ?? 0) > 1 {
             rows.append(
-                Check("cycleMismatch", "Pil döngüsü", .warning, "Kayıt defteri ve Sistem Bilgileri uyuşmuyor."))
+                Check("cycleMismatch", L("Pil döngüsü"), .warning, L("Kayıt defteri ve Sistem Bilgileri uyuşmuyor.")))
         }
         if modelMismatch == true || memoryMismatch == true {
             rows.append(
                 Check(
-                    "identity", "Donanım tutarsızlığı", .warning,
-                    "Model veya bellek iki sistem kaynağında farklı. İlanı doğrulayın."))
+                    "identity", L("Donanım tutarsızlığı"), .warning,
+                    L("Model veya bellek iki sistem kaynağında farklı. İlanı doğrulayın.")))
         }
         if let n = nvme {
             let detail = [
-                n.used.map { "Kullanılan dayanıklılık %\($0)" }, n.spare.map { "yedek %\($0)" },
-                n.errors.map { "medya hatası \($0)" }, n.hours.map { "\($0) saat" },
-                n.writtenGB.map { "\($0) GB yazım" },
-                n.unsafeShutdowns.map { "\($0) olağandışı kapanma" }, n.critical.map { "uyarı kodu \($0)" },
+                n.used.map { L("Kullanılan dayanıklılık %{0}", $0) }, n.spare.map { L("yedek %{0}", $0) },
+                n.errors.map { L("medya hatası {0}", $0) }, n.hours.map { L("{0} saat", $0) },
+                n.writtenGB.map { L("{0} GB yazım", $0) },
+                n.unsafeShutdowns.map { L("{0} olağandışı kapanma", $0) }, n.critical.map { L("uyarı kodu {0}", $0) },
             ].compactMap { $0 }
             rows.append(
                 Check(
-                    "nvme", "NVMe sayaçları",
+                    "nvme", L("NVMe sayaçları"),
                     n.danger ? .critical : (n.used ?? 0) >= 90 ? .warning : detail.isEmpty ? .unknown : .info,
                     (detail.isEmpty
-                        ? "Sayaçlar okunamadı. smartctl kurulu olmayabilir." : detail.joined(separator: " · "))
-                        + (n.danger ? " Servis incelemesi gerekli." : "")))
+                        ? L("Sayaçlar okunamadı. smartctl kurulu olmayabilir.") : detail.joined(separator: " · "))
+                        + (n.danger ? L(" Servis incelemesi gerekli.") : "")))
         }
         return rows
     }
@@ -89,9 +89,9 @@ enum Mode: String, Codable, CaseIterable {
     case quick, full, deep
     var title: String {
         switch self {
-        case .quick: return "Hızlı"
-        case .full: return "Tam · 3 dk"
-        case .deep: return "Derin · 15 dk"
+        case .quick: return L("Hızlı")
+        case .full: return L("Tam · 3 dk")
+        case .deep: return L("Derin · 15 dk")
         }
     }
     var duration: Int {
@@ -122,15 +122,15 @@ struct LoadResult: Codable {
 
     var stopReason: String? {
         switch fault {
-        case "thermal": return "macOS ciddi ısınma bildirdi. Mac’i soğumaya bırakın."
-        case "battery": return "Pil şarjı düşük. Güç adaptörünü bağlayın."
-        case "monitor": return "Pil veya ısı durumu okunamadı. Hızlı taramayı kullanın."
-        case "pressure": return "macOS bellek sıkışıklığı bildirdi. Diğer uygulamaları kapatın."
-        case "timeout": return "Ölçüm zamanında yanıt vermedi. Bu durum tek başına arıza göstermez."
+        case "thermal": return L("macOS ciddi ısınma bildirdi. Mac’i soğumaya bırakın.")
+        case "battery": return L("Pil şarjı düşük. Güç adaptörünü bağlayın.")
+        case "monitor": return L("Pil veya ısı durumu okunamadı. Hızlı taramayı kullanın.")
+        case "pressure": return L("macOS bellek sıkışıklığı bildirdi. Diğer uygulamaları kapatın.")
+        case "timeout": return L("Ölçüm zamanında yanıt vermedi. Bu durum tek başına arıza göstermez.")
         case "busy":
-            return "Test için kaynak ayrılamadı. Açık başka bir MacScore yük testi varsa bitmesini bekleyin."
-        case "cancelled": return "Test kullanıcı tarafından durduruldu."
-        case "cpu", "gpu", "ram", "disk": return "Veri doğrulamasında hata bulundu. İlgili ölçümü inceleyin."
+            return L("Test için kaynak ayrılamadı. Açık başka bir MacScore yük testi varsa bitmesini bekleyin.")
+        case "cancelled": return L("Test kullanıcı tarafından durduruldu.")
+        case "cpu", "gpu", "ram", "disk": return L("Veri doğrulamasında hata bulundu. İlgili ölçümü inceleyin.")
         default: return nil
         }
     }
@@ -160,51 +160,51 @@ struct LoadResult: Codable {
                 Check(
                     id, title, error ? .critical : warn ? .warning : known ? .pass : .unknown,
                     error
-                        ? "Veri doğrulaması başarısız. Tekrar test edin."
-                        : (detail ?? "Ölçüm yok.") + (!complete ? " Test tamamlanmadı." : ""),
+                        ? L("Veri doğrulaması başarısız. Tekrar test edin.")
+                        : (detail ?? L("Ölçüm yok.")) + (!complete ? L(" Test tamamlanmadı.") : ""),
                     weight, error || warn ? 0 : known && weight > 0 ? weight : nil))
         }
-        add("cpu", "İşlemci", 8, cpuRate.map { "\($0) milyon işlem/sn · tek iş parçacığı." })
+        add("cpu", L("İşlemci"), 8, cpuRate.map { L("{0} milyon işlem/sn · tek iş parçacığı.", $0) })
         if let workers, let parallelRate, complete {
             rows.append(
                 Check(
-                    "parallel", "Çok çekirdekli işlem", .info,
-                    "\(workers) iş parçacığında toplam \(parallelRate) milyon işlem/sn."))
+                    "parallel", L("Çok çekirdekli işlem"), .info,
+                    L("{0} iş parçacığında toplam {1} milyon işlem/sn.", workers, parallelRate)))
         }
-        add("gpu", "Metal GPU", 7, gpuRate.map { "\($0) bin öğe/sn · hesaplama testi." })
-        add("ram", "Bellek", 10, memoryMiB.map { "\($0) MiB çalışma alanı · örüntü kontrolü." })
+        add("gpu", "Metal GPU", 7, gpuRate.map { L("{0} bin öğe/sn · hesaplama testi.", $0) })
+        add("ram", L("Bellek"), 10, memoryMiB.map { L("{0} MiB çalışma alanı · örüntü kontrolü.", $0) })
         let hot = (thermal ?? 0) >= 2 || fault == "thermal"
         add(
-            "thermal", "Isıl durum", 10,
+            "thermal", L("Isıl durum"), 10,
             thermal.map {
-                ["Normal", "Hafif yükselmiş", "Ciddi", "Kritik"][min(3, max(0, $0))]
-                    + (drop.map { " · CPU hız kaybı %\($0)" } ?? "")
+                [L("Normal"), L("Hafif yükselmiş"), L("Ciddi"), L("Kritik")][min(3, max(0, $0))]
+                    + (drop.map { L(" · CPU hız kaybı %{0}", $0) } ?? "")
             }, warn: hot)
         let problem = ["cpu", "gpu", "ram", "disk", "thermal"].contains(fault ?? "")
         let slowdown = !legacy && complete && (drop ?? 0) >= Assessment.dropThreshold
         let advice =
             slowdown
-            ? " İşlemci hızı %\(drop ?? 0) düştü. Arka plandaki işleri kapatıp soğuyunca tekrarlayın." : ""
+            ? L(" İşlemci hızı %{0} düştü. Arka plandaki işleri kapatıp soğuyunca tekrarlayın.", drop ?? 0) : ""
         add(
-            "stability", "Kararlılık", 5, "\(mode.title) · \(seconds) sn · \(rounds) tur." + advice,
+            "stability", L("Kararlılık"), 5, L("{0} · {1} sn · {2} tur.", mode.title, seconds, rounds) + advice,
             warn: problem || slowdown)
-        if fault == "battery" { rows.append(Check("low", "Pil", .warning, "Düşük şarj nedeniyle test durdu.")) }
+        if fault == "battery" { rows.append(Check("low", L("Pil"), .warning, L("Düşük şarj nedeniyle test durdu."))) }
         if ["monitor", "pressure", "timeout", "busy"].contains(fault ?? ""), let stopReason {
-            rows.append(Check("protection", "Yük testi durdu", .warning, stopReason))
+            rows.append(Check("protection", L("Yük testi durdu"), .warning, stopReason))
         }
         if fault == "cancelled" {
-            rows.append(Check("cancelled", "İptal", .info, "Test kullanıcı tarafından durduruldu."))
+            rows.append(Check("cancelled", L("İptal"), .info, L("Test kullanıcı tarafından durduruldu.")))
         }
         if diskRequested == true || writeMBps != nil || readMBps != nil || fault == "disk" || legacy {
             add(
-                "disk", "Geçici dosya", 0,
-                writeMBps.flatMap { w in readMBps.map { "Yazma \(w), okuma \($0) MB/sn · 32 MiB." } })
+                "disk", L("Geçici dosya"), 0,
+                writeMBps.flatMap { w in readMBps.map { L("Yazma {0}, okuma {1} MB/sn · 32 MiB.", w, $0) } })
         }
         if let drain {
             let estimate =
                 drain >= 2 && seconds >= 120
-                ? " Tam dolumdan bu yükte yaklaşık \(seconds*100/drain/60) dk. Kısa örneklem." : ""
-            rows.append(Check("drain", "Yükte tüketim", .info, "\(seconds) sn · \(drain) yüzde puan.\(estimate)"))
+                ? L(" Tam dolumdan bu yükte yaklaşık {0} dk. Kısa örneklem.", seconds*100/drain/60) : ""
+            rows.append(Check("drain", L("Yükte tüketim"), .info, L("{0} sn · {1} yüzde puan.{2}", seconds, drain, estimate)))
         }
         return rows
     }

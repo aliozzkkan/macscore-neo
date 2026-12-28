@@ -33,9 +33,9 @@ struct InspectionRecord: Identifiable, Codable {
         case unexpected, demo, invalid
         var errorDescription: String? {
             switch self {
-            case .unexpected: return "MacScore JSON raporu tanınamadı."
-            case .demo: return "Örnek raporlar gerçek cihazlarla karşılaştırılamaz."
-            case .invalid: return "Ölçüm değerleri veya fiziksel test sonuçları geçersiz."
+            case .unexpected: return L("MacScore JSON raporu tanınamadı.")
+            case .demo: return L("Örnek raporlar gerçek cihazlarla karşılaştırılamaz.")
+            case .invalid: return L("Ölçüm değerleri veya fiziksel test sonuçları geçersiz.")
             }
         }
     }
@@ -81,7 +81,7 @@ struct InspectionRecord: Identifiable, Codable {
         let name = f.modelID.flatMap(Catalog.model) ?? f.model ?? f.modelID ?? "MacBook"
         return InspectionRecord(
             title: name, date: input.createdAt, facts: f, manual: manual,
-            source: f.capacitySource == .manual ? "İmzasız · Elle girilen rapor" : "İmzasız · İçe aktarılan rapor",
+            source: f.capacitySource == .manual ? L("İmzasız · Elle girilen rapor") : L("İmzasız · İçe aktarılan rapor"),
             rules: Assessment.supported.contains(input.version) ? input.version : Assessment.version)
     }
 }

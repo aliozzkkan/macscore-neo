@@ -5,12 +5,12 @@ enum CheckState: String, Codable {
 
     var label: String {
         switch self {
-        case .pass: return "Uygun"
-        case .warning: return "Dikkat"
-        case .critical: return "Kritik"
-        case .unknown: return "Belirsiz"
-        case .skipped: return "Atlandı"
-        case .info: return "Bilgi"
+        case .pass: return L("Uygun")
+        case .warning: return L("Dikkat")
+        case .critical: return L("Kritik")
+        case .unknown: return L("Belirsiz")
+        case .skipped: return L("Atlandı")
+        case .info: return L("Bilgi")
         }
     }
 }
@@ -70,21 +70,21 @@ enum Inspection: String, CaseIterable, Codable {
 
     var name: String {
         switch self {
-        case .display: return "Ekran"
-        case .input: return "Klavye ve izleme paneli"
-        case .chassis: return "Kasa ve menteşe"
-        case .ports: return "Bağlantılar ve şarj"
-        case .media: return "Kamera ve ses"
+        case .display: return L("Ekran")
+        case .input: return L("Klavye ve izleme paneli")
+        case .chassis: return L("Kasa ve menteşe")
+        case .ports: return L("Bağlantılar ve şarj")
+        case .media: return L("Kamera ve ses")
         }
     }
 
     var prompt: String {
         switch self {
-        case .display: return "Açık ve koyu zeminde ekran lekesiz ve çizgisiz mi? Ölü piksel kontrolü geçti mi?"
-        case .input: return "Bir metin editöründe tüm tuşlar, tıklama ve iki parmakla kaydırma çalışıyor mu?"
-        case .chassis: return "Kasa düz, menteşe sağlam ve alt kapak şişme belirtisi olmadan kapalı mı?"
-        case .ports: return "Şarjı ve her bağlantı noktasını uygun kabloyla denediniz mi? Hepsi çalışıyor mu?"
-        case .media: return "Kamera görüntüsü, mikrofon kaydı ve iki hoparlörden ses düzgün mü?"
+        case .display: return L("Açık ve koyu zeminde ekran lekesiz ve çizgisiz mi? Ölü piksel kontrolü geçti mi?")
+        case .input: return L("Bir metin editöründe tüm tuşlar, tıklama ve iki parmakla kaydırma çalışıyor mu?")
+        case .chassis: return L("Kasa düz, menteşe sağlam ve alt kapak şişme belirtisi olmadan kapalı mı?")
+        case .ports: return L("Şarjı ve her bağlantı noktasını uygun kabloyla denediniz mi? Hepsi çalışıyor mu?")
+        case .media: return L("Kamera görüntüsü, mikrofon kaydı ve iki hoparlörden ses düzgün mü?")
         }
     }
 
@@ -102,10 +102,10 @@ enum Decision: String, Codable, CaseIterable {
     case stop, review, verify, handover
     var title: String {
         switch self {
-        case .stop: return "Satın almayı durdurun"
-        case .review: return "Ödeme öncesi inceleme gerekli"
-        case .verify: return "Kritik kontroller eksik"
-        case .handover: return "Devir işlemini doğrulayın"
+        case .stop: return L("Satın almayı durdurun")
+        case .review: return L("Ödeme öncesi inceleme gerekli")
+        case .verify: return L("Kritik kontroller eksik")
+        case .handover: return L("Devir işlemini doğrulayın")
         }
     }
 }
@@ -142,19 +142,19 @@ enum PhysicalStep: String, CaseIterable, Identifiable {
     }
     var name: String {
         switch self {
-        case .display: return "Ekran"
-        case .keyboard: return "Klavye"
-        case .trackpad: return "İzleme paneli"
+        case .display: return L("Ekran")
+        case .keyboard: return L("Klavye")
+        case .trackpad: return L("İzleme paneli")
         case .touch: return "Touch ID"
-        case .chassis: return "Kasa ve menteşe"
-        case .usb: return "USB ve bağlantılar"
-        case .charge: return "Şarj"
+        case .chassis: return L("Kasa ve menteşe")
+        case .usb: return L("USB ve bağlantılar")
+        case .charge: return L("Şarj")
         case .wifi: return "Wi-Fi"
         case .bluetooth: return "Bluetooth"
-        case .camera: return "Kamera"
-        case .mic: return "Mikrofon"
-        case .left: return "Sol hoparlör"
-        case .right: return "Sağ hoparlör"
+        case .camera: return L("Kamera")
+        case .mic: return L("Mikrofon")
+        case .left: return L("Sol hoparlör")
+        case .right: return L("Sağ hoparlör")
         }
     }
     static func results(_ observations: [String: Bool]) -> [Inspection: Bool] {
@@ -171,7 +171,7 @@ enum PhysicalStep: String, CaseIterable, Identifiable {
     }
     static func details(_ observations: [String: Bool], group: Inspection) -> String {
         allCases.filter { $0.group == group }.map {
-            $0.name + " · " + (observations[$0.id].map { $0 ? "sorunsuz" : "sorun var" } ?? "denenmedi")
+            $0.name + " · " + (observations[$0.id].map { $0 ? L("sorunsuz") : L("sorun var") } ?? L("denenmedi"))
         }.joined(separator: "  /  ")
     }
 }

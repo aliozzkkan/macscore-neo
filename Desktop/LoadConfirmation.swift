@@ -19,35 +19,35 @@ struct LoadConfirmation: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Label("Yük testinden önce", systemImage: "shield.checkered").roundText(24, .bold)
-            Text("\(mode.title) · İşlemci, grafik ve bellek yük altında çalışacak.")
+            Label(L("Yük testinden önce"), systemImage: "shield.checkered").roundText(24, .bold)
+            Text(L("{0} · İşlemci, grafik ve bellek yük altında çalışacak.", mode.title))
                 .roundText(15, .semibold)
             VStack(alignment: .leading, spacing: 14) {
                 Label(
-                    "Mac’i sert ve düz bir yüzeye koyun. Hava girişlerini açık bırakın.",
+                    L("Mac’i sert ve düz bir yüzeye koyun. Hava girişlerini açık bırakın."),
                     systemImage: "laptopcomputer")
                 Label(
-                    "Pilde şişme, kasada hasar veya olağan dışı ısınma varsa testi başlatmayın.",
+                    L("Pilde şişme, kasada hasar veya olağan dışı ısınma varsa testi başlatmayın."),
                     systemImage: "exclamationmark.triangle")
                 Label(
-                    "Açık dosyalarınızı kaydedin. Testi istediğiniz an Durdur veya Esc ile bitirebilirsiniz.",
+                    L("Açık dosyalarınızı kaydedin. Testi istediğiniz an Durdur veya Esc ile bitirebilirsiniz."),
                     systemImage: "stop.circle")
                 if disk {
                     Label(
-                        "Disk testi açık. Geçici bir dosyaya 32 MiB yazılıp okunacak.",
+                        L("Disk testi açık. Geçici bir dosyaya 32 MiB yazılıp okunacak."),
                         systemImage: "internaldrive")
                 }
             }.roundText(14, .medium).fixedSize(horizontal: false, vertical: true)
                 .padding(18).frame(maxWidth: .infinity, alignment: .leading).glass(18, dark: true)
             Text(
-                "Ciddi ısınmada veya pilde çalışırken şarj %\(Benchmark.minimumBattery) ve altına düşerse test durur."
+                L("Ciddi ısınmada veya pilde çalışırken şarj %{0} ve altına düşerse test durur.", Benchmark.minimumBattery)
             )
             .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 18) {
                 Spacer()
-                Button("Vazgeç", action: cancel).keyboardShortcut(.cancelAction)
+                Button(L("Vazgeç"), action: cancel).keyboardShortcut(.cancelAction)
                 Button(action: start) {
-                    Label("Koşullar uygun, başlat", systemImage: "play.fill")
+                    Label(L("Koşullar uygun, başlat"), systemImage: "play.fill")
                         .roundText(14, .bold).foregroundStyle(Art.onAccent)
                         .padding(.horizontal, 18).frame(height: 40).actionBackground()
                 }.buttonStyle(.plain)

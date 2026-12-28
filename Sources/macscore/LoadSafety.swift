@@ -11,16 +11,16 @@ extension Benchmark {
     static func preflight(_ facts: Facts, mode: Mode, disk: Bool) -> String? {
         guard mode != .quick else { return nil }
         if facts.smart == .failing || facts.diagnostics?.nvme?.danger == true {
-            return "Disk arıza uyarısı var. Yük testi yapılmadı. Önce verilerinizi yedekleyin."
+            return L("Disk arıza uyarısı var. Yük testi yapılmadı. Önce verilerinizi yedekleyin.")
         }
         if facts.condition == .service {
-            return "macOS pil için servis öneriyor. Önlem olarak yük testi yapılmadı. Hızlı taramayı kullanın."
+            return L("macOS pil için servis öneriyor. Önlem olarak yük testi yapılmadı. Hızlı taramayı kullanın.")
         }
         if facts.condition == .unknown {
-            return "Pil sağlığı doğrulanamadı. Yük testi yapılmadı. Hızlı taramayı kullanın."
+            return L("Pil sağlığı doğrulanamadı. Yük testi yapılmadı. Hızlı taramayı kullanın.")
         }
         if disk && facts.smart != .verified {
-            return "Disk sağlığı doğrulanamadı. Geçici disk yazma seçeneğini kapatıp tekrar deneyin."
+            return L("Disk sağlığı doğrulanamadı. Geçici disk yazma seçeneğini kapatıp tekrar deneyin.")
         }
         return nil
     }

@@ -14,11 +14,11 @@ struct DesktopArchive {
         let record: InspectionRecord
         var id: String { file.lastPathComponent }
         var local: Bool { file.lastPathComponent.hasPrefix("scan-") }
-        var source: String { local ? "Bu Mac" : record.receipt == nil ? "İmzasız dosya" : "İmzalı dosya" }
+        var source: String { local ? L("Bu Mac") : record.receipt == nil ? L("İmzasız dosya") : L("İmzalı dosya") }
         var label: String {
             record.title + " · "
                 + record.date.formatted(
-                    .dateTime.locale(Locale(identifier: "tr_TR")).day().month().hour().minute().second()) + " · "
+                    .dateTime.locale(Locale(identifier: AppLanguage.code)).day().month().hour().minute().second()) + " · "
                 + source
         }
     }
@@ -90,7 +90,7 @@ struct HistoryView: View {
             (records, skipped) = try store.load()
             if report == nil && selected == nil { primary = records.first?.id }
             if secondary == primary || !records.contains(where: { $0.id == secondary }) { secondary = nil }
-        } catch { notice("Geçmiş okunamadı. Klasör izinlerini kontrol edin.", failed: true) }
+        } catch { notice(L("Geçmiş okunamadı. Klasör izinlerini kontrol edin."), failed: true) }
     }
     private func insert(_ data: Data, local: Bool) throws {
         let incoming = try InspectionRecord.read(data)
@@ -98,7 +98,7 @@ struct HistoryView: View {
             $0.record.date == incoming.date && $0.record.receipt?.code == incoming.receipt?.code
                 && (try? $0.record.report.json()) == (try? incoming.report.json())
         }) {
-            notice("Bu rapor zaten geçmişte.")
+            notice(L("Bu rapor zaten geçmişte."))
             if !local {
                 primary = old.id
                 secondary = nil
@@ -111,7 +111,7 @@ struct HistoryView: View {
         if !local {
             if report != nil || !first { secondary = entry.id } else { primary = entry.id }
         }
-        notice(local ? "Tarama bu Mac’e kaydedildi." : "Rapor geçmişe eklendi.")
+        notice(local ? L("Tarama bu Mac’e kaydedildi.") : L("Rapor geçmişe eklendi."))
     }
     private func importFile() {
         let panel = NSOpenPanel()
@@ -129,7 +129,7 @@ struct HistoryView: View {
         HStack {
             Picker(title, selection: selection) {
                 if !first || report != nil {
-                    Text(first ? "Geçerli tarama" : "Karşılaştırma kapalı").tag(nil as String?)
+                    Text(first ? L("Geçerli tarama") : L("Karşılaştırma kapalı")).tag(nil as String?)
                 }
                 ForEach(records.filter { first || $0.id != primary }) { entry in
                     Text(entry.label).tag(Optional(entry.id))
@@ -140,7 +140,7 @@ struct HistoryView: View {
                     removing = selected
                 } label: {
                     Image(systemName: "trash")
-                }.help("Geçmişten sil")
+                }.help(L("Geçmişten sil"))
             }
         }
     }
@@ -155,28 +155,28 @@ struct HistoryView: View {
                 horizontal: false, vertical: true)
         }
         return VStack(alignment: .leading, spacing: 11) {
-            row("Cihaz") { $0.device }
-            row("Yöntem") { $0.modeName + " · " + $0.version }
-            row("Puan / Kapsam") { $0.headline + " · %" + String($0.coverage) }
-            row("Değerlendirme") { $0.decision.title }
-            row("Puan kayıpları") { report in
+            row(L("Cihaz")) { $0.device }
+            row(L("Yöntem")) { $0.modeName + " · " + $0.version }
+            row(L("Puan / Kapsam")) { $0.headline + " · %" + String($0.coverage) }
+            row(L("Değerlendirme")) { $0.decision.title }
+            row(L("Puan kayıpları")) { report in
                 if report.version != Assessment.version || report.score == nil { return "–" }
                 let losses = report.deductions
                 return losses.isEmpty
-                    ? "Kayıp yok" : losses.map { "\($0.name) −\($0.points)" }.joined(separator: " · ")
+                    ? L("Kayıp yok") : losses.map { "\($0.name) −\($0.points)" }.joined(separator: " · ")
             }
-            row("Öncelikli bulgu") { $0.priorities.first?.name ?? "Uyarı yok" }
+            row(L("Öncelikli bulgu")) { $0.priorities.first?.name ?? L("Uyarı yok") }
             Divider()
-            row("İşlemci / RAM") { [$0.facts.chip, $0.facts.memory].compactMap { $0 }.joined(separator: " · ") }
-            row("Pil kapasitesi") { $0.facts.capacity.map { "%\($0)" } ?? "–" }
-            row("Döngü") { $0.facts.cycles.map(String.init) ?? "–" }
-            row("Depolama") { $0.facts.diskBytes.map { "\($0/1_000_000_000) GB" } ?? "–" }
-            row("Disk sağlığı") { $0.health.first { $0.id == "smart" }?.state.label ?? "–" }
-            row("İşlemci hızı") { $0.facts.load?.cpuRate.map { "\($0) M işlem/sn" } ?? "–" }
-            row("Grafik hızı") { $0.facts.load?.gpuRate.map { "\($0) bin öğe/sn" } ?? "–" }
-            row("Devir") {
+            row(L("İşlemci / RAM")) { [$0.facts.chip, $0.facts.memory].compactMap { $0 }.joined(separator: " · ") }
+            row(L("Pil kapasitesi")) { $0.facts.capacity.map { "%\($0)" } ?? "–" }
+            row(L("Döngü")) { $0.facts.cycles.map(String.init) ?? "–" }
+            row(L("Depolama")) { $0.facts.diskBytes.map { "\($0/1_000_000_000) GB" } ?? "–" }
+            row(L("Disk sağlığı")) { $0.health.first { $0.id == "smart" }?.state.label ?? "–" }
+            row(L("İşlemci hızı")) { $0.facts.load?.cpuRate.map { L("{0} M işlem/sn", $0) } ?? "–" }
+            row(L("Grafik hızı")) { $0.facts.load?.gpuRate.map { L("{0} bin öğe/sn", $0) } ?? "–" }
+            row(L("Devir")) {
                 $0.security.filter { $0.state != .pass }.map(\.name).joined(separator: ", ").nonEmpty
-                    ?? "Yerel engel görünmüyor"
+                    ?? L("Yerel engel görünmüyor")
             }
             Divider()
             ForEach(Inspection.allCases, id: \.self) { group in
@@ -186,7 +186,7 @@ struct HistoryView: View {
                 a.coverage != b.coverage || a.version != b.version || a.facts.load?.mode != b.facts.load?.mode
             {
                 Label(
-                    "Test türü, kapsam veya sürüm farklı. Puanları doğrudan kıyaslamayın.",
+                    L("Test türü, kapsam veya sürüm farklı. Puanları doğrudan kıyaslamayın."),
                     systemImage: "exclamationmark.triangle"
                 ).foregroundStyle(Art.tint(.warning))
             }
@@ -195,8 +195,8 @@ struct HistoryView: View {
                 let summary = History.localComparison(a, others: pool)
                 Text(
                     summary.isEmpty
-                        ? "Hız karşılaştırması için aynı model, çip, bellek ve test türünde üç ayrı yerel veya imzalı ölçüm gerekir."
-                        : summary.joined(separator: " ") + " Aynı cihazdan farklı taramalar olabilir."
+                        ? L("Hız karşılaştırması için aynı model, çip, bellek ve test türünde üç ayrı yerel veya imzalı ölçüm gerekir.")
+                        : summary.joined(separator: " ") + L(" Aynı cihazdan farklı taramalar olabilir.")
                 ).font(.callout)
             }
         }.padding(18).glass(18, dark: true)
@@ -205,37 +205,37 @@ struct HistoryView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text("Tarama geçmişi").roundText(24, .bold)
+                Text(L("Tarama geçmişi")).roundText(24, .bold)
                 Spacer()
-                Button("Kapat") { dismiss() }.keyboardShortcut(.cancelAction)
+                Button(L("Kapat")) { dismiss() }.keyboardShortcut(.cancelAction)
             }
-            Text("Yalnızca eklediğiniz raporlar bu Mac’te saklanır. Satıcının cihazında kayıt için izin alın.")
+            Text(L("Yalnızca eklediğiniz raporlar bu Mac’te saklanır. Satıcının cihazında kayıt için izin alın."))
             HStack {
                 if let report {
-                    Button("Geçerli taramayı kaydet") {
+                    Button(L("Geçerli taramayı kaydet")) {
                         do { try insert(Data(report.json().utf8), local: true) } catch {
                             notice(error.localizedDescription, failed: true)
                         }
                     }
                 }
-                Button("JSON raporu ekle", action: importFile)
+                Button(L("JSON raporu ekle"), action: importFile)
                 if !message.isEmpty {
                     Text(message).foregroundStyle(error ? Art.tint(.warning) : Art.mint).font(.callout)
                 }
             }
-            if skipped > 0 { Text("\(skipped) geçersiz kayıt açılmadı.").foregroundStyle(Art.tint(.warning)) }
+            if skipped > 0 { Text(L("{0} geçersiz kayıt açılmadı.", skipped)).foregroundStyle(Art.tint(.warning)) }
             if !records.isEmpty {
-                selector("Rapor", selection: $primary, first: true)
-                selector("Karşılaştır", selection: $secondary, first: false)
+                selector(L("Rapor"), selection: $primary, first: true)
+                selector(L("Karşılaştır"), selection: $secondary, first: false)
                 ScrollView {
                     if let current { compare(current, other).padding(Art.scrollGutter) }
                 }.padding(-Art.scrollGutter)
-                Text("İmza dosyanın bütünlüğünü gösterir. Cihazın kimliğini ve ilan kodunu ayrıca doğrulayın.")
+                Text(L("İmza dosyanın bütünlüğünü gösterir. Cihazın kimliğini ve ilan kodunu ayrıca doğrulayın."))
                     .font(.caption)
             } else {
                 Spacer()
                 Label(
-                    "Henüz kayıt yok. Bir tarama kaydedin veya rapor ekleyin.",
+                    L("Henüz kayıt yok. Bir tarama kaydedin veya rapor ekleyin."),
                     systemImage: "clock.arrow.circlepath"
                 ).frame(maxWidth: .infinity)
                 Spacer()
@@ -246,21 +246,21 @@ struct HistoryView: View {
             .onAppear(perform: reload)
             .onChange(of: primary) { value in if value == secondary { secondary = nil } }
             .alert(
-                "Bu kayıt geçmişten silinsin mi?",
+                L("Bu kayıt geçmişten silinsin mi?"),
                 isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
                 presenting: removing
             ) { entry in
-                Button("İptal", role: .cancel) {}
-                Button("Sil", role: .destructive) {
+                Button(L("İptal"), role: .cancel) {}
+                Button(L("Sil"), role: .destructive) {
                     do {
                         try store.remove(entry)
                         primary = nil
                         reload()
-                        notice("Kayıt silindi.")
+                        notice(L("Kayıt silindi."))
                     } catch { notice(error.localizedDescription, failed: true) }
                 }
             } message: { entry in
-                Text(entry.label + " · İçe aktarılan asıl dosya korunur.")
+                Text(entry.label + L(" · İçe aktarılan asıl dosya korunur."))
             }
     }
 }

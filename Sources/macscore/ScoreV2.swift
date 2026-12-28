@@ -40,11 +40,11 @@ enum ScoreV2 {
             let loss = max(wear, cycles, service)
             let basis: String
             if service == loss && loss > 0 {
-                basis = "macOS pil için servis öneriyor."
+                basis = L("macOS pil için servis öneriyor.")
             } else if cycles > wear {
-                basis = "\(f.cycles ?? 0) döngü esas alındı. Kapasite için ikinci kesinti yok."
+                basis = L("{0} döngü esas alındı. Kapasite için ikinci kesinti yok.", f.cycles ?? 0)
             } else {
-                basis = f.cycles.map { "\($0) döngü için ek kesinti yok." } ?? "Kapasite esas alındı."
+                basis = f.cycles.map { L("{0} döngü için ek kesinti yok.", $0) } ?? L("Kapasite esas alındı.")
             }
             return scored(loss, row.detail + (loss > 0 ? " \(basis)" : ""))
         case "condition": return scored(nil)
@@ -59,7 +59,7 @@ enum ScoreV2 {
             if let run = f.load, run.fault == nil, let drop = run.drop {
                 return scored(
                     dropLoss(drop),
-                    drop >= Assessment.dropThreshold ? row.detail : row.detail + " İşlemci hız kaybı %\(drop).")
+                    drop >= Assessment.dropThreshold ? row.detail : row.detail + L(" İşlemci hız kaybı %{0}.", drop))
             }
         default: break
         }
@@ -86,19 +86,19 @@ enum ScoreV2 {
             case "nvme":
                 reason =
                     facts.diagnostics?.nvme?.danger == true
-                    ? "Disk, kritik bir sağlık uyarısı bildirdi."
-                    : "Kullanılan SSD dayanıklılığı %\(facts.diagnostics?.nvme?.used ?? 0)."
-            case "stability": reason = "Yükte işlemci hız kaybı %\(facts.load?.drop ?? 0)."
+                    ? L("Disk, kritik bir sağlık uyarısı bildirdi.")
+                    : L("Kullanılan SSD dayanıklılığı %{0}.", facts.diagnostics?.nvme?.used ?? 0)
+            case "stability": reason = L("Yükte işlemci hız kaybı %{0}.", facts.load?.drop ?? 0)
             default:
                 if let group = Inspection(rawValue: row.id), let observations = facts.physical {
                     let failed = PhysicalStep.allCases.filter { $0.group == group && observations[$0.id] == false }
-                    reason = failed.map(\.name).joined(separator: ", ") + " için sorun bildirildi."
+                    reason = L("{0} için sorun bildirildi.", failed.map(\.name).joined(separator: ", "))
                 } else {
                     reason = row.detail
                 }
             }
             let name =
-                ["capacity": "Pil sağlığı", "panics": "Sistem çökmeleri", "nvme": "SSD sağlığı"][row.id]
+                ["capacity": L("Pil sağlığı"), "panics": L("Sistem çökmeleri"), "nvme": L("SSD sağlığı")][row.id]
                 ?? row.name
             return Loss(id: row.id, name: name, reason: reason, points: row.weight - points)
         }
@@ -112,22 +112,22 @@ enum ScoreV2 {
             }
         }
         if facts.smart == .failing || facts.diagnostics?.nvme?.danger == true {
-            limit("smart", "Disk arıza uyarısı")
+            limit("smart", L("Disk arıza uyarısı"))
         }
         if facts.condition == .service || (facts.capacity ?? 100) < Assessment.batteryThreshold {
-            limit("capacity", facts.condition == .service ? "Pil servis uyarısı" : "Pil kapasitesi %80’in altında")
+            limit("capacity", facts.condition == .service ? L("Pil servis uyarısı") : L("Pil kapasitesi %80’in altında"))
         }
         if rows.contains(where: { $0.id == "chassis" && $0.state == .warning }) {
-            limit("chassis", "Kasa veya menteşe sorunu")
+            limit("chassis", L("Kasa veya menteşe sorunu"))
         }
         if rows.contains(where: { $0.id == "display" && $0.state == .warning }) {
-            limit("display", "Ekran sorunu")
+            limit("display", L("Ekran sorunu"))
         }
         if raw > ceiling {
             losses.append(
                 Loss(
-                    id: "limit", name: "Puan sınırı",
-                    reason: "\(cause). \(raw) puanlık sonuç \(ceiling) puanla sınırlandı.",
+                    id: "limit", name: L("Puan sınırı"),
+                    reason: L("{0}. {1} puanlık sonuç {2} puanla sınırlandı.", cause, raw, ceiling),
                     points: raw - ceiling))
         }
         return Result(score: min(raw, ceiling), losses: losses)
@@ -147,11 +147,11 @@ extension Report {
 
     var pendingChecks: [String] {
         var list = [String]()
-        if facts.load == nil { list.append("Tam veya Derin tarama (30)") }
+        if facts.load == nil { list.append(L("Tam veya Derin tarama (30)")) }
         if facts.diagnostics?.nvme?.used == nil && facts.diagnostics?.nvme?.danger != true {
-            list.append("SSD aşınması için NVMe verisi (5)")
+            list.append(L("SSD aşınması için NVMe verisi (5)"))
         }
-        if facts.recentPanics == nil { list.append("Panik kayıtları (2)") }
+        if facts.recentPanics == nil { list.append(L("Panik kayıtları (2)")) }
         return list + manual.filter { $0.points == nil }.map { "\($0.name) (\($0.weight))" }
     }
 }

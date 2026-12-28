@@ -67,17 +67,17 @@ struct KeyboardTest: View {
             (43, "Ö"), (47, "Ç"), (44, "."), (60, "⇧"),
         ],
         [
-            (63, "fn"), (59, "⌃"), (58, "⌥"), (55, "⌘"), (49, "Boşluk"), (54, "⌘"), (61, "⌥"), (123, "←"),
+            (63, "fn"), (59, "⌃"), (58, "⌥"), (55, "⌘"), (49, L("Boşluk")), (54, "⌘"), (61, "⌥"), (123, "←"),
             (126, "↑"), (125, "↓"), (124, "→"),
         ],
     ]
     var body: some View {
         VStack(alignment: .leading, spacing: 9) {
             HStack {
-                Text(focused ? "Tuşlara basın · Türkçe Q" : "Başlamak için klavyeye tıklayın").roundText(13)
+                Text(focused ? L("Tuşlara basın · Türkçe Q") : L("Başlamak için klavyeye tıklayın")).roundText(13)
                 Spacer()
-                Text("\(keys.count) farklı tuş").monospacedDigit()
-                Button("Temizle") { keys.removeAll() }
+                Text(L("{0} farklı tuş", keys.count)).monospacedDigit()
+                Button(L("Temizle")) { keys.removeAll() }
             }
             VStack(spacing: 5) {
                 ForEach(rows.indices, id: \.self) { i in
@@ -98,7 +98,7 @@ struct KeyboardTest: View {
                 .overlay(
                     RoundedRectangle(cornerRadius: 10).stroke(focused ? Art.mint : .clear).allowsHitTesting(false))
             Text(
-                "Yalnızca bu alandaki tuşlar işaretlenir. Sistem kısayolları ve bazı işlev tuşları görünmeyebilir."
+                L("Yalnızca bu alandaki tuşlar işaretlenir. Sistem kısayolları ve bazı işlev tuşları görünmeyebilir.")
             ).font(.caption)
         }
     }
@@ -126,15 +126,15 @@ private struct PadSurface: NSViewRepresentable {
         }
         override func mouseDragged(with event: NSEvent) {
             mouseMoved(with: event)
-            gesture("Sürükleme")
+            gesture(L("Sürükleme"))
         }
         override func mouseDown(with event: NSEvent) {
             mouseMoved(with: event)
-            gesture("Tıklama")
+            gesture(L("Tıklama"))
         }
-        override func rightMouseDown(with event: NSEvent) { gesture("Sağ tık") }
-        override func scrollWheel(with event: NSEvent) { gesture("Kaydırma") }
-        override func magnify(with event: NSEvent) { gesture("Yakınlaştırma") }
+        override func rightMouseDown(with event: NSEvent) { gesture(L("Sağ tık")) }
+        override func scrollWheel(with event: NSEvent) { gesture(L("Kaydırma")) }
+        override func magnify(with event: NSEvent) { gesture(L("Yakınlaştırma")) }
     }
     func makeNSView(context: Context) -> Pad {
         let view = Pad()
@@ -157,9 +157,9 @@ struct TrackpadTest: View {
                 }
             }.overlay(PadSurface(mark: { hit.insert($0) }, gesture: { gestures.insert($0) }))
             HStack {
-                Text("\(hit.count)/24 alan · " + gestures.sorted().joined(separator: " · ")).font(.callout)
+                Text(L("{0}/24 alan · ", hit.count) + gestures.sorted().joined(separator: " · ")).font(.callout)
                 Spacer()
-                Button("Temizle") {
+                Button(L("Temizle")) {
                     hit.removeAll()
                     gestures.removeAll()
                 }

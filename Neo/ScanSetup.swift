@@ -52,10 +52,11 @@ struct ScanHub: View {
                         .overlay(
                             Image(systemName: "waveform.path.ecg").font(.system(size: size * 0.105, weight: .bold))
                         )
-                    Text("Tara").roundText(size * 0.116, .bold)
+                    Text(L("Tara")).roundText(size * 0.116, .bold)
+                        .lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 9)
                 }.frame(width: size * 0.67, height: size * 0.67)
             }.buttonStyle(DokuButton(style: .paint, radius: size / 2, depth: 12))
-                .keyboardShortcut(.defaultAction).accessibilityLabel("Tara")
+                .keyboardShortcut(.defaultAction).accessibilityLabel(L("Tara"))
         }
     }
 }
@@ -83,7 +84,7 @@ struct ScanSetup: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 10) {
                         Text(title).roundText(18, .bold)
-                        Text(option == .quick ? "Birkaç saniye" : "\(option.duration / 60) dk")
+                        Text(option == .quick ? L("Birkaç saniye") : L("{0} dk", option.duration / 60))
                             .roundText(12).foregroundStyle(Art.soft)
                     }
                     Text(detail).roundText(14, .medium).foregroundStyle(Art.soft)
@@ -100,30 +101,30 @@ struct ScanSetup: View {
 
     private var options: some View {
         let summary = [
-            extended ? "NVMe" : nil, disk && mode != .quick ? "Disk testi" : nil,
-            selling ? "Satış raporu" : nil,
+            extended ? "NVMe" : nil, disk && mode != .quick ? L("Disk testi") : nil,
+            selling ? L("Satış raporu") : nil,
         ].compactMap { $0 }.joined(separator: " · ")
         return VStack(alignment: .leading, spacing: 12) {
             Button {
                 expanded.toggle()
             } label: {
                 HStack(spacing: 10) {
-                    Label("Ek seçenekler", systemImage: "slider.horizontal.3").roundText(14, .bold)
+                    Label(L("Ek seçenekler"), systemImage: "slider.horizontal.3").roundText(14, .bold)
                     Text(summary).roundText(12).foregroundStyle(Art.mint)
                     Spacer()
                     Image(systemName: expanded ? "chevron.up" : "chevron.down").font(.callout)
                 }.padding(.horizontal, 14).frame(minHeight: 36).contentShape(Rectangle())
-            }.buttonStyle(.plain).accessibilityValue(expanded ? "Açık" : "Kapalı")
+            }.buttonStyle(.plain).accessibilityValue(expanded ? L("Açık") : L("Kapalı"))
             if expanded {
                 VStack(alignment: .leading, spacing: 12) {
-                    Toggle("Ek donanım ve NVMe kontrolleri", isOn: $extended)
-                    if extended { Text("Varsa smartctl ile disk ayrıntıları okunur.").font(.callout) }
+                    Toggle(L("Ek donanım ve NVMe kontrolleri"), isOn: $extended)
+                    if extended { Text(L("Varsa smartctl ile disk ayrıntıları okunur.")).font(.callout) }
                     if mode != .quick {
-                        Toggle("Diske 32 MiB geçici veri yazıp okuma hızını ölç", isOn: $disk)
+                        Toggle(L("Diske 32 MiB geçici veri yazıp okuma hızını ölç"), isOn: $disk)
                     }
-                    Toggle("Satış için imzalı rapor hazırla", isOn: $selling)
+                    Toggle(L("Satış için imzalı rapor hazırla"), isOn: $selling)
                     if selling {
-                        Text("Seri numarasının bu rapora özel özeti kullanılır.").font(.callout)
+                        Text(L("Seri numarasının bu rapora özel özeti kullanılır.")).font(.callout)
                     }
                 }.toggleStyle(.switch).controlSize(.small).padding(.horizontal, 14)
             }
@@ -142,27 +143,27 @@ struct ScanSetup: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 26) {
             VStack(alignment: .leading, spacing: 7) {
-                Text(hasReport ? "Yeni tarama" : "Bu Mac’i tara").roundText(36, .bold)
-                Text("Donanım puanını ve olası sorunları görmek için tarama türünü seçin.")
+                Text(hasReport ? L("Yeni tarama") : L("Bu Mac’i tara")).roundText(36, .bold)
+                Text(L("Donanım puanını ve olası sorunları görmek için tarama türünü seçin."))
                     .roundText(16, .medium).foregroundStyle(Art.soft)
             }
             HStack(alignment: .top, spacing: 44) {
                 VStack(spacing: 17) {
-                    choice(.quick, "Hızlı", "bolt.fill", "Pil, disk ve devir güvenliğini kontrol eder.")
-                    choice(.full, "Tam", "speedometer", "İşlemci, grafik ve belleği de yük altında sınar.")
+                    choice(.quick, L("Hızlı"), "bolt.fill", L("Pil, disk ve devir güvenliğini kontrol eder."))
+                    choice(.full, L("Tam"), "speedometer", L("İşlemci, grafik ve belleği de yük altında sınar."))
                     choice(
-                        .deep, "Derin", "waveform.path.ecg",
-                        "Isınma ve performans düşüşünü uzun yük altında inceler.")
+                        .deep, L("Derin"), "waveform.path.ecg",
+                        L("Isınma ve performans düşüşünü uzun yük altında inceler."))
                     options
                 }.frame(maxWidth: .infinity)
                 VStack(spacing: 18) {
                     ScanHub(size: 242, start: start)
                     if mode == .quick {
-                        Label("Yalnızca sahibinin izniyle tarayın.", systemImage: "lock")
+                        Label(L("Yalnızca sahibinin izniyle tarayın."), systemImage: "lock")
                             .roundText(13).foregroundStyle(Art.soft)
                     } else {
                         Label(
-                            "Sahibinin izniyle sert zeminde test edin. Pilde şişme varsa testi başlatmayın.",
+                            L("Sahibinin izniyle sert zeminde test edin. Pilde şişme varsa testi başlatmayın."),
                             systemImage: "exclamationmark.triangle"
                         )
                         .roundText(13).foregroundStyle(Art.tint(.warning))
@@ -174,16 +175,16 @@ struct ScanSetup: View {
             if hasReport {
                 HStack(spacing: 24) {
                     Button(action: back) {
-                        Label("Sonuçlara dön", systemImage: "chevron.left").roundText(14)
+                        Label(L("Sonuçlara dön"), systemImage: "chevron.left").roundText(14)
                             .frame(width: 184, height: 48)
                     }.buttonStyle(DokuButton()).keyboardShortcut(.cancelAction)
-                    Text("Yeni tarama kaydedilmemiş sonuçların yerini alır.").foregroundStyle(Art.soft)
+                    Text(L("Yeni tarama kaydedilmemiş sonuçların yerini alır.")).foregroundStyle(Art.soft)
                 }
             } else {
                 HStack(spacing: 22) {
-                    shortcut("Fiziksel testleri başlat", "checklist", action: tools)
-                    shortcut("Tarama geçmişi", "clock.arrow.circlepath", action: history)
-                    shortcut("Satıcı raporu doğrula", "qrcode.viewfinder", action: verify)
+                    shortcut(L("Fiziksel testleri başlat"), "checklist", action: tools)
+                    shortcut(L("Tarama geçmişi"), "clock.arrow.circlepath", action: history)
+                    shortcut(L("Satıcı raporu doğrula"), "qrcode.viewfinder", action: verify)
                 }
             }
         }.frame(maxWidth: 924).padding(.horizontal, 22).padding(.vertical, 20)

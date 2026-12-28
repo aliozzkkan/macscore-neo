@@ -23,23 +23,23 @@ struct ConnectionReading {
                 }
                 return entries
             }
-            return Self(label: "Bir USB aygıtı takın. Her bağlantı noktasını ayrı deneyin.", usbIDs: ids(root))
+            return Self(label: L("Bir USB aygıtı takın. Her bağlantı noktasını ayrı deneyin."), usbIDs: ids(root))
         case .charge:
             guard let battery = (tree(["-arc", "AppleSmartBattery"]) as? [Object])?.first,
                 let connected = battery["ExternalConnected"] as? Bool
             else { break }
             let watts = (battery["AdapterDetails"] as? Object)?["Watts"] as? Int
-            let state = battery["IsCharging"] as? Bool == true ? "Şarj oluyor" : "Adaptör bağlı · Şarj beklemede"
+            let state = battery["IsCharging"] as? Bool == true ? L("Şarj oluyor") : L("Adaptör bağlı · Şarj beklemede")
             return Self(
                 label: connected
-                    ? state + (watts.map { " · \($0) W" } ?? "") : "Pil kullanılıyor · Adaptörü bağlayın.")
+                    ? state + (watts.map { " · \($0) W" } ?? "") : L("Pil kullanılıyor · Adaptörü bağlayın."))
         case .wifi:
             guard let wifi = CWWiFiClient.shared().interface() else { break }
-            guard wifi.powerOn() else { return Self(label: "Wi-Fi kapalı.") }
+            guard wifi.powerOn() else { return Self(label: L("Wi-Fi kapalı.")) }
             let dbm = wifi.rssiValue()
             return Self(
                 label: (-120 ... -1).contains(dbm)
-                    ? "Wi-Fi bağlı · Sinyal \(dbm) dBm" : "Wi-Fi açık · Bağlantı veya sinyal doğrulanamadı.")
+                    ? L("Wi-Fi bağlı · Sinyal {0} dBm", dbm) : L("Wi-Fi açık · Bağlantı veya sinyal doğrulanamadı."))
         case .bluetooth:
             guard
                 let data = Scanner.execute(
@@ -53,27 +53,27 @@ struct ConnectionReading {
             case "attrib_on":
                 return Self(
                     label: count > 0
-                        ? "Bluetooth açık · \(count) bağlantı algılandı"
-                        : "Bluetooth açık · Bağlı aygıt görülmedi.")
-            case "attrib_off": return Self(label: "Bluetooth kapalı.")
+                        ? L("Bluetooth açık · {0} bağlantı algılandı", count)
+                        : L("Bluetooth açık · Bağlı aygıt görülmedi."))
+            case "attrib_off": return Self(label: L("Bluetooth kapalı."))
             default: break
             }
         default: break
         }
-        return Self(label: "Bilgi okunamadı. Elle deneyin veya adımı atlayın.")
+        return Self(label: L("Bilgi okunamadı. Elle deneyin veya adımı atlayın."))
     }
 }
 
 struct ConnectionTest: View {
     let step: PhysicalStep
-    @State private var message = "Kontrol ediliyor…"
+    @State private var message = L("Kontrol ediliyor…")
     @State private var initial: Set<UInt64>?
     @State private var added = Set<UInt64>()
     @State private var revision = 0
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label(message, systemImage: step.icon).roundText(15).foregroundStyle(Art.mint)
-            Button("Yenile") { revision += 1 }
+            Button(L("Yenile")) { revision += 1 }
         }.padding(16).frame(maxWidth: .infinity, alignment: .leading).glass(16, dark: true)
             .task(id: revision) {
                 let selected = step
@@ -86,7 +86,7 @@ struct ConnectionTest: View {
                         added.formUnion(ids.subtracting(initial ?? []))
                         message =
                             added.isEmpty
-                            ? reading.label : "Yeni USB bağlantısı algılandı · \(added.count) yeni aygıt kaydı"
+                            ? reading.label : L("Yeni USB bağlantısı algılandı · {0} yeni aygıt kaydı", added.count)
                     } else {
                         message = reading.label
                     }

@@ -9,3 +9,7 @@
 - [Puan dökümünde](Desktop/ScoreBreakdown.swift) başlıkta puan türü ve sonuç görünür. Her satırda solda bulgu ve kısa nedeni, sağda kayıp yer alır. Kapsam hesabı ve bekleyen puan listesi burada yer almaz. Ölçüm eksikse hangi verinin okunamadığını belirtin.
 - Fiziksel testler yan menüden açıldığında özet görünür. Yalnızca açık başlatma veya devam etme eylemiyle teste geçilir. Geri dönüşte yanıtlar korunur.
 - 910 × 650 ve 1280 × 804 pencerelerde her iki görünümü, uzun başlıkları, puansız durumu, aramayı ve Esc ile dönüşü kontrol edin. Tanıtım görüntülerinde örnek veri kullanın.
+
+## Dil
+
+Dünya simgesi, geçerli dili ve sistem diline dönme seçeneğini gösterir. Dil değişikliği tarama sonuçlarını ve yanıtları korur. Ölçüm veya fiziksel test sırasında dili değiştirmeyi kilitleyin. Uzun metinlerin ikinci satıra geçmesine izin verin. Donanım adları, ölçüm değerleri ve dosya kimlikleri çevrilmez.

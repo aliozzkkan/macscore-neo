@@ -16,14 +16,16 @@ mkdir -p dist "$app/MacOS" "$app/Resources"
 for src in Sources/macscore/*.swift; do
     if [[ $src != */main.swift ]]; then sources+=("$src"); fi
 done
+xcrun swiftc Sources/macscore/Localization.swift scripts/catalogs.swift -o "$work/catalogs"
+"$work/catalogs" "$app/Resources"
 for arch in arm64 x86_64; do
-    xcrun swiftc -O -swift-version 5 -parse-as-library -target "$arch-apple-macos13.0" \
+    xcrun swiftc -O -D MACSCORE_APP -swift-version 5 -parse-as-library -target "$arch-apple-macos13.0" \
         -sdk "$(xcrun --sdk macosx --show-sdk-path)" "${sources[@]}" -o "$work/$arch"
 done
 xcrun lipo -create "$work/arm64" "$work/x86_64" -output "$app/MacOS/$executable"
 cp -X Portable/Info.plist "$app/Info.plist"
 cp -X Artwork/Hardware.png Artwork/Neo.icns LICENSE NOTICE-MIT "$app/Resources/"
-xcrun swiftc Sources/macscore/{Assessment,ScoreV2,Catalog,Model,Diagnostics}.swift Portable/main.swift -o "$work/render"
+xcrun swiftc Sources/macscore/{Assessment,ScoreV2,Catalog,Model,Diagnostics,Localization}.swift Portable/main.swift -o "$work/render"
 "$work/render" > "$app/Resources/MacScore-Dogrula.html"
 plutil -lint -- "$app/Info.plist"
 sign=(--sign -)
@@ -47,7 +49,7 @@ if [[ ${1:-} == test-neo ]]; then
     codesign --verify --strict --all-architectures "$check"
     [[ $(plutil -extract CFBundleIdentifier raw -o - "$check/Contents/Info.plist") == com.aliozzkkan.macscore.neo ]]
     test -x "$check/Contents/MacOS/MacScoreNeo"
-    for resource in Hardware.png Neo.icns MacScore-Dogrula.html LICENSE NOTICE-MIT; do
+    for resource in Locales/tr.json en.lproj/InfoPlist.strings Hardware.png Neo.icns MacScore-Dogrula.html LICENSE NOTICE-MIT; do
         test -s "$check/Contents/Resources/$resource"
     done
     tests=(scripts/test-cards.swift)

@@ -7,7 +7,7 @@ struct ScoreBreakdown: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 13) {
             HStack {
-                Text("Puan dökümü").roundText(20, .bold)
+                Text(L("Puan dökümü")).roundText(20, .bold)
                 Spacer()
                 if let score = report.score {
                     Text("\(report.scoreTitle)  \(score)/100").roundText(17, .bold).monospacedDigit()
@@ -20,7 +20,7 @@ struct ScoreBreakdown: View {
             } else {
                 let losses = report.deductions
                 if losses.isEmpty {
-                    Label("Ölçülen kontrollerde puan kaybı yok.", systemImage: "checkmark.circle")
+                    Label(L("Ölçülen kontrollerde puan kaybı yok."), systemImage: "checkmark.circle")
                 }
                 ForEach(losses) { item in
                     Divider()
@@ -30,7 +30,7 @@ struct ScoreBreakdown: View {
                             Text(item.reason).roundText(14, .medium).foregroundStyle(Art.ink.opacity(0.86))
                         }
                         Spacer(minLength: 0)
-                        Text("−\(item.points) puan").roundText(16, .bold).monospacedDigit()
+                        Text(L("−{0} puan", item.points)).roundText(16, .bold).monospacedDigit()
                             .foregroundStyle(Art.tint(.warning)).fixedSize()
                     }.accessibilityElement(children: .combine)
                 }
@@ -43,26 +43,26 @@ struct ScoreBreakdown: View {
 
 struct SpeedComparison: View {
     let report: Report
-    @State private var note = "Kayıtlı ölçümler kontrol ediliyor…"
+    @State private var note = L("Kayıtlı ölçümler kontrol ediliyor…")
 
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
             if !note.isEmpty {
-                Text("Aynı modelle hız karşılaştırması").roundText(15, .bold)
+                Text(L("Aynı modelle hız karşılaştırması")).roundText(15, .bold)
                 Text(note).roundText(14, .medium)
             }
         }.task(id: report.createdAt) {
             let snapshot = report
             let store = DesktopArchive()
             let summary = await Task.detached(priority: .utility) {
-                guard let entries = try? store.load().entries else { return "Tarama geçmişi okunamadı." }
+                guard let entries = try? store.load().entries else { return L("Tarama geçmişi okunamadı.") }
                 let pool = entries.filter { $0.local || $0.record.receipt != nil }.map(\.record)
                 let lines = History.localComparison(snapshot, others: pool)
                 if lines.isEmpty {
                     return ""
                 }
                 return lines.joined(separator: " ")
-                    + " Aynı cihazdan kayıtlar olabilir. Karşılaştırma puanı etkilemez."
+                    + L(" Aynı cihazdan kayıtlar olabilir. Karşılaştırma puanı etkilemez.")
             }.value
             if !Task.isCancelled { note = summary }
         }

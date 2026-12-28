@@ -16,21 +16,21 @@ enum History {
     static func changes(from a: Facts, to b: Facts) -> [String] {
         var notes = [String]()
         if let before = a.cycles, let after = b.cycles, after < before {
-            notes.append("Döngü sayısı azalmış. Pil servis kaydını isteyin.")
+            notes.append(L("Döngü sayısı azalmış. Pil servis kaydını isteyin."))
         }
         if let before = a.capacity, let after = b.capacity, after - before >= 10 {
-            notes.append("Pil kapasitesi en az 10 puan yükselmiş. Ölçüm kaynağını karşılaştırın.")
+            notes.append(L("Pil kapasitesi en az 10 puan yükselmiş. Ölçüm kaynağını karşılaştırın."))
         }
         if let before = a.diagnostics?.nvme?.writtenGB, let after = b.diagnostics?.nvme?.writtenGB, after < before
         {
-            notes.append("SSD yazım sayacı gerilemiş. Depolama geçmişini sorun.")
+            notes.append(L("SSD yazım sayacı gerilemiş. Depolama geçmişini sorun."))
         }
         if let before = a.diskBytes, let after = b.diskBytes, after != before {
-            notes.append("Disk boyutu farklı.")
+            notes.append(L("Disk boyutu farklı."))
         }
-        if a.modelID != b.modelID { notes.append("Model numarası uyuşmuyor.") }
+        if a.modelID != b.modelID { notes.append(L("Model numarası uyuşmuyor.")) }
         if a.load?.mode != b.load?.mode {
-            notes.append("Test türleri farklı. Puanlar doğrudan karşılaştırılamaz.")
+            notes.append(L("Test türleri farklı. Puanlar doğrudan karşılaştırılamaz."))
         }
         return notes
     }
@@ -70,7 +70,7 @@ enum History {
             guard sample.count >= 3 else { return nil }
             let median = (sample[(sample.count - 1) / 2] + sample[sample.count / 2]) / 2
             guard median > 0 else { return nil }
-            return "\(name) · \(sample.count) benzer yerel raporun ortanca hızının %\(100*value/median)’i."
+            return L("{0} · {1} benzer yerel raporun ortanca hızının %{2}’i.", name, sample.count, 100*value/median)
         }
     }
 }

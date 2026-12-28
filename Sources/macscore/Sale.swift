@@ -14,8 +14,8 @@ struct SaleReceipt: Codable {
 
     static func ageNotice(_ date: Date, now: Date = Date()) -> String? {
         let age = now.timeIntervalSince(date)
-        if age < -300 { return "Tarama zamanı gelecekte görünüyor. Saati kontrol edin." }
-        if age > 7 * 86400 { return "Tarama 7 günden eski. Yeni bir rapor isteyin." }
+        if age < -300 { return L("Tarama zamanı gelecekte görünüyor. Saati kontrol edin.") }
+        if age > 7 * 86400 { return L("Tarama 7 günden eski. Yeni bir rapor isteyin.") }
         return nil
     }
 
@@ -52,11 +52,11 @@ enum SaleFile {
         case unsupported, invalid, missing, version, code
         var errorDescription: String? {
             switch self {
-            case .unsupported: return "Bu derlemede imza desteği yok. MacScore doğrulayıcısını kullanın."
-            case .invalid: return "Satış raporu doğrulanamadı. Değişmemiş orijinal dosyayı isteyin."
-            case .missing: return "Satış raporu için model, seri numarası ve yeterli ölçüm gerekiyor."
-            case .version: return "Bu rapor sürümü desteklenmiyor."
-            case .code: return "Dosya ilandaki rapor koduyla eşleşmiyor."
+            case .unsupported: return L("Bu derlemede imza desteği yok. MacScore doğrulayıcısını kullanın.")
+            case .invalid: return L("Satış raporu doğrulanamadı. Değişmemiş orijinal dosyayı isteyin.")
+            case .missing: return L("Satış raporu için model, seri numarası ve yeterli ölçüm gerekiyor.")
+            case .version: return L("Bu rapor sürümü desteklenmiyor.")
+            case .code: return L("Dosya ilandaki rapor koduyla eşleşmiyor.")
             }
         }
     }
@@ -154,7 +154,7 @@ enum SaleFile {
             if let detail = f.physical, PhysicalStep.results(detail) != manual { throw Failure.invalid }
             let record = InspectionRecord(
                 title: f.modelID.flatMap(Catalog.model) ?? f.model ?? f.modelID ?? "MacBook",
-                date: snapshot.createdAt, facts: f, manual: manual, source: "Satıcı imzası · Kimlik doğrulanmadı",
+                date: snapshot.createdAt, facts: f, manual: manual, source: L("Satıcı imzası · Kimlik doğrulanmadı"),
                 receipt: SaleReceipt(code: code(bytes), salt: snapshot.salt, device: snapshot.device),
                 rules: snapshot.version)
             let computed = record.report

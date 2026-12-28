@@ -21,7 +21,7 @@ private final class CaptureProbe: NSObject, ObservableObject, AVCaptureAudioData
         let token = UUID()
         attempt = token
         pending = true
-        message = "İzin bekleniyor…"
+        message = L("İzin bekleniyor…")
         AVCaptureDevice.requestAccess(for: kind) { [weak self] granted in
             DispatchQueue.main.async {
                 guard let self, self.attempt == token else { return }
@@ -32,10 +32,10 @@ private final class CaptureProbe: NSObject, ObservableObject, AVCaptureAudioData
                 guard granted else {
                     self.pending = false
                     self.message =
-                        "İzin verilmedi. Sistem Ayarları → Gizlilik ve Güvenlik bölümünü kontrol edin veya adımı atlayın."
+                        L("İzin verilmedi. Sistem Ayarları → Gizlilik ve Güvenlik bölümünü kontrol edin veya adımı atlayın.")
                     return
                 }
-                self.message = "Bağlanıyor…"
+                self.message = L("Bağlanıyor…")
                 self.configure(kind, token)
             }
         }
@@ -66,12 +66,12 @@ private final class CaptureProbe: NSObject, ObservableObject, AVCaptureAudioData
                 }
                 guard ok else {
                     self.stop()
-                    self.message = "Aygıt açılamadı. Aygıtı kullanan diğer uygulamaları kapatıp tekrar deneyin."
+                    self.message = L("Aygıt açılamadı. Aygıtı kullanan diğer uygulamaları kapatıp tekrar deneyin.")
                     return
                 }
                 self.pending = false
                 self.running = true
-                self.message = "Kayıt yapılmıyor. Test 60 saniye içinde durur."
+                self.message = L("Kayıt yapılmıyor. Test 60 saniye içinde durur.")
                 if let channel {
                     self.meter = .scheduledTimer(withTimeInterval: 0.08, repeats: true) { [weak self] _ in
                         self?.level = min(1, max(0, (channel.averagePowerLevel + 55) / 55))
@@ -127,17 +127,17 @@ struct CaptureTest: View {
                     }
                 }.frame(maxWidth: 420).frame(height: 166).clipShape(RoundedRectangle(cornerRadius: 14))
             } else {
-                ProgressView(value: probe.level, total: 1).tint(Art.mint).accessibilityLabel("Mikrofon düzeyi")
+                ProgressView(value: probe.level, total: 1).tint(Art.mint).accessibilityLabel(L("Mikrofon düzeyi"))
             }
             HStack {
-                Button(probe.running || probe.pending ? "Durdur" : video ? "Kamerayı aç" : "Mikrofonu dene") {
+                Button(probe.running || probe.pending ? L("Durdur") : video ? L("Kamerayı aç") : L("Mikrofonu dene")) {
                     if probe.running || probe.pending {
                         probe.stop()
                     } else {
                         probe.start(video ? .video : .audio)
                     }
                 }
-                Text(probe.message.isEmpty ? "Sadece bu adımda kullanılır." : probe.message).font(.callout)
+                Text(probe.message.isEmpty ? L("Sadece bu adımda kullanılır.") : probe.message).font(.callout)
             }
         }.onDisappear { probe.stop() }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
@@ -172,7 +172,7 @@ struct ChannelTest: View {
         let audio = AVAudioEngine()
         let player = AVAudioPlayerNode()
         guard let buffer = Self.tone(left: left), audio.outputNode.outputFormat(forBus: 0).channelCount >= 2 else {
-            error = "Stereo çıkış bulunamadı. Ses ayarlarınızı kontrol edin."
+            error = L("Stereo çıkış bulunamadı. Ses ayarlarınızı kontrol edin.")
             return
         }
         audio.attach(player)
@@ -190,12 +190,12 @@ struct ChannelTest: View {
                 }
             }
             player.play()
-        } catch { self.error = "Ses başlatılamadı. Çıkış aygıtını kontrol edin." }
+        } catch { self.error = L("Ses başlatılamadı. Çıkış aygıtını kontrol edin.") }
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label("Kulaklığı çıkarın, Mac hoparlörlerini seçin ve sesi kısın.", systemImage: "speaker.wave.1")
-            Button(engine == nil ? (left ? "Sol kanalı çal" : "Sağ kanalı çal") : "Durdur") {
+            Label(L("Kulaklığı çıkarın, Mac hoparlörlerini seçin ve sesi kısın."), systemImage: "speaker.wave.1")
+            Button(engine == nil ? (left ? L("Sol kanalı çal") : L("Sağ kanalı çal")) : L("Durdur")) {
                 if let engine {
                     engine.stop()
                     self.engine = nil

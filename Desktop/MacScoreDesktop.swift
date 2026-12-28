@@ -14,6 +14,7 @@ struct MacScoreDesktop: App {
 }
 
 @MainActor private struct Dashboard: View {
+    @AppStorage(AppLanguage.key) private var language = ""
     @State private var page = WorkspacePage.preferences
     @State private var component: BoardItem?
     @State private var layout = ResultLayout.list
@@ -83,7 +84,7 @@ struct MacScoreDesktop: App {
                 return
             }
             if let load = result.facts.load, let reason = load.stopReason {
-                message = "Yük testi tamamlanmadı. " + reason
+                message = L("Yük testi tamamlanmadı. ") + reason
                 if load.blockedBeforeFirstRound {
                     return
                 }
@@ -99,11 +100,31 @@ struct MacScoreDesktop: App {
         }
     }
 
+    @State private var reviewed: InspectionRecord?
+    @State private var showingReceipt = false
+
+    private func reviewReceipt() {
+        if AppLanguage.code == "tr" {
+            resource("MacScore-Dogrula")
+            return
+        }
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.json]
+        panel.allowsMultipleSelection = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            let file = try FileHandle(forReadingFrom: url)
+            defer { try? file.close() }
+            reviewed = try SaleFile.open(file.read(upToCount: 32769) ?? Data())
+            showingReceipt = true
+        } catch { message = error.localizedDescription }
+    }
+
     private func resource(_ name: String) {
         guard let url = Bundle.main.url(forResource: name, withExtension: "html"),
             NSWorkspace.shared.open(url)
         else {
-            message = "Yerel sayfa açılamadı."
+            message = L("Yerel sayfa açılamadı.")
             return
         }
     }
@@ -113,15 +134,15 @@ struct MacScoreDesktop: App {
         guard context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil),
             context.biometryType == .touchID
         else {
-            touch = "Touch ID kullanılamıyor veya kayıtlı parmak yok."
+            touch = L("Touch ID kullanılamıyor veya kayıtlı parmak yok.")
             return
         }
         context.evaluatePolicy(
             .deviceOwnerAuthenticationWithBiometrics,
-            localizedReason: "Cihaz sahibi Touch ID sensörünü deneyebilir."
+            localizedReason: L("Cihaz sahibi Touch ID sensörünü deneyebilir.")
         ) { ok, _ in
             DispatchQueue.main.async {
-                touch = ok ? "Touch ID yanıt verdi." : "İşlem iptal edildi veya doğrulanamadı."
+                touch = ok ? L("Touch ID yanıt verdi.") : L("İşlem iptal edildi veya doğrulanamadı.")
             }
         }
     }
@@ -168,15 +189,15 @@ struct MacScoreDesktop: App {
                 }
             }
             Spacer()
-            IconControl(symbol: "qrcode.viewfinder", label: "Satıcı raporu doğrula") {
-                resource("MacScore-Dogrula")
+            IconControl(symbol: "qrcode.viewfinder", label: L("Satıcı raporu doğrula")) {
+                reviewReceipt()
             }
-            IconControl(symbol: "info.circle", label: "\(Art.name) hakkında") {
+            IconControl(symbol: "info.circle", label: L("{0} hakkında", Art.name)) {
                 let version =
                     Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
                     ?? Assessment.version
                 message =
-                    "\(Art.name) \(version)\nTarama çevrimdışıdır. Görseller temsilidir. Sağlık puanı mülkiyeti veya tüm parçaların durumunu garanti etmez."
+                    L("{0} {1}\nTarama çevrimdışıdır. Görseller temsilidir. Sağlık puanı mülkiyeti veya tüm parçaların durumunu garanti etmez.", Art.name, version)
             }
         }.padding(8).frame(width: 58).glass(30)
     }
@@ -185,7 +206,7 @@ struct MacScoreDesktop: App {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(component?.title ?? page.title).roundText(30, .heavy)
-                Text(facts?.model ?? "Bu Mac’in donanımı ve devir riskleri")
+                Text(facts?.model ?? L("Bu Mac’in donanımı ve devir riskleri"))
                     .roundText(15, .medium).foregroundStyle(Art.ink.opacity(0.78))
             }
             Spacer()
@@ -193,20 +214,20 @@ struct MacScoreDesktop: App {
                 Button {
                     navigate(.overview)
                 } label: {
-                    Label("Sonuçlara dön", systemImage: "chevron.left")
+                    Label(L("Sonuçlara dön"), systemImage: "chevron.left")
                 }
                 .keyboardShortcut(.cancelAction)
             }
             if page == .overview {
-                IconControl(symbol: "clock.arrow.circlepath", label: "Geçmiş ve karşılaştırma") { history = true }
+                IconControl(symbol: "clock.arrow.circlepath", label: L("Geçmiş ve karşılaştırma")) { history = true }
                 Button {
                     navigate(.export)
                 } label: {
-                    Label("Raporlar", systemImage: "doc.text")
+                    Label(L("Raporlar"), systemImage: "doc.text")
                 }
                 .buttonStyle(.plain).roundText(14)
             }
-            IconControl(symbol: "magnifyingglass", label: "Kontrol ara") {
+            IconControl(symbol: "magnifyingglass", label: L("Kontrol ara")) {
                 navigate(.measurements)
                 find = true
                 searching = true
@@ -214,7 +235,7 @@ struct MacScoreDesktop: App {
             Button {
                 navigate(.preferences)
             } label: {
-                Label("Yeni tarama", systemImage: "plus").roundText(14, .bold)
+                Label(L("Yeni tarama"), systemImage: "plus").roundText(14, .bold)
                     .padding(.horizontal, 16).frame(height: 40).glass(20)
             }.buttonStyle(.plain)
         }.padding(.bottom, 4)
@@ -224,25 +245,25 @@ struct MacScoreDesktop: App {
         VStack(spacing: 20) {
             if stopping {
                 ProgressView()
-                Text("Tarama durduruluyor…").roundText(22, .bold)
+                Text(L("Tarama durduruluyor…")).roundText(22, .bold)
             } else {
                 if let status = loadStatus {
                     let elapsed = status.elapsed
-                    Text(status.warm ? "Yük azaltıldı" : "Yük testi sürüyor").roundText(24, .bold)
+                    Text(status.warm ? L("Yük azaltıldı") : L("Yük testi sürüyor")).roundText(24, .bold)
                     Label(
-                        status.warm ? "Isı yükseldi. Test yavaşlatıldı." : "Isıl durum normal",
+                        status.warm ? L("Isı yükseldi. Test yavaşlatıldı.") : L("Isıl durum normal"),
                         systemImage: "thermometer.medium"
                     ).foregroundStyle(status.warm ? Art.tint(.warning) : Art.tint(.pass))
                     Label(
-                        "Şarj %\(status.percent) · " + (status.discharging ? "Pilden çalışıyor" : "Adaptör bağlı"),
+                        L("Şarj %{0} · ", status.percent) + (status.discharging ? L("Pilden çalışıyor") : L("Adaptör bağlı")),
                         systemImage: status.discharging ? "battery.50" : "powerplug")
                     ProgressView(value: Double(min(elapsed, mode.duration)), total: Double(max(1, mode.duration)))
-                    Text("\(elapsed) / \(mode.duration) saniye").monospacedDigit()
+                    Text(L("{0} / {1} saniye", elapsed, mode.duration)).monospacedDigit()
                 } else {
                     ProgressView()
-                    Text("Donanım okunuyor…").roundText(24, .bold)
+                    Text(L("Donanım okunuyor…")).roundText(24, .bold)
                 }
-                Button("Durdur", role: .cancel) {
+                Button(L("Durdur"), role: .cancel) {
                     stopping = true
                     task?.cancel()
                 }.keyboardShortcut(.cancelAction)
@@ -255,18 +276,18 @@ struct MacScoreDesktop: App {
         let total = PhysicalStep.allCases.count
         let action =
             answers.isEmpty
-            ? "Fiziksel testleri başlat" : answers.count == total ? "Testleri incele" : "Testlere devam et"
+            ? L("Fiziksel testleri başlat") : answers.count == total ? L("Testleri incele") : L("Testlere devam et")
         return HStack(spacing: 20) {
             ScoreSummary(report: r) { navigate(.measurements) }
             Divider()
             VStack(alignment: .leading, spacing: 6) {
-                Text("Satın alma değerlendirmesi").roundText(12).foregroundStyle(Art.ink.opacity(0.78))
+                Text(L("Satın alma değerlendirmesi")).roundText(12).foregroundStyle(Art.ink.opacity(0.78))
                 Text(r.decision.title).roundText(18, .bold)
                     .foregroundStyle(
                         r.decision == .stop
                             ? Art.tint(.critical) : r.decision == .handover ? Art.mint : Art.tint(.warning))
                 if issues.isEmpty {
-                    Button("Devir kontrollerini incele") { navigate(.transfer) }.buttonStyle(.plain)
+                    Button(L("Devir kontrollerini incele")) { navigate(.transfer) }.buttonStyle(.plain)
                 } else {
                     if let first = issues.first {
                         Text(first.action ?? first.detail).roundText(13, .medium)
@@ -287,7 +308,7 @@ struct MacScoreDesktop: App {
                             Button("+\(issues.count - Art.issueLimit)") { navigate(.measurements) }.buttonStyle(
                                 .plain
                             )
-                            .help("Tüm uyarıları incele")
+                            .help(L("Tüm uyarıları incele"))
                         }
                     }
                 }
@@ -302,7 +323,7 @@ struct MacScoreDesktop: App {
                         .frame(width: 218, height: 40)
                         .actionBackground()
                 }.buttonStyle(.plain)
-                Text("\(answers.count) / \(total) tamamlandı").roundText(12, .medium)
+                Text(L("{0} / {1} tamamlandı", answers.count, total)).roundText(12, .medium)
             }
         }.fixedSize(horizontal: false, vertical: true).padding(.horizontal, 22).padding(.vertical, 16).glass(
             22, dark: true)
@@ -338,7 +359,7 @@ struct MacScoreDesktop: App {
                     if row.weight > 0 {
                         Text("\(row.points.map(String.init) ?? "–") / \(row.weight)").monospacedDigit()
                     }
-                    Text(row.state == .skipped ? "Test edilmedi" : row.state.label).bold().foregroundStyle(
+                    Text(row.state == .skipped ? L("Test edilmedi") : row.state.label).bold().foregroundStyle(
                         Art.tint(row.state))
                 }
             }
@@ -362,9 +383,9 @@ struct MacScoreDesktop: App {
                 Text(component.details + " · " + component.footer).roundText(16, .bold)
                 if !matching.isEmpty { checks(component.name, matching) }
                 if r.facts.load == nil && (component.checks.contains("cpu") || component.checks.contains("ram")) {
-                    Text("Performans ölçümü için Tam veya Derin taramayı seçin.")
+                    Text(L("Performans ölçümü için Tam veya Derin taramayı seçin."))
                 }
-                Button("Tüm ölçümleri göster") { navigate(.measurements) }
+                Button(L("Tüm ölçümleri göster")) { navigate(.measurements) }
             } else {
                 if search.isEmpty && !find {
                     ScoreBreakdown(report: r)
@@ -372,11 +393,11 @@ struct MacScoreDesktop: App {
                         SpeedComparison(report: r)
                     }
                 }
-                TextField("Pil, SSD, kilit veya başka bir kontrol ara", text: $search)
+                TextField(L("Pil, SSD, kilit veya başka bir kontrol ara"), text: $search)
                     .textFieldStyle(.roundedBorder).focused($searching)
                     .onAppear { if find { searching = true } }
-                if !search.isEmpty { Button("Aramayı temizle") { search = "" } }
-                if matching.isEmpty { Text("Eşleşen kontrol yok.") } else { checks("Kontrol sonuçları", matching) }
+                if !search.isEmpty { Button(L("Aramayı temizle")) { search = "" } }
+                if matching.isEmpty { Text(L("Eşleşen kontrol yok.")) } else { checks(L("Kontrol sonuçları"), matching) }
             }
         }
     }
@@ -388,7 +409,7 @@ struct MacScoreDesktop: App {
             Button {
                 history = true
             } label: {
-                Label("Geçmiş ve karşılaştırma", systemImage: "clock.arrow.circlepath")
+                Label(L("Geçmiş ve karşılaştırma"), systemImage: "clock.arrow.circlepath")
             }
         }
         if let score = r.score {
@@ -400,27 +421,27 @@ struct MacScoreDesktop: App {
             Button {
                 do { save(try ReportPDF.data(r), "pdf") } catch { message = error.localizedDescription }
             } label: {
-                Label("PDF kaydet", systemImage: "doc.richtext")
+                Label(L("PDF kaydet"), systemImage: "doc.richtext")
             }
             Button("HTML") { save(Data(r.html().utf8), "html") }
             Button("JSON") {
                 do { save(Data(try r.json().utf8), "json") } catch { message = error.localizedDescription }
             }
-            if serial != nil { Button("İmzalı dosya") { sign(r) }.disabled(r.score == nil) }
+            if serial != nil { Button(L("İmzalı dosya")) { sign(r) }.disabled(r.score == nil) }
         }
         if selling && serial == nil {
-            Text("Satış için bu seçeneği açıp yeniden tarayın. Seri numarasının okunabilmesi gerekir.")
+            Text(L("Satış için bu seçeneği açıp yeniden tarayın. Seri numarasının okunabilmesi gerekir."))
         }
         if let issued {
             if let image = Self.qr(issued) {
                 Image(nsImage: image).interpolation(.none).resizable().scaledToFit().frame(width: 380, height: 380)
-                    .padding(20).background(.white).accessibilityLabel("İmzalı rapor QR kodu")
-                Text("iPhone’da Raporlar → QR tara").font(.caption)
+                    .padding(20).background(.white).accessibilityLabel(L("İmzalı rapor QR kodu"))
+                Text(L("Rapor kodunu dosyayla karşılaştırın.")).font(.caption)
             } else {
-                Text("QR boyutu aşıldı. İmzalı dosyayı paylaşın.")
+                Text(L("QR boyutu aşıldı. İmzalı dosyayı paylaşın."))
             }
             Text(SaleFile.code(issued)).font(.system(.body, design: .monospaced)).textSelection(.enabled)
-            Text("Kodu ilanda ayrıca paylaşın. İmza satıcıyı veya ölçümlerin doğruluğunu garanti etmez.").font(
+            Text(L("Kodu ilanda ayrıca paylaşın. İmza satıcıyı veya ölçümlerin doğruluğunu garanti etmez.")).font(
                 .caption)
         }
     }
@@ -443,13 +464,13 @@ struct MacScoreDesktop: App {
         case .overview, .preferences: EmptyView()
         case .tests: physical
         case .export:
-            Button("Satıcı raporu doğrula") { resource("MacScore-Dogrula") }
+            Button(L("Satıcı raporu doğrula")) { reviewReceipt() }
             sharing(report)
-            Button("Satış taraması ayarları") { navigate(.preferences) }
+            Button(L("Satış taraması ayarları")) { navigate(.preferences) }
         case .transfer:
-            checks("Kilit ve yönetim", report.security)
+            checks(L("Kilit ve yönetim"), report.security)
             Text(Assessment.handover).roundText(15)
-            Button("Satıcı raporu doğrula") { resource("MacScore-Dogrula") }
+            Button(L("Satıcı raporu doğrula")) { reviewReceipt() }
         case .measurements: measurements(report)
         }
     }
@@ -473,11 +494,23 @@ struct MacScoreDesktop: App {
     }
 
     var body: some View {
-        workspace.desktopAppearance()
+        workspace.id(language).environment(\.locale, Locale(identifier: AppLanguage.code))
+            .desktopAppearance()
+            .onChange(of: language) { _ in
+                search = ""
+                if let selected = component, let report {
+                    component = BoardItem.items(report).first { $0.id == selected.id }
+                }
+            }
             .sheet(item: $pendingLoad) { request in
                 LoadConfirmation(mode: request.mode, disk: request.disk, cancel: { pendingLoad = nil }) {
                     pendingLoad = nil
                     scan(request)
+                }
+            }
+            .sheet(isPresented: $showingReceipt, onDismiss: { reviewed = nil }) {
+                if let reviewed, let receipt = reviewed.receipt {
+                    ReceiptReview(record: reviewed, receipt: receipt)
                 }
             }
             .sheet(isPresented: $history) { HistoryView(report: report, store: DesktopArchive()) }
@@ -490,14 +523,14 @@ struct MacScoreDesktop: App {
 
     private var workspace: some View {
         VStack(spacing: 14) {
-            DesktopBar()
+            DesktopBar(canChangeLanguage: task == nil && inspection == nil)
             if task != nil {
                 scanning.frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if page == .tests && facts == nil {
                 HStack {
-                    Text("Fiziksel testler").roundText(30, .heavy)
+                    Text(L("Fiziksel testler")).roundText(30, .heavy)
                     Spacer()
-                    Button("Taramaya dön") { navigate(.preferences) }.keyboardShortcut(.cancelAction)
+                    Button(L("Taramaya dön")) { navigate(.preferences) }.keyboardShortcut(.cancelAction)
                 }
                 ScrollView {
                     physical.padding(24).glass(26, dark: true).frame(maxWidth: 1150).padding(Art.scrollGutter)
@@ -508,7 +541,7 @@ struct MacScoreDesktop: App {
                         ScanSetup(
                             mode: $mode, extended: $extended, disk: $disk, selling: $selling,
                             hasReport: facts != nil, start: requestScan, back: { navigate(.overview) },
-                            verify: { resource("MacScore-Dogrula") }, tools: { navigate(.tests, tests: .start) },
+                            verify: { reviewReceipt() }, tools: { navigate(.tests, tests: .start) },
                             history: { history = true }
                         )
                         .frame(maxWidth: .infinity, minHeight: geo.size.height)
@@ -520,7 +553,7 @@ struct MacScoreDesktop: App {
         }.padding(.horizontal, 26).padding(.bottom, 24).padding(.top, 4)
             .background(DesktopBackground())
             .alert(Art.name, isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
-                Button("Tamam") { message = nil }
+                Button(L("Tamam")) { message = nil }
             } message: {
                 Text(message ?? "")
             }
