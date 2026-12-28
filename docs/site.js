@@ -118,7 +118,7 @@ const preview = document.querySelector('#preview');
 const film = document.querySelector('#film');
 const video = film.querySelector('video');
 let current = 0;
-let filmLanguage;
+let captionLanguage;
 
 function render() {
   const locale = language.value;
@@ -149,10 +149,22 @@ language.onchange = () => {
 };
 screens.forEach((item, i) => item.onclick = () => { current = i; render(); });
 document.querySelector('#watch').onclick = () => {
-  if (filmLanguage !== language.value) {
-    filmLanguage = language.value;
+  const locale = language.value;
+  const mobile = window.matchMedia('(max-width: 760px)').matches;
+  const turkish = locale === 'tr';
+  const source = turkish
+    ? (mobile ? 'launch-mobile.mp4?v=4' : 'launch.mp4?v=4')
+    : (mobile ? 'launch-en-mobile.mp4' : 'launch-en.mp4');
+  const changed = video.getAttribute('src') !== source;
+  if (changed) {
+    video.lang = turkish ? 'tr' : 'en';
+    video.poster = turkish ? 'poster.jpg' : 'poster-en.jpg';
+    video.src = source;
+  }
+  if (changed || captionLanguage !== locale) {
+    captionLanguage = locale;
     for (const track of video.textTracks) {
-      track.mode = track.language === filmLanguage && filmLanguage !== 'tr' ? 'showing' : 'disabled';
+      track.mode = track.language === locale ? 'showing' : 'disabled';
     }
   }
   film.showModal();
