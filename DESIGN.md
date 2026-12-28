@@ -17,3 +17,7 @@ Dünya simgesi, geçerli dili ve sistem diline dönme seçeneğini gösterir. Di
 ## Tarama amacı
 
 Başlangıçta “Kendi Mac’im” ve “Satın alacağım” arasında seçim yapılır. Satın alma varsayılandır. İlkinde sağlık bulguları başa gelir. İkincisinde ödeme öncesi riskleri ve kilidi vurgulayın. Her iki durumda da aynı cihazdan aynı puan hesaplanır. Sonuç başlığında okunan model, çip, RAM ve disk kapasitesi yer alır. Hızlı taramada yük performansı ölçülmüş gibi sunulmaz.
+
+## Tanıtım sitesi
+
+GitHub Pages, docs klasöründeki statik sayfayı sunar. Buz paletinin açık yüzeylerini ve mavi ana eylemi kullanın. Önizleme değiştiğinde örnek tarama açıklaması da değişir. Dar ekranlarda metin ile görüntüyü alt alta yerleştirin. Gösterimler için kurgusal ölçümler kullanın. Videoyu kendiliğinden oynatmayın. İmzalama ve kurulum durumunu sayfada görünür tutun.
