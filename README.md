@@ -1,6 +1,15 @@
 # MacScore Neo
 
-MacBook’u yerinde incelerken pilini, depolamasını, performansını ve devir uyarılarını kontrol etmeye yardımcı olan çevrimdışı macOS uygulaması. SwiftUI ile geliştirildi. Doku’nun Buz ve Grafit görünümlerini kullanır.
+[Mac için indir](https://github.com/aliozzkkan/macscore-neo/releases/latest/download/MacScore-Neo.zip) · [Web sitesi](https://aliozzkkan.github.io/macscore-neo/?lang=tr) · [21 saniyelik tanıtım](https://aliozzkkan.github.io/macscore-neo/launch.mp4) · [Sürümler](https://github.com/aliozzkkan/macscore-neo/releases)
+
+MacScore Neo, MacBook’un donanım durumunu ve kapasitesini cihaz üzerinde kontrol eden ücretsiz, açık kaynaklı bir macOS uygulamasıdır. Hesap açmanız gerekmez. Tarama sonuçları kendiliğinden paylaşılmaz.
+
+- **Kendi Mac’im** ile pil sağlığını, döngü sayısını, çipi, belleği, disk kapasitesini ve varsa donanım uyarılarını görün.
+- **Satın alacağım** ile aynı ölçümlere ek olarak Etkinleştirme Kilidi, kurumsal yönetim ve otomatik kayıt durumuna öncelik verin. Cihazı yalnızca sahibinin izniyle tarayın. Ödeme öncesinde satıcıyla birlikte internet bağlantılı kurulumu kontrol edin.
+
+**Kurulum** — macOS 13 veya üzeri, Apple Silicon veya Intel işlemcili Mac gerekir. ZIP dosyasını açıp uygulamayı Uygulamalar klasörüne taşıyın. [2.1.0 paketi](https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.1.0) Developer ID ile yerel olarak imzalandı. Apple noter onayı yoktur. macOS indirilen uygulamanın açılmasını engelleyebilir. [Kaynaktan derleme](#derleme) seçeneği de bulunur.
+
+**Dil** — Sağ üstteki dünya simgesiyle sistem dilini veya bir dili seçin. Türkçe, English, Deutsch, Français, Español, Italiano, Português (Brasil), 日本語, 한국어, 简体中文 ve Русский desteklenir. Komut satırı ve bağımsız HTML doğrulayıcı Türkçedir. Diğer arayüz dillerinde imzalı satıcı raporu uygulamanın içinde açılır.
 
 ![Buz görünümünde örnek hızlı tarama](docs/summary.png)
 
@@ -14,6 +23,16 @@ MacBook’u yerinde incelerken pilini, depolamasını, performansını ve devir 
 ![Grafit görünümünde örnek puan kesintileri](docs/deductions.png)
 
 Görüntüler örnek ölçümlerle hazırlandı. [Puanlama yöntemi](docs/method.md) arıza olasılığını veya cihazın kalan ömrünü tahmin etmez. Kayıt ve rapor paylaşımı isteğe bağlıdır. Kamera ve mikrofon izinleri ilgili fiziksel testlerde istenir.
+
+## English
+
+[Download for Mac](https://github.com/aliozzkkan/macscore-neo/releases/latest/download/MacScore-Neo.zip) · [Website](https://aliozzkkan.github.io/macscore-neo/?lang=en) · [Release notes](https://github.com/aliozzkkan/macscore-neo/releases/latest)
+
+Check battery health, chip, memory, storage and handover risks offline. Choose **My Mac** for hardware health or **Buying a Mac** for transfer warnings. The score measures hardware condition. A high score cannot establish ownership or rule out a lock. Always check setup online with the seller before paying.
+
+Start with a quick scan. Its preliminary score may drop as more checks are completed. Full and deep scans run under load for 3 or 15 minutes. Save your work first and do not run them if there is swelling, damage or unusual heat. You can also complete 13 guided physical checks.
+
+Requires macOS 13+ on Apple Silicon or Intel. The release is signed with Developer ID but has not been notarized by Apple. macOS may block the download from opening. To build locally with Xcode command-line tools, run **make neo** in the project root. The globe menu switches between 11 languages. The CLI and standalone HTML verifier use Turkish.
 
 ## Derleme
 
@@ -31,6 +50,10 @@ make test-neo
 ```
 
 İlk komut Swift testlerini ve komut satırı denemelerini çalıştırır. İkincisi uygulama paketini, iki işlemci mimarisini, raporları ve arayüz bileşenlerini kontrol eder. Bu komutlar 3 veya 15 dakikalık bir tarama başlatmaz.
+
+## Katkıda bulunma
+
+[Hata bildirimi](https://github.com/aliozzkkan/macscore-neo/issues) açarken macOS ve uygulama sürümünü, seçtiğiniz dili, tarama türünü ve sorunu tekrar oluşturma adımlarını yazın. Seri numarası, kişisel rapor, QR kod veya kimlik bilgisi paylaşmayın. Çeviriler [Locales](Locales) klasöründedir. Yeni metinlerde tüm dillerin aynı numaralı yer tutucuları içerdiğini kontrol edin.
 
 ## Lisans
 
