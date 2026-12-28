@@ -1,60 +1,92 @@
-# MacScore Neo
+<p align="center"><strong>Türkçe</strong> · <a href="readme/en.md">English</a> · <a href="readme/de.md">Deutsch</a> · <a href="readme/fr.md">Français</a> · <a href="readme/es.md">Español</a> · <a href="readme/it.md">Italiano</a> · <a href="readme/pt-BR.md">Português (Brasil)</a> · <a href="readme/ja.md">日本語</a> · <a href="readme/ko.md">한국어</a> · <a href="readme/zh-Hans.md">简体中文</a> · <a href="readme/ru.md">Русский</a></p>
 
-[Mac için indir (DMG)](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.dmg) · [ZIP](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip) · [Web sitesi](https://aliozzkkan.github.io/macscore-neo/?lang=tr) · [Türkçe tanıtım](https://aliozzkkan.github.io/macscore-neo/launch.mp4?v=6) · [English trailer](https://aliozzkkan.github.io/macscore-neo/launch-en.mp4?v=6) · [Sürümler](https://github.com/aliozzkkan/macscore-neo/releases)
+<p align="center"><img src="docs/icon.png" width="96" alt=""></p>
+<h1 align="center">MacScore Neo</h1>
 
-MacScore Neo, MacBook’un donanım durumunu ve kapasitesini cihaz üzerinde kontrol eden ücretsiz, açık kaynaklı bir macOS uygulamasıdır. Hesap açmanız gerekmez. Tarama sonuçları kendiliğinden paylaşılmaz.
+<p align="center"><strong>MacBook’unun pilini, depolamasını ve performansını kontrol et. İkinci el alırken devir risklerini gör.</strong></p>
+<p align="center">Ücretsiz ve açık kaynaklı · macOS 13+ · Apple Silicon &amp; Intel · <a href="https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.1.1">v2.1.1</a></p>
 
-- **Kendi Mac’im** ile pil sağlığını, döngü sayısını, çipi, belleği, disk kapasitesini ve varsa donanım uyarılarını görün.
-- **Satın alacağım** ile aynı ölçümlere ek olarak Etkinleştirme Kilidi, kurumsal yönetim ve otomatik kayıt durumuna öncelik verin. Cihazı yalnızca sahibinin izniyle tarayın. Ödeme öncesinde satıcıyla birlikte internet bağlantılı kurulumu kontrol edin.
+<p align="center">
+  <strong><a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.dmg">↓ Mac için indir (DMG)</a></strong> ·
+  <a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip">ZIP</a> ·
+  <a href="https://aliozzkkan.github.io/macscore-neo/launch.mp4?v=6">Tanıtımı izle (TR)</a> ·
+  <a href="https://aliozzkkan.github.io/macscore-neo/?lang=tr">Web sitesi</a>
+</p>
 
-**Kurulum** — macOS 13 veya üzeri, Apple Silicon veya Intel işlemcili Mac gerekir. [2.1.1 paketi](https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.1.1) Developer ID ile imzalandı ve Apple’ın noter denetiminden geçti. DMG’yi açın, MacScore Neo’yu sağdaki Uygulamalar klasörüne sürükleyin ve kopyalama bitince diski çıkarın. ZIP seçeneği aynı uygulamayı içerir. 2.1.0 sürümünde doğrulama uyarısı aldıysanız yeni paketi indirin. [Kaynaktan derleme](#derleme) seçeneği de bulunur.
+![Kendi Mac’im · MacBook’un ne durumda?](docs/tr-owner.jpg)
 
-**Dil** — Sağ üstteki dünya simgesiyle sistem dilini veya bir dili seçin. Türkçe, English, Deutsch, Français, Español, Italiano, Português (Brasil), 日本語, 한국어, 简体中文 ve Русский desteklenir. Komut satırı ve bağımsız HTML doğrulayıcı Türkçedir. Diğer arayüz dillerinde imzalı satıcı raporu uygulamanın içinde açılır.
+*Ekran görüntülerinde örnek veriler kullanılmıştır.*
 
-![Buz görünümünde örnek hızlı tarama](docs/summary.png)
+## İlk tarama
 
-## Tarama
+1. **[DMG’yi indir](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.dmg)** ve aç. MacScore Neo’yu sağdaki **Uygulamalar** klasörüne sürükle. Kopyalama bitince diski çıkar. [ZIP](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip) aynı uygulamayı içerir.
+2. MacScore Neo’yu Uygulamalar’dan aç. Sağ üstteki dünya simgesinden dilini seç. Sürüm 2.1.1, Developer ID ile imzalandı ve Apple’ın noter denetiminden geçti. 2.1.0 açılmadıysa yeni paketi indir.
+3. **Kendi Mac’im** veya **Satın alacağım** seçeneğini işaretle. **Hızlı** modunda **Tara**’ya bas. İki görünüm de aynı donanım ölçümlerini kullanır. Satın alma görünümü devir engellerini öne çıkarır.
 
-1. **Hızlı** ile başlayın. Pil, disk ve devir kontrollerini yük testi olmadan okuyun.
-2. Daha ayrıntılı ölçüm için **Tam** (3 dakika) veya **Derin** (15 dakika) seçin. Önce açık dosyaları kaydedin ve [yük korumalarını](docs/method.md#yük-korumaları) okuyun. Şişmiş pil, fiziksel hasar veya olağan dışı ısınma varsa yük testi başlatmayın.
-3. **Puan dökümü** ile hangi bulgunun kaç puan düşürdüğünü inceleyin. **Ön puan**, kalan kontrollerde sorun çıkarsa düşebilir. Devir uyarıları ayrıca değerlendirilir.
-4. **Fiziksel testler** bölümünde ekran, klavye, izleme paneli, bağlantılar, kamera ve ses gibi 13 adımın durumunu görün. Başlat düğmesi ilk yanıtsız adıma götürür.
+## Hangi taramayı seçmeliyim?
 
-![Grafit görünümünde örnek puan kesintileri](docs/deductions.png)
+| Mod | Süre | Ne öğrenirsin? |
+| --- | --- | --- |
+| **Hızlı** | Cihaza bağlı | Model, çip, bellek, depolama, pil sağlığı ve devir uyarıları. Yük testi çalışmaz. |
+| **Tam** | 3 dk | İşlemci, grafik birimi ve belleğin yük altında nasıl çalıştığını görürsün. |
+| **Derin** | 15 dk | Uzun süreli yükte hızın ve ısıl durumun nasıl değiştiğini izlersin. |
 
-Görüntüler örnek ölçümlerle hazırlandı. [Puanlama yöntemi](docs/method.md) arıza olasılığını veya cihazın kalan ömrünü tahmin etmez. Kayıt ve rapor paylaşımı isteğe bağlıdır. Kamera ve mikrofon izinleri ilgili fiziksel testlerde istenir.
+Tam ve Derin aynı puanlama kurallarını kullanır. Yük testinden önce dosyalarını kaydet. Pil şişmişse, cihaz hasarlıysa veya olağan dışı ısınıyorsa testi başlatma. [Yük korumalarını incele](docs/method.md#yük-korumaları).
 
-## English
+## Pil kapasitesi %93 iken ön puan neden 95?
 
-[Download for Mac (DMG)](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.dmg) · [ZIP](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip) · [Website](https://aliozzkkan.github.io/macscore-neo/?lang=en) · [Watch the trailer](https://aliozzkkan.github.io/macscore-neo/launch-en.mp4?v=6) · [Release notes](https://github.com/aliozzkkan/macscore-neo/releases/latest)
+Örnekteki Mac’in **maksimum pil kapasitesi %93**, döngü sayısı 300 ve servis uyarısı yok. Puanın yanındaki **Puan dökümü** hangi bulgunun kaç puan götürdüğünü gösterir.
 
-Check battery health, chip, memory, storage and handover risks offline. Choose **My Mac** for hardware health or **Buying a Mac** for transfer warnings. The score measures hardware condition. A high score cannot establish ownership or rule out a lock. Always check setup online with the seller before paying.
+| Ölçüm | Alınan puan | Kayıp |
+| --- | ---: | ---: |
+| Pil sağlığı | 20 / 25 | −5 |
+| Diskin SMART durumu | 10 / 10 | 0 |
+| Görünen sistem çökmesi kayıtları | 2 / 2 | 0 |
+| **Ölçülen toplam** | **32 / 37** | **−5** |
 
-Start with a quick scan. Its preliminary score may drop as more checks are completed. Full and deep scans run under load for 3 or 15 minutes. Save your work first and do not run them if there is swelling, damage or unusual heat. You can also complete 13 guided physical checks.
+Kalan 63 puanlık kontrol henüz yapılmadı. Hepsi sorunsuz geçerse **32 + 63 = 95** puana ulaşılabilir. Bu yüzden ekranda **ön puan** yazar. Yeni bir sorun bulunursa puan düşebilir.
 
-Requires macOS 13+ on Apple Silicon or Intel. Version 2.1.1 is signed with Developer ID and notarized by Apple. Open the DMG, drag MacScore Neo to Applications on the right, then eject the disk once copying finishes. The ZIP contains the same app. If macOS blocked 2.1.0, download the updated package. To build locally with Xcode command-line tools, run **make neo** in the project root. The globe menu switches between 11 languages. The CLI and standalone HTML verifier use Turkish.
+Pil kapasitesi, döngü ve servis kesintilerinin yalnızca en büyüğü uygulanır. Bazı ciddi bulgular toplam puana üst sınır koyar. Gerekli pil veya disk bilgisi okunamazsa puan gösterilmez. [Puanlama yöntemi](docs/method.md) · [Hesaplama kodu](Sources/macscore/ScoreV2.swift)
 
-## Derleme
+## İkinci el MacBook alırken
 
-macOS 13 veya üzeri ve Swift 5.9 veya daha yeni bir derleyiciyle uyumlu Xcode araçları gerekir. Proje dizininde Terminal’i açın.
+> [!IMPORTANT]
+> **95 puan alan bir Mac’in Etkinleştirme Kilidi açık olabilir.** Donanım puanı ile devir uyarısını ayrı değerlendir. Puan cihazın fiyatını, sahibini veya kalan ömrünü belirlemez.
+
+| Devir kontrolü | Fiziksel testler |
+| --- | --- |
+| [![Etkinleştirme Kilidi açık örnek Mac](docs/tr-risk.jpg)](docs/tr-risk.jpg) | [![13 adımlı fiziksel test ekranı](docs/tr-tests.jpg)](docs/tr-tests.jpg) |
+
+- [ ] Satıcıdan izin al. Model, çip, bellek ve disk kapasitesini ilandaki bilgilerle karşılaştır.
+- [ ] Etkinleştirme Kilidi, kurumsal yönetim ve otomatik kayıt uyarılarına bak. Bir devir engeli varsa çözülmeden ödeme yapma.
+- [ ] **Fiziksel testler** bölümünde 13 adımı başlat. Ekran desenlerini incele, tuşlara bas, trackpad üzerinde sürükle ve bağlantı noktalarını dene. Sonucu sen işaretlersin.
+- [ ] Ödeme öncesinde Mac’i internete bağlayıp ilk kurulumu satıcıyla birlikte kontrol et. Temiz bir tarama gizli arızaları veya sonradan çıkabilecek yönetim ekranlarını dışlamaz.
+
+## Gizlilik ve raporlar
+
+Tarama Mac’te çalışır. Hesap gerekmez. Raporu kaydetmek veya paylaşmak sana bağlıdır. Kamera ve mikrofon izinleri ilgili fiziksel testlerde istenir. İmzalı satıcı raporunu uygulamada açabilirsin. Komut satırı ve bağımsız HTML doğrulayıcı Türkçedir.
+
+## Geliştiriciler için
+
+<details>
+<summary><strong>Kaynaktan derleme ve testler</strong></summary>
+
+macOS 13+ ve Swift 5.9 veya daha yeni bir sürümü destekleyen Xcode araçları gerekir.
 
 ```sh
+git clone https://github.com/aliozzkkan/macscore-neo.git
+cd macscore-neo
 make neo
-```
-
-`dist/MacScore-Neo.zip` arşivini açın. Intel ve Apple Silicon kodlarını içeren **MacScore Neo.app** uygulamasını çalıştırın. Varsayılan derleme yerel kullanım içindir. Apple noter onayı içermez.
-
-```sh
 make check
 make test-neo
 ```
 
-İlk komut Swift testlerini ve komut satırı denemelerini çalıştırır. İkincisi uygulama paketini, iki işlemci mimarisini, raporları ve arayüz bileşenlerini kontrol eder. Bu komutlar 3 veya 15 dakikalık bir tarama başlatmaz.
+Yerel derleme `dist/MacScore-Neo.zip` üretir. Bu derleme Apple noter onayı içermez. `make check` Swift ve komut satırı testlerini, `make test-neo` ise paket, mimari ve arayüz kontrollerini çalıştırır.
 
-## Katkıda bulunma
+</details>
 
-[Hata bildirimi](https://github.com/aliozzkkan/macscore-neo/issues) açarken macOS ve uygulama sürümünü, seçtiğiniz dili, tarama türünü ve sorunu tekrar oluşturma adımlarını yazın. Seri numarası, kişisel rapor, QR kod veya kimlik bilgisi paylaşmayın. Çeviriler [Locales](Locales) klasöründedir. Yeni metinlerde tüm dillerin aynı numaralı yer tutucuları içerdiğini kontrol edin.
+[Hata bildirirken](https://github.com/aliozzkkan/macscore-neo/issues/new) macOS ve uygulama sürümlerini, dili, tarama modunu ve sorunu tekrarlama adımlarını ekle. Seri numarası, kişisel rapor, QR kod veya giriş bilgisi paylaşma. [Çevirilerde](Locales) numaralı yer tutucuları koru.
 
-## Lisans
+---
 
-MacScore Neo, [GNU Genel Kamu Lisansı sürüm 3](LICENSE) (GPL-3.0-only) ile sunulur. MacScore’dan devralınan kodun [MIT bildirimi](NOTICE-MIT) korunmuştur. Çevrimdışı doğrulama sayfasındaki Tabler simgelerinin bildirimi [sayfa kaynağında](Portable/buyer.html) bulunur.
+[GPL-3.0-only](LICENSE) · [MacScore / MIT](NOTICE-MIT) · [Tabler Icons](Portable/buyer.html) · [GitHub Issues](https://github.com/aliozzkkan/macscore-neo/issues)
