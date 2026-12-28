@@ -7,7 +7,7 @@ const copy = {
     'Örnek taramada %93 pil kapasitesi 5 puan düşürdü. Hızlı tarama yük altında performansı ölçmez.',
     'Bu örnekte ön puan 95 ama Etkinleştirme Kilidi açık. Satıcı kilidi kaldırmadan ödeme yapma.',
     'Ekranı, klavyeyi, bağlantıları ve sesi 13 adımda dene. Kontrolleri sen başlatırsın.',
-    'Kurulum', 'MacScore Neo, Apple’ın noter denetiminden geçti. ZIP’i açıp uygulamayı Uygulamalar klasörüne taşı.',
+    'Kurulum', 'Apple’ın noter denetiminden geçti. DMG’yi açıp MacScore Neo’yu sağdaki Uygulamalar klasörüne sürükle.',
     'Gizlilik', 'Tarama bu Mac’te çalışır. Raporu yalnızca sen kaydeder veya paylaşırsın.', 'Dil', 'Kapat'
   ],
   en: [
@@ -17,7 +17,7 @@ const copy = {
     'In this example, 93% battery capacity costs 5 points. A quick scan does not measure performance under load.',
     'This example scores 95, but Activation Lock is on. Wait for the seller to remove the lock before paying.',
     'Try the screen, keyboard, ports and audio in 13 steps. You choose when to start.',
-    'Installation', 'MacScore Neo is notarized by Apple. Unzip the download and move the app to Applications.',
+    'Installation', 'Notarized by Apple. Open the DMG and drag MacScore Neo to the Applications folder on the right.',
     'Privacy', 'The scan runs locally. You decide whether to save or share a report.', 'Language', 'Close'
   ],
   de: [
@@ -27,7 +27,7 @@ const copy = {
     'Im Beispiel kosten 93 % Akkukapazität 5 Punkte. Der Schnellscan misst keine Leistung unter Last.',
     '95 Punkte, aber die Aktivierungssperre ist aktiv. Zahle erst, wenn der Verkäufer sie entfernt hat.',
     'Teste Display, Tastatur, Anschlüsse und Ton in 13 Schritten. Du startest die Tests selbst.',
-    'Installation', 'Apple hat MacScore Neo notarisiert. Entpacke die ZIP-Datei und verschiebe die App in den Ordner „Programme“.',
+    'Installation', 'Von Apple notarisiert. Öffne die DMG-Datei und ziehe MacScore Neo nach rechts in den Ordner „Programme“.',
     'Datenschutz', 'Der Scan läuft lokal. Du entscheidest, ob du einen Bericht speicherst oder teilst.', 'Sprache', 'Schließen'
   ],
   fr: [
@@ -37,7 +37,7 @@ const copy = {
     'Dans cet exemple, une batterie à 93 % coûte 5 points. L’analyse rapide ne mesure pas les performances en charge.',
     'Malgré 95 points, le verrouillage d’activation est actif. Attendez que le vendeur le retire avant de payer.',
     'Vérifiez écran, clavier, ports et son en 13 étapes. Vous choisissez quand commencer.',
-    'Installation', 'Apple a notarié MacScore Neo. Décompresse le fichier ZIP et déplace l’app dans le dossier Applications.',
+    'Installation', 'MacScore Neo a été notarié par Apple. Ouvrez le DMG et faites glisser l’app vers le dossier Applications à droite.',
     'Confidentialité', 'L’analyse est locale. Vous décidez si vous enregistrez ou partagez le rapport.', 'Langue', 'Fermer'
   ],
   es: [
@@ -47,7 +47,7 @@ const copy = {
     'En este ejemplo, una capacidad del 93 % resta 5 puntos. El análisis rápido no mide el rendimiento bajo carga.',
     'La puntuación es de 95, pero el bloqueo de activación sigue activo. No pagues hasta que el vendedor lo quite.',
     'Comprueba la pantalla, el teclado, los puertos y el sonido en 13 pasos. Tú decides cuándo empezar.',
-    'Instalación', 'Apple ha notarizado MacScore Neo. Descomprime el ZIP y mueve la app a Aplicaciones.',
+    'Instalación', 'Apple ha notarizado MacScore Neo. Abre el DMG y arrastra la app a la carpeta Aplicaciones de la derecha.',
     'Privacidad', 'El análisis se ejecuta en tu Mac. Tú decides si guardas o compartes el informe.', 'Idioma', 'Cerrar'
   ],
   it: [
@@ -57,7 +57,7 @@ const copy = {
     'In questo esempio la batteria al 93% costa 5 punti. La scansione rapida non misura le prestazioni sotto carico.',
     '95 punti, ma il blocco di attivazione è attivo. Attendi che il venditore lo rimuova prima di pagare.',
     'Prova schermo, tastiera, porte e audio in 13 passaggi. Decidi tu quando iniziare.',
-    'Installazione', 'Apple ha autenticato MacScore Neo. Estrai il file ZIP e sposta l’app nella cartella Applicazioni.',
+    'Installazione', 'MacScore Neo è stato autenticato da Apple. Apri il DMG e trascina l’app nella cartella Applicazioni a destra.',
     'Privacy', 'La scansione avviene sul Mac. Scegli tu se salvare o condividere il rapporto.', 'Lingua', 'Chiudi'
   ],
   'pt-BR': [
@@ -67,7 +67,7 @@ const copy = {
     'Neste exemplo, a capacidade de 93% da bateria reduz a nota em 5 pontos. A análise rápida não mede o desempenho sob carga.',
     'Mesmo com 95 pontos, o Bloqueio de Ativação está ativo. Espere o vendedor removê-lo antes de pagar.',
     'Teste tela, teclado, portas e áudio em 13 etapas. Você escolhe quando começar.',
-    'Instalação', 'O MacScore Neo foi autenticado pela Apple. Descompacte o ZIP e mova o app para a pasta Aplicativos.',
+    'Instalação', 'O MacScore Neo foi autenticado pela Apple. Abra o DMG e arraste o app para a pasta Aplicativos à direita.',
     'Privacidade', 'A análise é local. Você decide se quer salvar ou compartilhar o relatório.', 'Idioma', 'Fechar'
   ],
   ja: [
@@ -77,7 +77,7 @@ const copy = {
     'この例ではバッテリー容量が93%のため5点減点。クイックスキャンでは負荷時の性能を測定しません。',
     'この例は95点でもアクティベーションロックが有効です。販売者が解除するまで支払いを控えてください。',
     '画面、キーボード、端子、音声などを13ステップで確認。テストは任意のタイミングで開始できます。',
-    'インストール', 'MacScore Neo は Apple の公証を受けています。ZIP ファイルを展開し、アプリを「アプリケーション」フォルダに移動してください。',
+    'インストール', 'Apple の公証を受けています。DMG を開き、MacScore Neo を右側の「アプリケーション」フォルダにドラッグしてください。',
     'プライバシー', 'スキャンはMac上で実行します。レポートの保存や共有は任意です。', '言語', '閉じる'
   ],
   ko: [
@@ -87,7 +87,7 @@ const copy = {
     '이 예시에서는 배터리 용량이 93%여서 5점이 차감됩니다. 빠른 검사는 부하 상태의 성능을 측정하지 않습니다.',
     '95점이어도 활성화 잠금이 켜져 있습니다. 판매자가 잠금을 해제한 후 결제하세요.',
     '화면, 키보드, 포트와 소리를 13단계로 확인하세요. 원할 때 테스트를 시작합니다.',
-    '설치', 'MacScore Neo는 Apple 공증을 받았습니다. ZIP 파일을 압축 해제하고 앱을 응용 프로그램 폴더로 옮기세요.',
+    '설치', 'Apple 공증을 받았습니다. DMG를 열고 MacScore Neo를 오른쪽 응용 프로그램 폴더로 드래그하세요.',
     '개인정보 보호', '검사는 Mac에서 실행됩니다. 보고서 저장과 공유는 사용자가 선택합니다.', '언어', '닫기'
   ],
   'zh-Hans': [
@@ -97,7 +97,7 @@ const copy = {
     '此示例中，电池容量为 93%，扣除 5 分。快速扫描不测量负载下的性能。',
     '此设备虽有 95 分，但激活锁仍处于开启状态。请等卖家解除后再付款。',
     '通过 13 个步骤测试屏幕、键盘、接口和声音。由你决定何时开始。',
-    '安装', 'MacScore Neo 已通过 Apple 公证。请解压 ZIP 文件，然后将 App 移到「应用程序」文件夹。',
+    '安装', 'MacScore Neo 已通过 Apple 公证。打开 DMG，将 MacScore Neo 拖到右侧的“应用程序”文件夹。',
     '隐私', '扫描在本机运行。是否保存或分享报告由你决定。', '语言', '关闭'
   ],
   ru: [
@@ -107,7 +107,7 @@ const copy = {
     'В этом примере ёмкость аккумулятора 93 % снижает оценку на 5 баллов. Быстрая проверка не измеряет производительность под нагрузкой.',
     'Несмотря на 95 баллов, блокировка активации включена. Не платите, пока продавец её не снимет.',
     'Проверьте экран, клавиатуру, порты и звук за 13 шагов. Вы сами запускаете тесты.',
-    'Установка', 'MacScore Neo прошёл нотариальную проверку Apple. Распакуйте ZIP-архив и перенесите приложение в папку «Программы».',
+    'Установка', 'MacScore Neo прошёл нотариальную проверку Apple. Откройте DMG и перетащите приложение в папку «Программы» справа.',
     'Конфиденциальность', 'Проверка выполняется на Mac. Вы сами решаете, сохранять ли отчёт и делиться ли им.', 'Язык', 'Закрыть'
   ]
 };
