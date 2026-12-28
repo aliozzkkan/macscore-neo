@@ -131,8 +131,8 @@ function render() {
   language.setAttribute('aria-label', strings[15]);
   document.querySelector('#close').setAttribute('aria-label', strings[16]);
   screens.forEach((item, i) => item.setAttribute('aria-pressed', String(i === current)));
-  const example = locale === 'tr' ? 'tr' : 'en';
-  preview.src = example + '-' + screens[current].dataset.view + '.jpg';
+
+  preview.src = locale + '-' + screens[current].dataset.view + '.jpg';
   preview.alt = strings[current + 5] + ' · ' + strings[current + 8];
   document.querySelector('#detail').textContent = strings[current + 8];
 }
