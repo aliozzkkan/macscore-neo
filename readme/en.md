@@ -4,11 +4,11 @@
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>Check your MacBook’s health and know what to look for before buying a used Mac.</strong></p>
-<p align="center">Free and open source · macOS 13+ · Apple Silicon &amp; Intel · <a href="https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.1.1">v2.1.1</a></p>
+<p align="center">Free and open source · macOS 13+ · Apple Silicon &amp; Intel · <a href="https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.2.0">v2.2.0</a></p>
 
 <p align="center">
-  <strong><a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.dmg">↓ Download for Mac (DMG)</a></strong> ·
-  <a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip">ZIP</a> ·
+  <strong><a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.dmg">↓ Download for Mac (DMG)</a></strong> ·
+  <a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.zip">ZIP</a> ·
   <a href="https://aliozzkkan.github.io/macscore-neo/launch-en.mp4?v=6">Watch the video (EN)</a> ·
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=en">Website</a>
 </p>
@@ -17,10 +17,21 @@
 
 *Screenshots show sample data.*
 
+## Neo · Classic
+
+Choose Neo or Classic from the palette menu at the top right. Switching themes keeps your scan results.
+
+<details>
+<summary>Classic</summary>
+
+![MacScore Neo · Classic](https://aliozzkkan.github.io/macscore-neo/en-classic.jpg)
+
+</details>
+
 ## Your first scan
 
-1. **[Download the DMG](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.dmg)** and open it. Drag MacScore Neo to **Applications** on the right. Eject the disk when copying finishes. The [ZIP](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip) contains the same app.
-2. Open MacScore Neo from Applications. Use the globe in the top right to choose a language. Version 2.1.1 is signed with Developer ID and notarized by Apple. If macOS blocked 2.1.0, download the new package.
+1. **[Download the DMG](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.dmg)** and open it. Drag MacScore Neo to **Applications** on the right. Eject the disk when copying finishes. The [ZIP](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.zip) contains the same app.
+2. Open MacScore Neo from Applications. Use the globe in the top right to choose a language. Version 2.2.0 is signed with Developer ID and notarized by Apple.
 3. Choose **My Mac** or **Buying a Mac**, select **Quick** and click **Scan**. Both views use the same measurements. The buyer view puts transfer warnings first.
 
 ## Which scan should I run?

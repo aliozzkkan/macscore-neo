@@ -4,11 +4,11 @@
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>MacBook’unun pilini, depolamasını ve performansını kontrol et. İkinci el alırken devir risklerini gör.</strong></p>
-<p align="center">Ücretsiz ve açık kaynaklı · macOS 13+ · Apple Silicon &amp; Intel · <a href="https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.1.1">v2.1.1</a></p>
+<p align="center">Ücretsiz ve açık kaynaklı · macOS 13+ · Apple Silicon &amp; Intel · <a href="https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.2.0">v2.2.0</a></p>
 
 <p align="center">
-  <strong><a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.dmg">↓ Mac için indir (DMG)</a></strong> ·
-  <a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip">ZIP</a> ·
+  <strong><a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.dmg">↓ Mac için indir (DMG)</a></strong> ·
+  <a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.zip">ZIP</a> ·
   <a href="https://aliozzkkan.github.io/macscore-neo/launch.mp4?v=6">Tanıtımı izle (TR)</a> ·
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=tr">Web sitesi</a>
 </p>
@@ -17,10 +17,21 @@
 
 *Ekran görüntülerinde örnek veriler kullanılmıştır.*
 
+## Neo · Klasik
+
+Sağ üstteki palet menüsünden Neo veya Klasik’i seç. Tema değiştirirken tarama sonuçların korunur.
+
+<details>
+<summary>Klasik</summary>
+
+![MacScore Neo · Klasik](https://aliozzkkan.github.io/macscore-neo/tr-classic.jpg)
+
+</details>
+
 ## İlk tarama
 
-1. **[DMG’yi indir](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.dmg)** ve aç. MacScore Neo’yu sağdaki **Uygulamalar** klasörüne sürükle. Kopyalama bitince diski çıkar. [ZIP](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip) aynı uygulamayı içerir.
-2. MacScore Neo’yu Uygulamalar’dan aç. Sağ üstteki dünya simgesinden dilini seç. Sürüm 2.1.1, Developer ID ile imzalandı ve Apple’ın noter denetiminden geçti. 2.1.0 açılmadıysa yeni paketi indir.
+1. **[DMG’yi indir](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.dmg)** ve aç. MacScore Neo’yu sağdaki **Uygulamalar** klasörüne sürükle. Kopyalama bitince diski çıkar. [ZIP](https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.zip) aynı uygulamayı içerir.
+2. MacScore Neo’yu Uygulamalar’dan aç. Sağ üstteki dünya simgesinden dilini seç. Sürüm 2.2.0, Developer ID ile imzalandı ve Apple’ın noter denetiminden geçti.
 3. **Kendi Mac’im** veya **Satın alacağım** seçeneğini işaretle. **Hızlı** modunda **Tara**’ya bas. İki görünüm de aynı donanım ölçümlerini kullanır. Satın alma görünümü devir engellerini öne çıkarır.
 
 ## Hangi taramayı seçmeliyim?

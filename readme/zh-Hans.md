@@ -4,11 +4,11 @@
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>了解你的 MacBook 的硬件状况，看看购买二手 Mac 前需要检查哪些项目。</strong></p>
-<p align="center">免费开源 · macOS 13+ · Apple Silicon &amp; Intel · <a href="https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.1.1">v2.1.1</a></p>
+<p align="center">免费开源 · macOS 13+ · Apple Silicon &amp; Intel · <a href="https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.2.0">v2.2.0</a></p>
 
 <p align="center">
-  <strong><a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.dmg">↓ 下载 Mac 版 (DMG)</a></strong> ·
-  <a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip">ZIP</a> ·
+  <strong><a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.dmg">↓ 下载 Mac 版 (DMG)</a></strong> ·
+  <a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.zip">ZIP</a> ·
   <a href="https://aliozzkkan.github.io/macscore-neo/launch-en.mp4?v=6">观看视频 (EN)</a> ·
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=zh-Hans">官网</a>
 </p>
@@ -16,6 +16,17 @@
 ![我的 Mac · 你的 MacBook 状态如何？](https://aliozzkkan.github.io/macscore-neo/zh-Hans-owner.jpg)
 
 *截图使用示例数据。*
+
+## Neo · 经典
+
+在右上角的调色板菜单中选择 Neo 或经典主题。切换主题时会保留扫描结果。
+
+<details>
+<summary>经典</summary>
+
+![MacScore Neo · 经典](https://aliozzkkan.github.io/macscore-neo/zh-Hans-classic.jpg)
+
+</details>
 
 ## 安装
 

@@ -4,11 +4,11 @@
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>Confira a saúde do seu MacBook e saiba o que verificar antes de comprar um usado.</strong></p>
-<p align="center">Grátis e de código aberto · macOS 13+ · Apple Silicon &amp; Intel · <a href="https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.1.1">v2.1.1</a></p>
+<p align="center">Grátis e de código aberto · macOS 13+ · Apple Silicon &amp; Intel · <a href="https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.2.0">v2.2.0</a></p>
 
 <p align="center">
-  <strong><a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.dmg">↓ Baixar para Mac (DMG)</a></strong> ·
-  <a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip">ZIP</a> ·
+  <strong><a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.dmg">↓ Baixar para Mac (DMG)</a></strong> ·
+  <a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.zip">ZIP</a> ·
   <a href="https://aliozzkkan.github.io/macscore-neo/launch-en.mp4?v=6">Ver vídeo (EN)</a> ·
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=pt-BR">Site</a>
 </p>
@@ -16,6 +16,17 @@
 ![Meu Mac · Como está seu MacBook?](https://aliozzkkan.github.io/macscore-neo/pt-BR-owner.jpg)
 
 *As capturas de tela mostram dados de exemplo.*
+
+## Neo · Clássico
+
+Escolha Neo ou Clássico no menu da paleta no canto superior direito. Seus resultados são mantidos ao trocar de tema.
+
+<details>
+<summary>Clássico</summary>
+
+![MacScore Neo · Clássico](https://aliozzkkan.github.io/macscore-neo/pt-BR-classic.jpg)
+
+</details>
 
 ## Instalação
 

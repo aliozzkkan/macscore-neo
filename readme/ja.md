@@ -4,11 +4,11 @@
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>MacBook の状態を調べ、中古で購入する前に確認すべき点を把握できます。</strong></p>
-<p align="center">無料・オープンソース · macOS 13+ · Apple Silicon &amp; Intel · <a href="https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.1.1">v2.1.1</a></p>
+<p align="center">無料・オープンソース · macOS 13+ · Apple Silicon &amp; Intel · <a href="https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.2.0">v2.2.0</a></p>
 
 <p align="center">
-  <strong><a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.dmg">↓ Mac版をダウンロード (DMG)</a></strong> ·
-  <a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip">ZIP</a> ·
+  <strong><a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.dmg">↓ Mac版をダウンロード (DMG)</a></strong> ·
+  <a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.zip">ZIP</a> ·
   <a href="https://aliozzkkan.github.io/macscore-neo/launch-en.mp4?v=6">動画を見る (EN)</a> ·
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=ja">公式サイト</a>
 </p>
@@ -16,6 +16,17 @@
 ![自分のMac · MacBookの調子は？](https://aliozzkkan.github.io/macscore-neo/ja-owner.jpg)
 
 *画面はサンプルデータを使用しています。*
+
+## Neo · クラシック
+
+右上のパレットメニューで「Neo」または「クラシック」を選べます。テーマを切り替えてもスキャン結果は保持されます。
+
+<details>
+<summary>クラシック</summary>
+
+![MacScore Neo · クラシック](https://aliozzkkan.github.io/macscore-neo/ja-classic.jpg)
+
+</details>
 
 ## インストール
 

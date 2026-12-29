@@ -4,11 +4,11 @@
 <h1 align="center">MacScore Neo</h1>
 
 <p align="center"><strong>Проверьте состояние своего MacBook и узнайте, на что обратить внимание при покупке подержанного Mac.</strong></p>
-<p align="center">Бесплатно и с открытым кодом · macOS 13+ · Apple Silicon &amp; Intel · <a href="https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.1.1">v2.1.1</a></p>
+<p align="center">Бесплатно и с открытым кодом · macOS 13+ · Apple Silicon &amp; Intel · <a href="https://github.com/aliozzkkan/macscore-neo/releases/tag/v2.2.0">v2.2.0</a></p>
 
 <p align="center">
-  <strong><a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.dmg">↓ Скачать для Mac (DMG)</a></strong> ·
-  <a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.1.1/MacScore-Neo.zip">ZIP</a> ·
+  <strong><a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.dmg">↓ Скачать для Mac (DMG)</a></strong> ·
+  <a href="https://github.com/aliozzkkan/macscore-neo/releases/download/v2.2.0/MacScore-Neo.zip">ZIP</a> ·
   <a href="https://aliozzkkan.github.io/macscore-neo/launch-en.mp4?v=6">Смотреть видео (EN)</a> ·
   <a href="https://aliozzkkan.github.io/macscore-neo/?lang=ru">Сайт</a>
 </p>
@@ -16,6 +16,17 @@
 ![Мой Mac · Как ваш MacBook?](https://aliozzkkan.github.io/macscore-neo/ru-owner.jpg)
 
 *На снимках экрана приведены примеры данных.*
+
+## Neo · Классическая
+
+В меню с палитрой справа вверху выберите тему Neo или «Классическая». При смене темы результаты сохраняются.
+
+<details>
+<summary>Классическая</summary>
+
+![MacScore Neo · Классическая](https://aliozzkkan.github.io/macscore-neo/ru-classic.jpg)
+
+</details>
 
 ## Установка
 
