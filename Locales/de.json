@@ -493,5 +493,9 @@
   "576": "Problem für {0} gemeldet.",
   "578": "{0} % · {1}.{2}",
   "579": "Schnellscan misst keine Leistung unter Last.",
-  "589": "Seriennummer"
+  "589": "Seriennummer",
+  "590": "Design",
+  "591": "Klassisch",
+  "592": "Hintergrund abdunkeln",
+  "593": "Zurücksetzen"
 }

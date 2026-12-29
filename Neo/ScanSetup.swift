@@ -67,37 +67,86 @@ struct ScanSetup: View {
     @Binding var disk: Bool
     @Binding var selling: Bool
     @Binding var buying: Bool
+    @Binding var expanded: Bool
     let hasReport: Bool
     let start: () -> Void
     let back: () -> Void
     let verify: () -> Void
     let tools: () -> Void
     let history: () -> Void
-    @State private var expanded = false
 
-    private func choice(_ option: Mode, _ title: String, _ symbol: String, _ detail: String) -> some View {
+
+    @ViewBuilder private var choices: some View {
+        choice(.quick, L("Hızlı"), "bolt.fill", L("Pil, disk ve devir güvenliğini kontrol eder."))
+        choice(.full, L("Tam"), "speedometer", L("İşlemci, grafik ve belleği de yük altında sınar."))
+        choice(
+            .deep, L("Derin"), "waveform.path.ecg",
+            L("Isınma ve performans düşüşünü uzun yük altında inceler."))
+    }
+
+    @ViewBuilder private var guidance: some View {
+        if mode == .quick {
+            Label(L("Yalnızca sahibinin izniyle tarayın."), systemImage: "lock")
+                .roundText(13).foregroundStyle(Art.soft)
+        } else {
+            Label(
+                L("Sahibinin izniyle sert zeminde test edin. Pilde şişme varsa testi başlatmayın."),
+                systemImage: "exclamationmark.triangle"
+            )
+            .roundText(13).foregroundStyle(Art.tint(.warning))
+            .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    @ViewBuilder private func choice(_ option: Mode, _ title: String, _ symbol: String, _ detail: String) -> some View {
         let selected = mode == option
-        return Button {
-            mode = option
-        } label: {
-            HStack(spacing: 15) {
-                Image(systemName: symbol).font(.system(size: 21, weight: .semibold)).frame(width: 32)
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 10) {
-                        Text(title).roundText(18, .bold)
-                        Text(option == .quick ? L("Birkaç saniye") : L("{0} dk", option.duration / 60))
-                            .roundText(12).foregroundStyle(Art.soft)
-                    }
-                    Text(detail).roundText(14, .medium).foregroundStyle(Art.soft)
+        if Art.classic {
+            Button { mode = option } label: {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack {
+                        Image(systemName: symbol).font(.system(size: 24, weight: .medium))
+                        Spacer()
+                        Image(systemName: selected ? "checkmark.circle.fill" : "circle").font(.title2)
+                    }.frame(height: 28).foregroundStyle(selected ? Art.mint : .white.opacity(0.72))
+                    Text(title).roundText(20, .bold)
+                    Text(detail).roundText(14, .medium).foregroundStyle(.white.opacity(0.84))
                         .fixedSize(horizontal: false, vertical: true)
-                }.frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 20, weight: .medium))
-                    .foregroundStyle(selected ? Art.mint : Art.ink.opacity(0.46))
-            }.multilineTextAlignment(.leading).padding(.horizontal, 21).padding(.vertical, 14)
-                .frame(maxWidth: .infinity, minHeight: 78)
-        }.buttonStyle(DokuButton(style: selected ? .inset : .detail, radius: 21))
-            .accessibilityAddTraits(selected ? .isSelected : [])
+                    Spacer(minLength: 0)
+                    Text(option == .quick ? L("Birkaç saniye") : L("{0} dk", option.duration / 60))
+                        .roundText(12).foregroundStyle(Art.soft)
+                }
+                .padding(20).frame(maxWidth: .infinity, minHeight: 160, alignment: .topLeading)
+                .background(selected ? Art.mint.opacity(0.12) : .clear, in: RoundedRectangle(cornerRadius: 22))
+                .glass(22, dark: true)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .strokeBorder(selected ? Art.mint : .clear, lineWidth: 2)
+                )
+                .contentShape(Rectangle())
+            }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
+        } else {
+            Button {
+                mode = option
+            } label: {
+                HStack(spacing: 15) {
+                    Image(systemName: symbol).font(.system(size: 21, weight: .semibold)).frame(width: 32)
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 10) {
+                            Text(title).roundText(18, .bold)
+                            Text(option == .quick ? L("Birkaç saniye") : L("{0} dk", option.duration / 60))
+                                .roundText(12).foregroundStyle(Art.soft)
+                        }
+                        Text(detail).roundText(14, .medium).foregroundStyle(Art.soft)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                    Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                        .font(.system(size: 20, weight: .medium))
+                        .foregroundStyle(selected ? Art.mint : Art.ink.opacity(0.46))
+                }.multilineTextAlignment(.leading).padding(.horizontal, 21).padding(.vertical, 14)
+                    .frame(maxWidth: .infinity, minHeight: 78)
+            }.buttonStyle(DokuButton(style: selected ? .inset : .detail, radius: 21))
+                .accessibilityAddTraits(selected ? .isSelected : [])
+        }
     }
 
     private var options: some View {
@@ -156,29 +205,31 @@ struct ScanSetup: View {
                 Text(L("Donanım puanını ve olası sorunları görmek için tarama türünü seçin."))
                     .roundText(16, .medium).foregroundStyle(Art.soft)
             }
-            HStack(alignment: .top, spacing: 44) {
-                VStack(spacing: 17) {
-                    choice(.quick, L("Hızlı"), "bolt.fill", L("Pil, disk ve devir güvenliğini kontrol eder."))
-                    choice(.full, L("Tam"), "speedometer", L("İşlemci, grafik ve belleği de yük altında sınar."))
-                    choice(
-                        .deep, L("Derin"), "waveform.path.ecg",
-                        L("Isınma ve performans düşüşünü uzun yük altında inceler."))
-                    options
-                }.frame(maxWidth: .infinity)
-                VStack(spacing: 18) {
-                    ScanHub(size: 242, start: start)
-                    if mode == .quick {
-                        Label(L("Yalnızca sahibinin izniyle tarayın."), systemImage: "lock")
-                            .roundText(13).foregroundStyle(Art.soft)
-                    } else {
-                        Label(
-                            L("Sahibinin izniyle sert zeminde test edin. Pilde şişme varsa testi başlatmayın."),
-                            systemImage: "exclamationmark.triangle"
-                        )
-                        .roundText(13).foregroundStyle(Art.tint(.warning))
-                        .fixedSize(horizontal: false, vertical: true)
-                    }
-                }.frame(width: 286).padding(.top, 4)
+            if Art.classic {
+                HStack(spacing: 14) {
+                    choices
+                }.fixedSize(horizontal: false, vertical: true)
+                options.padding(14).glass(18, dark: true)
+                HStack(spacing: 18) {
+                    guidance
+                    Spacer()
+                    Button(action: start) {
+                        Label(L("Tara"), systemImage: "viewfinder").roundText(17, .bold)
+                            .foregroundStyle(Color(red: 0.16, green: 0.10, blue: 0.20))
+                            .frame(width: 196, height: 48).background(.white, in: Capsule()).contentShape(Capsule())
+                    }.buttonStyle(.plain).keyboardShortcut(.defaultAction)
+                }
+            } else {
+                HStack(alignment: .top, spacing: 44) {
+                    VStack(spacing: 17) {
+                        choices
+                        options
+                    }.frame(maxWidth: .infinity)
+                    VStack(spacing: 18) {
+                        ScanHub(size: 242, start: start)
+                        guidance
+                    }.frame(width: 286).padding(.top, 4)
+                }
             }
             Divider()
             if hasReport {

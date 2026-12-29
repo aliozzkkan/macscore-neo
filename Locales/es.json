@@ -493,5 +493,9 @@
   "576": "Se informó de un problema con {0}.",
   "578": "{0} % · {1}.{2}",
   "579": "El análisis Rápido no mide el rendimiento bajo carga.",
-  "589": "Número de serie"
+  "589": "Número de serie",
+  "590": "Tema",
+  "591": "Clásico",
+  "592": "Oscurecer el fondo",
+  "593": "Restablecer"
 }

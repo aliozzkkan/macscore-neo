@@ -49,6 +49,6 @@ struct ReceiptReview: View {
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
-        }.padding(25).frame(width: 620, height: 570).background(Art.surface).desktopAppearance()
+        }.padding(25).frame(width: 620, height: 570).background(DesktopBackground(history: true)).desktopAppearance()
     }
 }

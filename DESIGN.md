@@ -2,6 +2,10 @@
 
 [Neo/Doku.swift](Neo/Doku.swift) Buz ve Grafit renklerini, yüzeyleri ve gölgeleri tanımlar. Yerleşik SwiftUI bileşenlerine bağlı kalın. Seçim ve uyarılarda renk yanında metin veya simge kullanın.
 
+## Tema seçimi
+
+Üst çubuktaki palet menüsü Neo ve Klasik arasında geçiş yapar. Neo varsayılandır ve Buz/Grafit tercihini hatırlar. Klasik, gün batımı görseli üzerinde koyu cam yüzeyler, nane yeşili vurgu, yan yana üç tarama kartı ve beyaz oval Tara düğmesi kullanır. Arka planın koyuluğu ayrı kaydedilir. Tarama ve etkin fiziksel test sırasında tema seçimi kilitlenir. Tarama amacı, sonuçlar, test yanıtları ve rapor geçmişi iki tema için ortaktır.
+
 ## Akış
 
 - Başlangıçta Hızlı seçilidir. Tam ve Derin için önce yük uyarısı gösterilir. İlerleme sırasında ısıl durum, şarj ve durdurma düğmesi görünür.

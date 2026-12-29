@@ -7,14 +7,20 @@ enum Art {
     static let issueLimit = 1
     static let scrollGutter: CGFloat = 13
     static let name = "MacScore Neo"
+    static let classicKey = "classicTheme"
+    static var classic: Bool { UserDefaults.standard.bool(forKey: classicKey) }
+    static let dusk = image("Dusk")
     static let surface = pair(0xe5eaf1, 0x292e38)
-    static let ink = pair(0x273751, 0xe3e9f7)
-    static let mint = pair(0x305fde, 0x8ab5ff)
+    private static let neoInk = pair(0x273751, 0xe3e9f7)
+    private static let neoAccent = pair(0x305fde, 0x8ab5ff)
+    private static let neoOnAccent = pair(0xffffff, 0x0d1c38)
+    static var ink: Color { classic ? .white : neoInk }
+    static var mint: Color { classic ? Color(red: 0.56, green: 0.98, blue: 0.77) : neoAccent }
     static let shadow = pair(0xadbacc, 0x10131b)
     static let light = pair(0xffffff, 0x424955)
-    static let onAccent = pair(0xffffff, 0x0d1c38)
-    static let control = mint
-    static let soft = ink.opacity(0.78)
+    static var onAccent: Color { classic ? .black : neoOnAccent }
+    static var control: Color { classic ? .white : mint }
+    static var soft: Color { ink.opacity(classic ? 0.86 : 0.78) }
 
     private static func pair(_ ice: Int, _ graphite: Int) -> Color {
         Color(
@@ -30,8 +36,8 @@ enum Art {
         switch state {
         case .critical: return pair(0xaf293b, 0xff9798)
         case .warning: return pair(0x8e4d0e, 0xffc57c)
-        case .pass: return pair(0x08705c, 0x76e5bd)
-        case .info: return mint
+        case .pass: return classic ? mint : pair(0x08705c, 0x76e5bd)
+        case .info: return classic ? Color(red: 0.57, green: 0.82, blue: 1) : mint
         default: return soft
         }
     }
@@ -48,9 +54,27 @@ struct DokuFace: View {
     @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: radius, style: radius > 50 ? .circular : .continuous)
+        let shape = RoundedRectangle(cornerRadius: radius, style: Art.classic || radius > 50 ? .circular : .continuous)
         let inside = style == .inset || style == .pressed
         let painted = style == .paint || style == .pressed
+        if Art.classic {
+            ZStack {
+                if painted {
+                    shape.fill(Art.mint)
+                } else {
+                    shape.fill(.ultraThinMaterial).opacity(0.42)
+                    shape.fill(Color(red: 0.16, green: 0.10, blue: 0.21).opacity(style == .raised ? 0.46 : 0.22))
+                    if inside { shape.fill(Art.mint.opacity(0.12)) }
+                }
+                shape.strokeBorder(inside ? Art.mint : .white.opacity(contrast == .increased ? 0.65 : 0.24),
+                                   lineWidth: inside ? 1.6 : 1)
+            }.allowsHitTesting(false)
+        } else {
+            relief(shape, inside: inside, painted: painted)
+        }
+    }
+
+    private func relief(_ shape: RoundedRectangle, inside: Bool, painted: Bool) -> some View {
         // Doku's 135° light, 9 pt relief, 18 pt CSS blur (Gaussian radius 9).
         let offset = depth / sqrt(2)
         let x = offset * (style == .detail ? 0.56 : 1)
@@ -60,7 +84,7 @@ struct DokuFace: View {
         let low = painted ? Color.black.opacity(0.12) : Art.shadow.opacity(0.24)
         let glint = painted ? Color.white.opacity(0.37) : Art.light.opacity(0.62)
         let shade = painted ? Color.black.opacity(0.17) : Art.shadow.opacity(0.26)
-        ZStack {
+        return ZStack {
             if inside {
                 shape.fill(
                     face
@@ -117,7 +141,7 @@ struct DokuButton: ButtonStyle {
             .background(
                 DokuFace(style: pressed ? (painted ? .pressed : .inset) : style, radius: radius, depth: depth)
             )
-            .contentShape(RoundedRectangle(cornerRadius: radius, style: radius > 50 ? .circular : .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: radius, style: Art.classic || radius > 50 ? .circular : .continuous))
             .opacity(enabled ? 1 : 0.5)
             .scaleEffect(pressed && !reduceMotion ? 0.965 : 1)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.13), value: pressed)
@@ -125,12 +149,13 @@ struct DokuButton: ButtonStyle {
 }
 
 private struct DokuAppearance: ViewModifier {
+    @AppStorage(Art.classicKey) private var classic = false
     @AppStorage("graphite") private var graphite = false
 
     func body(content: Content) -> some View {
         content.foregroundStyle(Art.ink).tint(Art.mint)
             .buttonStyle(DokuButton(radius: 10, depth: 5, padded: true))
-            .preferredColorScheme(graphite ? .dark : .light)
+            .preferredColorScheme(classic || graphite ? .dark : .light)
     }
 }
 
@@ -163,14 +188,41 @@ struct IconControl: View {
     }
 }
 
+struct Sunset: View {
+    let shade: Double
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack {
+                Color(red: 0.16, green: 0.12, blue: 0.26)
+                if let image = Art.dusk {
+                    Image(nsImage: image).resizable().scaledToFill()
+                        .frame(width: proxy.size.width, height: proxy.size.height)
+                        .clipped().saturation(0.59)
+                        .opacity(1 - shade)
+                }
+            }
+        }.ignoresSafeArea()
+    }
+}
+
 struct DesktopBackground: View {
+    @AppStorage("backgroundShade") private var shade = 0.32
     var history = false
-    var body: some View { Art.surface.ignoresSafeArea() }
+    var body: some View {
+        if Art.classic {
+            Sunset(shade: history ? max(shade, 0.48) : shade)
+        } else {
+            Art.surface.ignoresSafeArea()
+        }
+    }
 }
 
 struct DesktopBar: View {
     @AppStorage(AppLanguage.key) private var language = ""
-    var canChangeLanguage = true
+    var canChangeSettings = true
+    @AppStorage(Art.classicKey) private var classic = false
+    @AppStorage("backgroundShade") private var shade = 0.32
+    @State private var shading = false
     @AppStorage("graphite") private var graphite = false
 
     var body: some View {
@@ -191,16 +243,41 @@ struct DesktopBar: View {
                 }.pickerStyle(.inline)
             } label: {
                 Label(AppLanguage.code.prefix(2).uppercased(), systemImage: "globe").roundText(12)
-            }.menuStyle(.borderlessButton).fixedSize().disabled(!canChangeLanguage)
+            }.menuStyle(.borderlessButton).fixedSize().disabled(!canChangeSettings)
                 .accessibilityLabel(L("Dil")).help(L("Dil")).padding(.trailing, 8)
-            Button {
-                graphite.toggle()
+            Menu {
+                Picker(L("Tema"), selection: $classic) {
+                    Text("Neo").tag(false)
+                    Text(L("Klasik")).tag(true)
+                }.pickerStyle(.inline)
             } label: {
-                Image(systemName: graphite ? "sun.max" : "moon").font(.system(size: 15, weight: .semibold))
-                    .frame(width: 32, height: 32)
-            }.buttonStyle(DokuButton(radius: 16, depth: 5))
-                .help(graphite ? L("Açık görünüm · Buz") : L("Koyu görünüm · Grafit"))
-                .accessibilityLabel(graphite ? L("Buz paletine geç") : L("Grafit paletine geç"))
+                Label(classic ? L("Klasik") : "Neo", systemImage: "paintpalette").roundText(12)
+            }.menuStyle(.borderlessButton).fixedSize().disabled(!canChangeSettings)
+                .accessibilityLabel(L("Tema")).help(L("Tema")).padding(.trailing, 8)
+            if classic {
+                Button {
+                    shading.toggle()
+                } label: {
+                    Image(systemName: "circle.lefthalf.filled").frame(width: 32, height: 32)
+                }.buttonStyle(DokuButton(radius: 16, depth: 5))
+                    .help(L("Arka planı koyulaştır")).accessibilityLabel(L("Arka planı koyulaştır"))
+                    .popover(isPresented: $shading) {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text(L("Arka planı koyulaştır")).bold()
+                            Slider(value: $shade, in: 0.18...0.78).accessibilityLabel(L("Arka planı koyulaştır"))
+                            Button(L("Varsayılana dön")) { shade = 0.32 }.buttonStyle(.bordered)
+                        }.frame(width: 220).padding()
+                    }
+            } else {
+                Button {
+                    graphite.toggle()
+                } label: {
+                    Image(systemName: graphite ? "sun.max" : "moon").font(.system(size: 15, weight: .semibold))
+                        .frame(width: 32, height: 32)
+                }.buttonStyle(DokuButton(radius: 16, depth: 5))
+                    .help(graphite ? L("Açık görünüm · Buz") : L("Koyu görünüm · Grafit"))
+                    .accessibilityLabel(graphite ? L("Buz paletine geç") : L("Grafit paletine geç"))
+            }
         }.padding(.leading, 70).padding(.top, 5)
     }
 }

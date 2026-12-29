@@ -493,5 +493,9 @@
   "576": "Problème signalé pour {0}.",
   "578": "{0} % · {1}.{2}",
   "579": "L’analyse rapide ne mesure pas les performances en charge.",
-  "589": "Numéro de série"
+  "589": "Numéro de série",
+  "590": "Thème",
+  "591": "Classique",
+  "592": "Assombrir le fond",
+  "593": "Réinitialiser"
 }

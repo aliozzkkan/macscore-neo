@@ -493,5 +493,9 @@
   "576": "Foi relatado um problema com {0}.",
   "578": "{0}% · {1}.{2}",
   "579": "A análise Rápida não mede o desempenho sob carga.",
-  "589": "Número de série"
+  "589": "Número de série",
+  "590": "Tema",
+  "591": "Clássico",
+  "592": "Escurecer o fundo",
+  "593": "Restaurar padrão"
 }

@@ -493,5 +493,9 @@
   "576": "Segnalato un problema con {0}.",
   "578": "{0}% · {1}.{2}",
   "579": "La scansione Rapida non misura le prestazioni sotto carico.",
-  "589": "Numero di serie"
+  "589": "Numero di serie",
+  "590": "Tema",
+  "591": "Classico",
+  "592": "Scurisci lo sfondo",
+  "593": "Ripristina"
 }

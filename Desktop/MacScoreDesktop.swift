@@ -14,6 +14,8 @@ struct MacScoreDesktop: App {
 }
 
 @MainActor private struct Dashboard: View {
+    @AppStorage(Art.classicKey) private var classic = false
+    @State private var optionsExpanded = false
     @AppStorage(AppLanguage.key) private var language = ""
     @State private var page = WorkspacePage.preferences
     @State private var component: BoardItem?
@@ -509,7 +511,7 @@ struct MacScoreDesktop: App {
     }
 
     var body: some View {
-        workspace.id(language).environment(\.locale, Locale(identifier: AppLanguage.code))
+        workspace.id(language).id(classic).environment(\.locale, Locale(identifier: AppLanguage.code))
             .desktopAppearance()
             .onChange(of: language) { _ in
                 search = ""
@@ -538,7 +540,7 @@ struct MacScoreDesktop: App {
 
     private var workspace: some View {
         VStack(spacing: 14) {
-            DesktopBar(canChangeLanguage: task == nil && inspection == nil)
+            DesktopBar(canChangeSettings: task == nil && (page != .tests || inspection == nil))
             if task != nil {
                 scanning.frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if page == .tests && facts == nil {
@@ -555,7 +557,8 @@ struct MacScoreDesktop: App {
                     ScrollView {
                         ScanSetup(
                             mode: $mode, extended: $extended, disk: $disk, selling: $selling, buying: $buying,
-                            hasReport: facts != nil, start: requestScan, back: { navigate(.overview) },
+                            expanded: $optionsExpanded, hasReport: facts != nil,
+                            start: requestScan, back: { navigate(.overview) },
                             verify: { reviewReceipt() }, tools: { navigate(.tests, tests: .start) },
                             history: { history = true }
                         )
